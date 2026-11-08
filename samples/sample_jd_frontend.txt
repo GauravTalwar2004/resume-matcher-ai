@@ -1,0 +1,24 @@
+Senior Frontend Architect
+Company: ScaleFlow Technologies
+Location: Remote / Hybrid
+
+ABOUT THE ROLE:
+ScaleFlow is seeking a Senior Frontend Architect to lead the technical evolution of our next-generation enterprise SaaS dashboard.
+
+RESPONSIBILITIES:
+- Lead the architecture and migration of a large-scale web application to Next.js 14 (App Router) and TypeScript.
+- Implement server-side rendering (SSR), streaming SSR, and edge middleware to maximize performance.
+- Champion end-to-end testing with Playwright / Cypress and rigorous unit testing with Vitest.
+- Collaborate with Backend and Product teams to define REST and GraphQL contracts.
+- Establish web accessibility (WCAG 2.1 AA) compliance across the company design system.
+
+REQUIREMENTS:
+- 4+ years of hands-on production experience with React and TypeScript.
+- Deep expertise in Next.js (App Router, Server Actions, Edge Rendering).
+- Proven track record with automated E2E testing (Playwright or Cypress).
+- Experience establishing or maintaining enterprise design systems.
+- Strong knowledge of Web Performance optimization and browser internals.
+
+NICE TO HAVE:
+- Experience with micro-frontends or module federation.
+- Familiarity with CI/CD deployment on AWS or Cloudflare Workers.

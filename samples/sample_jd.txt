@@ -1,0 +1,28 @@
+Senior Backend / Cloud Engineer
+Company: Apex Cloud Systems
+Location: Remote (US)
+
+ABOUT THE ROLE:
+Apex Cloud Systems is looking for a Senior Backend Engineer to join our Platform Engineering team. You will architect, develop, and operate high-scale microservices powering real-time enterprise analytics.
+
+RESPONSIBILITIES:
+- Architect and maintain mission-critical backend services in Python (FastAPI/Django).
+- Design and manage distributed data pipelines leveraging Kafka and Redis for caching.
+- Deploy and orchestrate scalable workloads on AWS using Kubernetes (EKS) and Terraform.
+- Build automated CI/CD deployment pipelines using GitHub Actions.
+- Optimize relational database queries (PostgreSQL) and implement data partitioning.
+- Mentor junior engineers and champion code quality, security, and test automation.
+
+REQUIREMENTS:
+- 4+ years of professional backend engineering experience in Python.
+- Strong hands-on experience with AWS cloud services (ECS/EKS, Lambda, S3, RDS).
+- Proven experience with Docker and Kubernetes in production environments.
+- Solid understanding of distributed event streaming systems like Apache Kafka or RabbitMQ.
+- Deep expertise in relational database architecture and PostgreSQL optimization.
+- Familiarity with Infrastructure as Code (Terraform) and CI/CD automation.
+- Excellent communication skills and ability to work in an asynchronous remote culture.
+
+PREFERRED QUALIFICATIONS:
+- AWS Certified Solutions Architect or Developer.
+- Experience with high-throughput real-time distributed caching with Redis.
+- Bachelor's or Master's in Computer Science or related field.

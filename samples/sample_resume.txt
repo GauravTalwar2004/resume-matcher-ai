@@ -1,0 +1,30 @@
+ALEX MERCER
+San Francisco, CA | alex.mercer@email.com | linkedin.com/in/alexmercer | github.com/alexmercer
+
+SUMMARY
+Dedicated Software Engineer with 4 years of experience building reliable backend systems and REST APIs with Python and PostgreSQL. Experienced in Docker containerization and unit testing. Seeking to leverage cloud engineering skills to build scalable enterprise solutions.
+
+WORK EXPERIENCE
+Software Engineer | NovaTech Solutions
+2022 - Present | San Francisco, CA
+- Developed and maintained RESTful backend APIs using Python and Flask.
+- Integrated PostgreSQL databases, wrote complex queries, and improved database indexing.
+- Implemented Docker containerization for development environments.
+- Wrote automated unit and integration tests using pytest, maintaining 85% test coverage.
+- Collaborated with front-end developers to integrate React interfaces with backend services.
+
+Junior Backend Developer | CloudByte Labs
+2020 - 2022 | Austin, TX
+- Created microservices using Python and FastAPI for internal data analytics.
+- Managed Git workflows and contributed to sprint planning in an Agile environment.
+- Monitored application uptime and resolved bug tickets.
+
+TECHNICAL SKILLS
+- Languages: Python, JavaScript, SQL
+- Frameworks: Flask, FastAPI, React (Basic)
+- Databases: PostgreSQL, SQLite
+- DevOps & Tools: Docker, Git, Linux, Postman, PyTest
+
+EDUCATION
+Bachelor of Science in Computer Science
+University of Texas at Austin | 2016 - 2020

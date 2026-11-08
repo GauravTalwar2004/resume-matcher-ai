@@ -1,0 +1,23 @@
+SARAH LIN
+New York, NY | sarah.lin@email.com | github.com/sarahlin | portfolio.sarahlin.dev
+
+SUMMARY
+Frontend Engineer with 3+ years of experience specializing in React, TypeScript, and modern CSS architecture. Passionate about web performance, accessibility (a11y), and building intuitive design systems.
+
+EXPERIENCE
+Frontend Developer | PixelCraft Studio
+2022 - Present | New York, NY
+- Built responsive customer portals using React, TypeScript, and Tailwind CSS.
+- Improved Core Web Vitals across 8 client applications, boosting average Lighthouse score from 68 to 94.
+- Created reusable component library using Storybook and NPM packages.
+- Integrated GraphQL APIs and Apollo Client for state management.
+
+Junior Web Developer | Apex Media
+2021 - 2022 | Boston, MA
+- Developed landing pages and interactive widgets using HTML5, SCSS, and modern JavaScript (ES6+).
+- Collaborated with UI/UX designers in Figma to translate wireframes into pixel-perfect interfaces.
+
+SKILLS
+- Languages: JavaScript (ES6+), TypeScript, HTML5, CSS3/SCSS
+- Frameworks & Libraries: React, Next.js, Redux Toolkit, Tailwind CSS, Storybook
+- Tools: Git, Webpack, Vite, Jest, Figma, Vercel
