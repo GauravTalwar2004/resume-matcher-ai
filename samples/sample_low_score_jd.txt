@@ -1,0 +1,26 @@
+Senior DevOps & Cloud Infrastructure Architect
+Company: CloudNexus Global
+Location: Remote (US)
+
+ABOUT THE ROLE:
+CloudNexus is seeking an experienced Senior DevOps & Cloud Infrastructure Architect to lead our platform reliability and multi-cloud engineering initiatives. You will design, automate, and safeguard mission-critical distributed infrastructure across global clusters.
+
+KEY RESPONSIBILITIES:
+- Architect and manage production Kubernetes (EKS/GKE) clusters running hundreds of microservices.
+- Automate enterprise Infrastructure as Code (IaC) using Terraform, Ansible, and CloudFormation.
+- Build multi-region AWS cloud foundations (VPC, IAM, Transit Gateway, Route53, Security Hub).
+- Develop internal CLI tooling and platform automation microservices using Golang and Python.
+- Deploy real-time observability and alerting systems with Prometheus, Grafana, OpenTelemetry, and Datadog.
+- Enforce Zero-Trust security, automated vulnerability scanning, and compliance guardrails in CI/CD pipelines.
+
+REQUIRED QUALIFICATIONS:
+- 6+ years of specialized experience in DevOps, Cloud Platform Engineering, or Site Reliability Engineering (SRE).
+- Deep architectural mastery of Kubernetes, Docker container runtimes, and Linux kernel internals.
+- Proven experience deploying enterprise infrastructure using Terraform at scale.
+- Strong proficiency in Golang or Python for building platform automation and reliability scripts.
+- Hands-on expertise with AWS cloud networking, high availability, and disaster recovery.
+- Experience with GitOps methodologies (ArgoCD or Flux) and CI/CD pipelines (GitHub Actions/GitLab).
+- Bachelor's degree in Computer Science, Computer Engineering, or related technical discipline.
+
+PREFERRED:
+- Certified Kubernetes Administrator (CKA) or AWS Certified DevOps Engineer - Professional.

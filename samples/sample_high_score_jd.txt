@@ -1,0 +1,28 @@
+Senior Backend Engineer (Cloud & Distributed Systems)
+Company: Apex Cloud Systems
+Location: Remote (US / Global)
+
+ABOUT THE ROLE:
+Apex Cloud Systems is seeking a talented Senior Backend Engineer to join our Core Architecture team. You will be responsible for architecting, building, and operating high-throughput microservices and data pipelines that power real-time analytics for millions of enterprise users.
+
+KEY RESPONSIBILITIES:
+- Architect, build, and scale mission-critical backend microservices in Python (FastAPI or Django).
+- Design and operate event-driven streaming pipelines using Apache Kafka and high-performance caching layers with Redis.
+- Orchestrate and monitor containerized workloads on AWS using Kubernetes (EKS), Docker, and Terraform (IaC).
+- Deeply optimize PostgreSQL database schemas, indexing strategies, and connection pooling for sub-100ms latency.
+- Establish robust automated CI/CD pipelines (GitHub Actions) with comprehensive unit and integration test coverage.
+- Foster engineering best practices, conduct thorough code reviews, and mentor engineers across the team.
+
+REQUIREMENTS & QUALIFICATIONS:
+- 4+ years of professional backend engineering experience building production systems in Python.
+- Proven hands-on production experience with AWS cloud infrastructure (EKS, RDS, S3, Lambda).
+- Strong proficiency with Docker containerization and Kubernetes orchestration.
+- Solid experience with distributed message brokers (Apache Kafka or RabbitMQ) and caching systems (Redis).
+- Advanced expertise with relational databases (PostgreSQL) and query optimization.
+- Experience with Infrastructure as Code (Terraform) and CI/CD automation.
+- Bachelor's degree in Computer Science, Software Engineering, or equivalent practical experience.
+- Strong asynchronous communication skills and ability to thrive in a high-ownership remote team.
+
+PREFERRED QUALIFICATIONS:
+- AWS Certified Solutions Architect or Developer certification.
+- Experience operating systems handling over 10,000 requests per second.

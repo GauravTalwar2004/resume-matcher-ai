@@ -1,0 +1,33 @@
+DAVID VANCE
+San Francisco, CA | david.vance@techmail.com | linkedin.com/in/davidvance-eng | github.com/davidvance-dev
+
+SUMMARY
+Results-driven Senior Backend Engineer with 5+ years of production experience architecting high-scale distributed systems, RESTful microservices, and event-driven data pipelines using Python (FastAPI/Django), PostgreSQL, and AWS. Proven track record containerizing services with Docker/Kubernetes and slashing query latency by 45%.
+
+WORK EXPERIENCE
+Senior Backend Engineer | CloudScale Systems
+2022 - Present | San Francisco, CA
+- Architected and deployed 12+ mission-critical microservices in Python (FastAPI) handling 15,000+ requests per second with 99.99% uptime.
+- Implemented real-time asynchronous event streaming pipelines using Apache Kafka and Redis caching, cutting database load by 50%.
+- Orchestrated enterprise containerized workloads on AWS EKS (Kubernetes) and provisioned cloud infrastructure with Terraform.
+- Optimized complex PostgreSQL relational queries, indexing, and connection pools, decreasing average API response latency from 280ms to 65ms.
+- Built automated CI/CD deployment pipelines using GitHub Actions, reducing deployment cycle times from 2 hours to 12 minutes.
+- Mentored 4 junior engineers and instituted code review and pytest automation standards (92% test coverage).
+
+Backend Software Engineer | DataPulse Labs
+2019 - 2022 | Austin, TX
+- Developed backend REST APIs using Python, Django, and PostgreSQL for real-time customer analytics dashboards.
+- Containerized development and staging environments using Docker, streamlining developer onboarding.
+- Managed AWS RDS instances, S3 asset storage, and CloudWatch performance monitoring.
+- Collaborated in Agile sprints with cross-functional product, frontend, and DevOps teams.
+
+TECHNICAL SKILLS
+- Languages: Python, SQL, Go (Intermediate), Bash
+- Frameworks: FastAPI, Django, Flask, SQLAlchemy, Pydantic
+- Cloud & Infrastructure: AWS (EKS, ECS, Lambda, RDS, S3), Docker, Kubernetes, Terraform, Linux
+- Data & Caching: PostgreSQL, Redis, Apache Kafka, RabbitMQ
+- CI/CD & Testing: GitHub Actions, Git, PyTest, Docker Compose, Postman
+
+EDUCATION & CERTIFICATIONS
+- B.S. in Computer Science | University of California, Berkeley (2015 - 2019)
+- AWS Certified Solutions Architect – Associate (2023)

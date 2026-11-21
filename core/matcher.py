@@ -5,6 +5,7 @@ import time
 from typing import Optional, Dict, Any, List
 from dotenv import load_dotenv
 from .models import ResumeMatchReport, ScoreBreakdown, TargetGap, BulletImprovement
+from .recommendations import detect_role_from_text
 
 # Load environment variables from .env
 load_dotenv()
@@ -57,7 +58,7 @@ class ResumeMatcherAgent:
             or os.getenv("GEMINI_API_KEY")
             or os.getenv("GOOGLE_API_KEY")
         )
-        self.model_name = model_name or os.getenv("GEMINI_MODEL") or "gemini-3.8-flash"
+        self.model_name = model_name or os.getenv("GEMINI_MODEL") or "gemini-3.1-flash-lite"
 
     def analyze(self, resume_text: str, jd_text: str) -> ResumeMatchReport:
         """Analyze resume against job description using Google Gemini or offline simulation."""
@@ -84,7 +85,7 @@ class ResumeMatcherAgent:
             raise ValueError(f"Unsupported provider: {self.provider}")
 
     def _analyze_with_gemini(self, resume_text: str, jd_text: str) -> ResumeMatchReport:
-        """Fast, single-shot Gemini request with strict 12-second timeout."""
+        """Single-shot Gemini request with automatic fallback between reliable models."""
         if not self.api_key:
             raise ValueError("Gemini API Key is required. Please set GEMINI_API_KEY or enter it in the sidebar.")
 
@@ -100,6 +101,7 @@ Analyze the following Resume and Job Description:
 Provide the analysis as a JSON object adhering to this schema:
 {{
   "match_score": <int 0-100>,
+  "target_role": "<string - specific job role title from JD, e.g. Senior Backend Engineer>",
   "summary": "<string>",
   "score_breakdown": {{
     "technical_skills": <int 0-100>,
@@ -131,23 +133,44 @@ Provide the analysis as a JSON object adhering to this schema:
         from google import genai
         from google.genai import types
 
-        # Use strict 12s timeout so the UI never hangs indefinitely
         client = genai.Client(
             api_key=self.api_key,
             http_options=types.HttpOptions(timeout=30000)
         )
 
-        response = client.models.generate_content(
-            model=self.model_name or "gemini-3.8-flash",
-            contents=user_prompt,
-            config=types.GenerateContentConfig(
-                system_instruction=SYSTEM_PROMPT,
-                response_mime_type="application/json",
-                temperature=0.2,
-            ),
-        )
-        data = extract_json_from_response(response.text)
-        return ResumeMatchReport(**data)
+        # Primary model plus backup fallback models to handle 503 traffic spikes smoothly
+        models_to_try = [
+            self.model_name or "gemini-3.1-flash-lite",
+            "gemini-3.1-flash-lite",
+            "gemini-3.5-flash-lite",
+            "gemini-3.6-flash"
+        ]
+        unique_models = []
+        for m in models_to_try:
+            if m and m not in unique_models:
+                unique_models.append(m)
+
+        last_error = None
+        for model in unique_models:
+            try:
+                response = client.models.generate_content(
+                    model=model,
+                    contents=user_prompt,
+                    config=types.GenerateContentConfig(
+                        system_instruction=SYSTEM_PROMPT,
+                        response_mime_type="application/json",
+                        temperature=0.2,
+                    ),
+                )
+                data = extract_json_from_response(response.text)
+                if "target_role" not in data or not data["target_role"]:
+                    data["target_role"] = detect_role_from_text(jd_text)
+                return ResumeMatchReport(**data)
+            except Exception as e:
+                print(f"[!] Attempt with model '{model}' failed: {e}. Trying next...")
+                last_error = e
+
+        raise last_error
 
     def offline_demo_analysis(self, resume_text: str, jd_text: str) -> ResumeMatchReport:
         """
@@ -172,9 +195,11 @@ Provide the analysis as a JSON object adhering to this schema:
 
         match_ratio = len(present) / max(1, len(found_in_jd))
         score = int(55 + (match_ratio * 40))
+        target_role = detect_role_from_text(jd_text)
 
         return ResumeMatchReport(
             match_score=min(95, score),
+            target_role=target_role,
             summary=(
                 f"Candidate demonstrates solid domain alignment with {len(present)}/{len(found_in_jd)} "
                 f"core requirements. Addressing the {len(missing)} identified priority skill gaps and "

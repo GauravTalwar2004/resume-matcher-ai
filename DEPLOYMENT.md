@@ -24,9 +24,11 @@ The fastest way to get a live public URL (`https://your-app.streamlit.app`):
    - Click **Advanced settings...** ➔ **Secrets**, and paste:
      ```toml
      GEMINI_API_KEY = "your-gemini-api-key"
-     GEMINI_MODEL = "gemini-3.8-flash"
+     GEMINI_MODEL = "gemini-3.1-flash-lite"
+     SHOW_DEMO_SAMPLES = "false"
+     ENVIRONMENT = "production"
      ```
-   - Click **Deploy!**
+   - Click **Deploy!** (Sample test buttons will remain completely hidden for all end users).
 
 ---
 
@@ -40,7 +42,9 @@ The fastest way to get a live public URL (`https://your-app.streamlit.app`):
    - **Start Command**: `streamlit run app.py --server.port=$PORT --server.address=0.0.0.0 --server.headless=true`
 4. In **Environment Variables**, add:
    - `GEMINI_API_KEY` = `your-gemini-api-key`
-   - `GEMINI_MODEL` = `gemini-3.8-flash`
+   - `GEMINI_MODEL` = `gemini-3.1-flash-lite`
+   - `SHOW_DEMO_SAMPLES` = `false`
+   - `ENVIRONMENT` = `production`
 5. Click **Create Web Service**.
 
 ### B. Deploy on Railway
@@ -61,12 +65,12 @@ gcloud auth login
 gcloud config set project <YOUR_PROJECT_ID>
 
 # Build & Deploy directly to Cloud Run
-gcloud run deploy resumematch-ai \
+gcloud run deploy nextmove-ai \
   --source . \
   --platform managed \
   --region us-central1 \
   --allow-unauthenticated \
-  --set-env-vars GEMINI_API_KEY="your-gemini-key",GEMINI_MODEL="gemini-3.8-flash"
+  --set-env-vars GEMINI_API_KEY="your-gemini-key",GEMINI_MODEL="gemini-3.1-flash-lite",SHOW_DEMO_SAMPLES="false",ENVIRONMENT="production"
 ```
 
 ---
@@ -77,10 +81,14 @@ Build and run anywhere with Docker:
 
 ```bash
 # Build the image
-docker build -t resumematch-ai:latest .
+docker build -t nextmove-ai:latest .
 
-# Run container (injecting your key)
-docker run -d -p 8501:8501 -e GEMINI_API_KEY="your-key" resumematch-ai:latest
+# Run container in production mode (clean UI without test buttons)
+docker run -d -p 8501:8501 \
+  -e GEMINI_API_KEY="your-key" \
+  -e SHOW_DEMO_SAMPLES="false" \
+  -e ENVIRONMENT="production" \
+  nextmove-ai:latest
 ```
 
 Open `http://localhost:8501` to access your containerized app.
