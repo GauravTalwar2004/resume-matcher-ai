@@ -1,4 +1,5 @@
 import urllib.parse
+import re
 from typing import List, Dict, Any, Optional
 
 # Curated mapping of technologies and skills to official roadmap.sh guides
@@ -40,6 +41,15 @@ ROADMAP_SH_SLUGS: Dict[str, Dict[str, str]] = {
     "java": {"title": "Java Developer Roadmap", "url": "https://roadmap.sh/java", "icon": "☕", "tag": "Enterprise Architecture"},
 }
 
+def _sanitize_search_term(text: str) -> str:
+    """Removes special characters, slashes, and excess punctuation that corrupt portal URL query routers."""
+    if not text:
+        return ""
+    # Replace slashes, pipes, ampersands, plus signs, brackets with spaces
+    cleaned = re.sub(r'[/\\|&+*#()\[\]{}:;?]', ' ', str(text))
+    cleaned = re.sub(r'\s+', ' ', cleaned).strip()
+    return cleaned
+
 def detect_role_from_text(jd_text: str, fallback: str = "Software Engineer") -> str:
     """Intelligently detects or extracts the primary job title from the job description."""
     jd_lower = jd_text.lower()[:800]  # Check first 800 chars where titles are listed
@@ -49,11 +59,11 @@ def detect_role_from_text(jd_text: str, fallback: str = "Software Engineer") -> 
         ("Backend Engineer", ["backend engineer", "backend developer", "back-end developer", "backend software"]),
         ("Frontend Developer", ["frontend engineer", "frontend developer", "front-end developer", "react developer", "ui engineer"]),
         ("Full Stack Developer", ["full stack", "fullstack", "full-stack"]),
-        ("DevOps / Cloud Engineer", ["devops engineer", "cloud engineer", "site reliability", "sre", "platform engineer"]),
-        ("Data Scientist / AI Engineer", ["data scientist", "machine learning engineer", "ai engineer", "ml engineer"]),
+        ("DevOps & Cloud Engineer", ["devops engineer", "cloud engineer", "site reliability", "sre", "platform engineer"]),
+        ("Data Scientist & AI Engineer", ["data scientist", "machine learning engineer", "ai engineer", "ml engineer"]),
         ("Cloud Solutions Architect", ["solutions architect", "cloud architect", "software architect"]),
         ("Mobile App Developer", ["ios developer", "android developer", "flutter developer", "react native"]),
-        ("QA / Test Automation Engineer", ["qa engineer", "quality assurance", "test automation", "sdet"]),
+        ("QA & Test Automation Engineer", ["qa engineer", "quality assurance", "test automation", "sdet"]),
     ]
     
     for title, patterns in role_patterns:
@@ -67,19 +77,43 @@ def get_job_search_portals(role: str, top_skills: List[str], location: Optional[
     Generates precision search links across top job portals matching the candidate's target role and skills.
     When location is omitted, platforms automatically utilize local/regional matching and remote openings.
     """
+    clean_role = _sanitize_search_term(role) or "Software Engineer"
+    
     # Pick top 2 most impactful skills for search accuracy
-    clean_skills = [s.strip() for s in top_skills if s and len(s) > 1][:2]
+    clean_skills = [_sanitize_search_term(s) for s in top_skills if s and len(s) > 1]
+    clean_skills = [s for s in clean_skills if s][:2]
     skills_query = " ".join(clean_skills)
     
-    # Base search strings
-    full_query = f"{role} {skills_query}".strip()
+    # Base search strings (clean, alphanumeric words only)
+    full_query = f"{clean_role} {skills_query}".strip()
     encoded_full = urllib.parse.quote_plus(full_query)
-    encoded_role = urllib.parse.quote_plus(role)
+    encoded_role = urllib.parse.quote_plus(clean_role)
     
-    loc_param_linkedin = f"&location={urllib.parse.quote_plus(location)}" if location else ""
-    loc_param_google = f"+{urllib.parse.quote_plus(location)}" if location else ""
-    loc_param_indeed = f"&l={urllib.parse.quote_plus(location)}" if location else ""
-    loc_param_glassdoor = f"&locKeyword={urllib.parse.quote_plus(location)}" if location else "&locT=N"
+    clean_loc = _sanitize_search_term(location) if location else ""
+    loc_param_linkedin = f"&location={urllib.parse.quote_plus(clean_loc)}" if clean_loc else ""
+    loc_param_google = f"+{urllib.parse.quote_plus(clean_loc)}" if clean_loc else ""
+    loc_param_indeed = f"&l={urllib.parse.quote_plus(clean_loc)}" if clean_loc else ""
+    loc_param_glassdoor = f"&locKeyword={urllib.parse.quote_plus(clean_loc)}" if clean_loc else ""
+    
+    # Wellfound role path mapping
+    wf_slug = "software-engineer"
+    role_lower = clean_role.lower()
+    if "backend" in role_lower:
+        wf_slug = "backend-developer"
+    elif "frontend" in role_lower:
+        wf_slug = "frontend-developer"
+    elif "full stack" in role_lower or "fullstack" in role_lower:
+        wf_slug = "full-stack-developer"
+    elif "devops" in role_lower or "cloud" in role_lower or "sre" in role_lower:
+        wf_slug = "devops-engineer"
+    elif "data" in role_lower or "machine learning" in role_lower or "ai" in role_lower:
+        wf_slug = "data-scientist"
+    elif "mobile" in role_lower or "ios" in role_lower or "android" in role_lower:
+        wf_slug = "mobile-developer"
+    elif "product" in role_lower:
+        wf_slug = "product-manager"
+    elif "qa" in role_lower or "test" in role_lower:
+        wf_slug = "qa-engineer"
     
     portals = [
         {
@@ -111,7 +145,7 @@ def get_job_search_portals(role: str, top_skills: List[str], location: Optional[
             "icon": "🚀",
             "badge": "Venture-Backed Startups",
             "tagline": "Direct contact with founders and CTOs without recruiter gatekeepers.",
-            "url": f"https://wellfound.com/jobs?role={encoded_role}",
+            "url": f"https://wellfound.com/role/{wf_slug}",
             "accent_color": "#7C3AED",
         },
         {
@@ -127,7 +161,7 @@ def get_job_search_portals(role: str, top_skills: List[str], location: Optional[
             "icon": "🌐",
             "badge": "100% Worldwide Remote",
             "tagline": "Top verified global remote engineering opportunities.",
-            "url": f"https://remoteok.com/remote-{urllib.parse.quote_plus(role.replace(' ', '-'))}-jobs",
+            "url": f"https://remoteok.com/?search={encoded_full}",
             "accent_color": "#FF4742",
         },
     ]
