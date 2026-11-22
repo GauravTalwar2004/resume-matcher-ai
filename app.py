@@ -804,21 +804,6 @@ with st.sidebar:
         else:
             st.caption("Offline mode is on. No API key needed.")
 
-    # Deployment & Testing environment controls
-    env_mode = os.getenv("ENVIRONMENT", "development").lower()
-    env_samples_flag = os.getenv("SHOW_DEMO_SAMPLES", "true" if env_mode != "production" else "false").lower() in ("true", "1", "yes")
-    is_production = env_mode == "production" or not env_samples_flag
-
-    if not is_production:
-        with st.expander("🛠️ Testing & Dev Mode", expanded=False):
-            show_samples = st.checkbox(
-                "Show One-Click Test Samples",
-                value=True,
-                help="Uncheck to preview the clean production screen without sample buttons. In production deployments, setting SHOW_DEMO_SAMPLES=false hides this permanently."
-            )
-    else:
-        show_samples = False
-
 # ─── SESSION STATE INITIALIZATION ────────────────────────────────────────────
 if "resume_area" not in st.session_state:
     st.session_state["resume_area"] = ""
@@ -856,45 +841,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# ─── SAMPLE QUICK-LOADERS (TEST GOOD VS LOW SCORE) ───────────────────────────
-if show_samples:
-    st.markdown("<div style='margin-bottom: 8px; font-weight: 700; color: #1E3A8A; font-family: Outfit, sans-serif; font-size: 0.88rem;'>💡 Instant One-Click Test Samples:</div>", unsafe_allow_html=True)
-    demo_col1, demo_col2, demo_col3 = st.columns(3, gap="small")
-
-    with demo_col1:
-        if st.button("⭐ High Match (95% • Unlocks Job Offers)", use_container_width=True):
-            r_path = APP_DIR / "samples" / "sample_high_score_resume.txt"
-            j_path = APP_DIR / "samples" / "sample_high_score_jd.txt"
-            if r_path.exists() and j_path.exists():
-                st.session_state["resume_area"] = r_path.read_text(encoding="utf-8")
-                st.session_state["jd_area"] = j_path.read_text(encoding="utf-8")
-                if "latest_report" in st.session_state:
-                    del st.session_state["latest_report"]
-                st.rerun()
-
-    with demo_col2:
-        if st.button("🛠️ Low Match (<70% • Unlocks roadmap.sh)", use_container_width=True):
-            r_path = APP_DIR / "samples" / "sample_low_score_resume.txt"
-            j_path = APP_DIR / "samples" / "sample_low_score_jd.txt"
-            if r_path.exists() and j_path.exists():
-                st.session_state["resume_area"] = r_path.read_text(encoding="utf-8")
-                st.session_state["jd_area"] = j_path.read_text(encoding="utf-8")
-                if "latest_report" in st.session_state:
-                    del st.session_state["latest_report"]
-                st.rerun()
-
-    with demo_col3:
-        if st.button("💻 Frontend Dev Role Sample", use_container_width=True):
-            r_path = APP_DIR / "samples" / "sample_resume_frontend.txt"
-            j_path = APP_DIR / "samples" / "sample_jd_frontend.txt"
-            if r_path.exists() and j_path.exists():
-                st.session_state["resume_area"] = r_path.read_text(encoding="utf-8")
-                st.session_state["jd_area"] = j_path.read_text(encoding="utf-8")
-                if "latest_report" in st.session_state:
-                    del st.session_state["latest_report"]
-                st.rerun()
-
-    st.markdown("<div style='margin-bottom: 16px;'></div>", unsafe_allow_html=True)
+st.markdown("<div style='margin-bottom: 24px;'></div>", unsafe_allow_html=True)
 
 # ─── TWO INPUT COLUMNS (COMPACT HEIGHT & PROPORTIONS) ────────────────────────
 box_height = 190 if "latest_report" in st.session_state else 260
