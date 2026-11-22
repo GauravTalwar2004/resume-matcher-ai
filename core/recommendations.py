@@ -62,9 +62,10 @@ def detect_role_from_text(jd_text: str, fallback: str = "Software Engineer") -> 
             
     return fallback
 
-def get_job_search_portals(role: str, top_skills: List[str], location: str = "Remote") -> List[Dict[str, Any]]:
+def get_job_search_portals(role: str, top_skills: List[str], location: Optional[str] = None) -> List[Dict[str, Any]]:
     """
     Generates precision search links across top job portals matching the candidate's target role and skills.
+    When location is omitted, platforms automatically utilize local/regional matching and remote openings.
     """
     # Pick top 2 most impactful skills for search accuracy
     clean_skills = [s.strip() for s in top_skills if s and len(s) > 1][:2]
@@ -74,7 +75,11 @@ def get_job_search_portals(role: str, top_skills: List[str], location: str = "Re
     full_query = f"{role} {skills_query}".strip()
     encoded_full = urllib.parse.quote_plus(full_query)
     encoded_role = urllib.parse.quote_plus(role)
-    encoded_loc = urllib.parse.quote_plus(location)
+    
+    loc_param_linkedin = f"&location={urllib.parse.quote_plus(location)}" if location else ""
+    loc_param_google = f"+{urllib.parse.quote_plus(location)}" if location else ""
+    loc_param_indeed = f"&l={urllib.parse.quote_plus(location)}" if location else ""
+    loc_param_glassdoor = f"&locKeyword={urllib.parse.quote_plus(location)}" if location else "&locT=N"
     
     portals = [
         {
@@ -82,7 +87,7 @@ def get_job_search_portals(role: str, top_skills: List[str], location: str = "Re
             "icon": "💼",
             "badge": "Top Pick • Direct Recruiters",
             "tagline": "Search 1-click Easy Apply openings matching your exact stack.",
-            "url": f"https://www.linkedin.com/jobs/search/?keywords={encoded_full}&location={encoded_loc}&sortBy=DD",
+            "url": f"https://www.linkedin.com/jobs/search/?keywords={encoded_full}{loc_param_linkedin}&sortBy=DD",
             "accent_color": "#0A66C2",
         },
         {
@@ -90,7 +95,7 @@ def get_job_search_portals(role: str, top_skills: List[str], location: str = "Re
             "icon": "🔍",
             "badge": "Aggregated Openings",
             "tagline": "Scrapes hiring portals, company career sites, and job boards live.",
-            "url": f"https://www.google.com/search?q={encoded_full}+jobs+{encoded_loc}&ibp=htl;jobs",
+            "url": f"https://www.google.com/search?q={encoded_full}+jobs{loc_param_google}&ibp=htl;jobs",
             "accent_color": "#4285F4",
         },
         {
@@ -98,7 +103,7 @@ def get_job_search_portals(role: str, top_skills: List[str], location: str = "Re
             "icon": "🏢",
             "badge": "High Volume Listings",
             "tagline": "Direct hiring posts with salary insights and instant apply.",
-            "url": f"https://www.indeed.com/jobs?q={encoded_full}&l={encoded_loc}&sort=date",
+            "url": f"https://www.indeed.com/jobs?q={encoded_full}{loc_param_indeed}&sort=date",
             "accent_color": "#2164F3",
         },
         {
@@ -114,7 +119,7 @@ def get_job_search_portals(role: str, top_skills: List[str], location: str = "Re
             "icon": "📊",
             "badge": "Verified Salaries & Reviews",
             "tagline": "Compare compensation packages and company culture while applying.",
-            "url": f"https://www.glassdoor.com/Job/jobs.htm?sc.keyword={encoded_full}&locT=N",
+            "url": f"https://www.glassdoor.com/Job/jobs.htm?sc.keyword={encoded_full}{loc_param_glassdoor}",
             "accent_color": "#0CAA41",
         },
         {

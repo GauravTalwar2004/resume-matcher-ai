@@ -938,26 +938,23 @@ def render_job_openings_section(target_role: str, top_skills: list, score: int, 
         st.markdown(f"### 💼 Live Job Openings: {target_role}")
         st.caption(f"Search matching openings for **{target_role}** across leading hiring platforms.")
 
-    loc_c1, loc_c2 = st.columns([2, 1], gap="small")
-    with loc_c1:
-        job_location = st.text_input(
-            "📍 Filter Location (updates links live):",
-            value="Remote",
-            key=f"job_loc_filter_{'primary' if is_primary else 'sec'}",
-            help="Type Remote, or any city/country (e.g. United States, San Francisco, Bangalore, London)"
-        )
-    with loc_c2:
-        st.markdown(
-            f"""
-            <div style="padding-top: 24px; font-size: 0.82rem; color: #475569;">
-                <strong>Role:</strong> <span style="color: #1D4ED8; font-weight: 700;">{target_role}</span><br/>
-                <strong>Skills:</strong> {', '.join(top_skills[:3]) if top_skills else 'Software Engineering'}
+    st.markdown(
+        f"""
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; padding: 10px 16px; background: rgba(255, 255, 255, 0.90); border: 1px solid #CFE2FE; border-radius: 12px; font-size: 0.82rem; backdrop-filter: blur(10px);">
+            <div>
+                <span style="color: #64748B; font-weight: 700;">Target Role:</span> 
+                <span style="color: #1D4ED8; font-weight: 800; font-family: Outfit, sans-serif;">{target_role}</span>
             </div>
-            """,
-            unsafe_allow_html=True,
-        )
+            <div>
+                <span style="color: #64748B; font-weight: 700;">Matched Core Stack:</span> 
+                <span style="color: #0F172A; font-weight: 700;">{', '.join(top_skills[:3]) if top_skills else 'Software Engineering'}</span>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
-    portals = get_job_search_portals(target_role, top_skills, location=job_location or "Remote")
+    portals = get_job_search_portals(target_role, top_skills)
 
     p_col1, p_col2, p_col3 = st.columns(3, gap="medium")
     cols = [p_col1, p_col2, p_col3]
