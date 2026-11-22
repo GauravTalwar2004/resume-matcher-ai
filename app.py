@@ -218,41 +218,95 @@ st.markdown(
     .brand-badge {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
-        background: linear-gradient(135deg, rgba(0, 102, 255, 0.08) 0%, rgba(124, 58, 237, 0.12) 100%);
-        border: 1px solid rgba(0, 102, 255, 0.25);
+        gap: 8px;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(238, 242, 255, 0.90) 100%);
+        border: 1.5px solid rgba(0, 82, 255, 0.28);
         color: #1D4ED8;
-        padding: 5px 14px;
+        padding: 6px 18px;
         border-radius: 9999px;
-        font-size: 0.72rem;
+        font-size: 0.76rem;
         font-weight: 800;
         letter-spacing: 0.08em;
         text-transform: uppercase;
-        margin-bottom: 10px;
-        box-shadow: 0 2px 10px rgba(0, 102, 255, 0.08);
+        margin-bottom: 12px;
+        box-shadow: 0 4px 16px -2px rgba(0, 82, 255, 0.16), inset 0 1px 1px #FFFFFF;
+        backdrop-filter: blur(12px);
     }
 
     /* ── Hero Title & Subtitle with Clean Proportions ── */
     .hero-title {
-        font-size: 2.15rem;
+        font-size: 2.25rem;
         font-weight: 900;
-        background: linear-gradient(135deg, #0A192F 0%, #1E40AF 45%, #7C3AED 100%);
+        background: linear-gradient(135deg, #0A192F 0%, #1E3A8A 50%, #0F172A 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         line-height: 1.2;
-        margin-bottom: 8px;
+        margin-bottom: 10px;
         letter-spacing: -0.03em;
         text-align: center;
     }
 
+    .gradient-text {
+        background: linear-gradient(135deg, #0052FF 0%, #6366F1 50%, #7C3AED 100%) !important;
+        -webkit-background-clip: text !important;
+        -webkit-text-fill-color: transparent !important;
+        display: inline;
+    }
+
     .hero-subtitle {
-        font-size: 0.96rem;
+        font-size: 0.98rem;
         color: #475569;
-        max-width: 720px;
+        max-width: 740px;
         line-height: 1.6;
-        margin: 0 auto 24px auto;
+        margin: 0 auto 16px auto;
         font-weight: 500;
         text-align: center;
+    }
+
+    /* Hero feature highlights bar */
+    .hero-feature-pills {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 22px;
+    }
+    .hero-pill {
+        background: rgba(255, 255, 255, 0.88);
+        border: 1px solid rgba(207, 226, 254, 0.95);
+        color: #1E3A8A;
+        font-size: 0.76rem;
+        font-weight: 700;
+        padding: 5px 14px;
+        border-radius: 9999px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 2px 8px rgba(29, 78, 216, 0.05);
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Step badges for input columns */
+    .step-badge {
+        display: inline-block;
+        font-size: 0.65rem;
+        font-weight: 900;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 3px 8px;
+        border-radius: 6px;
+        margin-right: 6px;
+        vertical-align: middle;
+        font-family: 'Space Grotesk', sans-serif;
+    }
+    .step-blue {
+        background: #DBEAFE;
+        color: #1D4ED8;
+        border: 1px solid #93C5FD;
+    }
+    .step-purple {
+        background: #EDE9FE;
+        color: #6D28D9;
+        border: 1px solid #C4B5FD;
     }
 
     /* ── Demo Sample Bar ── */
@@ -350,36 +404,71 @@ st.markdown(
         color: #0F172A;
     }
 
-    /* ── 4-Metric Grid Boxes (Clean, KPI-Style) ── */
+    /* ── 4-Metric Grid Boxes (Clean, KPI-Style with Progress Bars) ── */
     .metric-box {
-        background: #FFFFFF;
-        border: 1px solid #CFE2FE;
-        border-radius: 14px;
-        padding: 16px 14px;
-        text-align: center;
-        box-shadow: 0 4px 16px -2px rgba(29, 78, 216, 0.06);
-        transition: all 0.2s ease-in-out;
+        background: rgba(255, 255, 255, 0.94);
+        border: 1.5px solid #CFE2FE;
+        border-radius: 16px;
+        padding: 16px 16px 14px 16px;
+        box-shadow: 0 4px 18px -2px rgba(29, 78, 216, 0.06);
+        transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
         margin-bottom: 8px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        backdrop-filter: blur(12px);
     }
     .metric-box:hover {
         border-color: #7C3AED;
         transform: translateY(-2px);
-        box-shadow: 0 8px 22px -2px rgba(124, 58, 237, 0.15);
+        box-shadow: 0 10px 26px -2px rgba(124, 58, 237, 0.16);
+        background: #FFFFFF;
     }
     .metric-value {
-        font-size: 1.75rem;
+        font-size: 1.85rem;
         font-weight: 900;
-        color: #1E40AF;
-        line-height: 1.1;
+        color: #0F172A;
+        line-height: 1;
+        margin: 4px 0 6px 0;
     }
     .metric-label {
         font-family: 'Outfit', sans-serif !important;
         font-size: 0.74rem;
         color: #64748B;
         font-weight: 800;
-        margin-top: 6px;
-        letter-spacing: 0.05em;
+        letter-spacing: 0.04em;
         text-transform: uppercase;
+    }
+    .metric-progress-bg {
+        width: 100%;
+        height: 6px;
+        background: #F1F5F9;
+        border-radius: 9999px;
+        overflow: hidden;
+        margin-top: 8px;
+    }
+    .metric-progress-fill {
+        height: 100%;
+        border-radius: 9999px;
+        transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Pulsating Beacon Dot for Live Portals */
+    .pulse-dot {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background-color: #10B981;
+        margin-right: 5px;
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+        animation: beaconPulse 1.8s infinite;
+        vertical-align: middle;
+    }
+    @keyframes beaconPulse {
+        0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+        70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+        100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
     }
 
     /* ── Priority Badges ── */
@@ -750,9 +839,20 @@ if logo_base64:
 else:
     st.markdown('<div style="text-align: center;"><div class="brand-badge">⚡ Next Move AI • Career Intelligence</div></div>', unsafe_allow_html=True)
 
-st.markdown('<div class="hero-title">Turn Your Resume Into An Interview Winner 🚀</div>', unsafe_allow_html=True)
+st.markdown('<div class="hero-title">Turn Your Resume Into An <span class="gradient-text">Interview Winner</span> 🚀</div>', unsafe_allow_html=True)
 st.markdown(
     '<div class="hero-subtitle">Match <strong>Your Work Profile</strong> against <strong>The Golden Ticket</strong>. In seconds, our AI calculates your fit score, spots missing skills, and writes upgraded bullet lines so you win the interview.</div>',
+    unsafe_allow_html=True,
+)
+st.markdown(
+    """
+    <div class="hero-feature-pills">
+        <span class="hero-pill">⚡ 4-Layer ATS Scanner</span>
+        <span class="hero-pill">🎯 Skill Gap Radar</span>
+        <span class="hero-pill">💼 Live Job Openings</span>
+        <span class="hero-pill">🗺️ roadmap.sh Level-Up</span>
+    </div>
+    """,
     unsafe_allow_html=True,
 )
 
@@ -802,7 +902,7 @@ box_height = 190 if "latest_report" in st.session_state else 260
 col1, col2 = st.columns(2, gap="medium")
 
 with col1:
-    st.markdown("### 📄 1. Your Work Profile (Career DNA)")
+    st.markdown('<div style="margin-bottom: 8px;"><span class="step-badge step-blue">STEP 1</span><span style="font-size: 1.12rem; font-weight: 800; color: #0F172A; font-family: Outfit, sans-serif;">📄 1. Your Work Profile (Career DNA)</span></div>', unsafe_allow_html=True)
     resume_file = st.file_uploader(
         "Upload your resume file (PDF, Word, or Text)",
         type=["pdf", "docx", "txt"],
@@ -824,7 +924,7 @@ with col1:
     )
 
 with col2:
-    st.markdown("### 🎯 2. The Golden Ticket (The Dream Requisition)")
+    st.markdown('<div style="margin-bottom: 8px;"><span class="step-badge step-purple">STEP 2</span><span style="font-size: 1.12rem; font-weight: 800; color: #0F172A; font-family: Outfit, sans-serif;">🎯 2. The Golden Ticket (The Dream Requisition)</span></div>', unsafe_allow_html=True)
     jd_file = st.file_uploader(
         "Upload the job description file (Optional)",
         type=["txt", "pdf", "docx"],
@@ -925,8 +1025,13 @@ def render_job_openings_section(target_role: str, top_skills: list, score: int, 
                         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
                             <span style="font-size: 1.15rem;">{p['icon']} <strong style="color: #0F172A; font-family: Outfit, sans-serif; font-size: 0.95rem;">{p['name']}</strong></span>
                         </div>
-                        <div style="display: inline-block; background: #F1F5F9; color: {p['accent_color']}; font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 9999px; letter-spacing: 0.04em; margin-bottom: 8px;">
-                            {p['badge']}
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="display: inline-block; background: #F1F5F9; color: {p['accent_color']}; font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 9999px; letter-spacing: 0.04em;">
+                                {p['badge']}
+                            </span>
+                            <span style="font-size: 0.68rem; color: #059669; font-weight: 700;">
+                                <span class="pulse-dot"></span>Live Openings
+                            </span>
                         </div>
                         <p style="color: #475569; font-size: 0.82rem; line-height: 1.45; margin-bottom: 12px; min-height: 38px;">
                             {p['tagline']}
@@ -1071,14 +1176,22 @@ if "latest_report" in st.session_state:
         unsafe_allow_html=True,
     )
 
-    # 4-Metric Grid with Clean Spacing
+    # 4-Metric Grid with Clean Spacing & Visual Progress Bars
+    tech_score = report.score_breakdown.technical_skills
+    exp_score = report.score_breakdown.experience_alignment
+    edu_score = report.score_breakdown.education_and_certifications
+    soft_score = report.score_breakdown.soft_skills
+
     m1, m2, m3, m4 = st.columns(4, gap="small")
     with m1:
         st.markdown(
             f"""
             <div class="metric-box">
-                <div class="metric-value">{report.score_breakdown.technical_skills}%</div>
                 <div class="metric-label">🛠️ Tech Skills & Tools</div>
+                <div class="metric-value" style="color: #1D4ED8;">{tech_score}%</div>
+                <div class="metric-progress-bg">
+                    <div class="metric-progress-fill" style="width: {tech_score}%; background: linear-gradient(90deg, #3B82F6 0%, #1D4ED8 100%);"></div>
+                </div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -1087,8 +1200,11 @@ if "latest_report" in st.session_state:
         st.markdown(
             f"""
             <div class="metric-box">
-                <div class="metric-value">{report.score_breakdown.experience_alignment}%</div>
                 <div class="metric-label">💼 Real Job Experience</div>
+                <div class="metric-value" style="color: #6D28D9;">{exp_score}%</div>
+                <div class="metric-progress-bg">
+                    <div class="metric-progress-fill" style="width: {exp_score}%; background: linear-gradient(90deg, #8B5CF6 0%, #6D28D9 100%);"></div>
+                </div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -1097,8 +1213,11 @@ if "latest_report" in st.session_state:
         st.markdown(
             f"""
             <div class="metric-box">
-                <div class="metric-value">{report.score_breakdown.education_and_certifications}%</div>
                 <div class="metric-label">🎓 Degrees & Certs</div>
+                <div class="metric-value" style="color: #059669;">{edu_score}%</div>
+                <div class="metric-progress-bg">
+                    <div class="metric-progress-fill" style="width: {edu_score}%; background: linear-gradient(90deg, #10B981 0%, #059669 100%);"></div>
+                </div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -1107,8 +1226,11 @@ if "latest_report" in st.session_state:
         st.markdown(
             f"""
             <div class="metric-box">
-                <div class="metric-value">{report.score_breakdown.soft_skills}%</div>
                 <div class="metric-label">🤝 People & Teamwork</div>
+                <div class="metric-value" style="color: #D97706;">{soft_score}%</div>
+                <div class="metric-progress-bg">
+                    <div class="metric-progress-fill" style="width: {soft_score}%; background: linear-gradient(90deg, #F59E0B 0%, #D97706 100%);"></div>
+                </div>
             </div>
             """,
             unsafe_allow_html=True,
