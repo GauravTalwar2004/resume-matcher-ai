@@ -1,4 +1,4 @@
-# 🎯 AI Resume & Job Description Matcher Agent
+# 🎯 NEXT MOVE GROW - Resume & Job Description Matcher Agent
 
 An AI-powered ATS evaluation and career intelligence agent that analyzes resumes against target job descriptions, computes an objective multi-dimensional matching score, highlights key candidate positives, and provides concrete, prioritized target action items to bridge skill gaps.
 
