@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Next Move AI • Smart Resume Matcher & Career Launcher</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+    
+    <!-- Google Fonts: Outfit + Plus Jakarta Sans + Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #0052FF;
+            --primary-dark: #1E3A8A;
+            --primary-light: #EEF4FC;
+            --accent-purple: #7C3AED;
+            --accent-emerald: #10B981;
+            --accent-amber: #F59E0B;
+            --accent-rose: #EF4444;
+            --text-main: #0F172A;
+            --text-muted: #64748B;
+            --card-bg: rgba(255, 255, 255, 0.94);
+            --card-border: rgba(226, 232, 240, 0.9);
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+            --glow-primary: rgba(0, 82, 255, 0.18);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-main);
+            background-color: #F8FAFD;
+            background-image:
+                radial-gradient(rgba(0, 82, 255, 0.08) 1.2px, transparent 1.2px),
+                radial-gradient(circle at 50% -10%, rgba(99, 102, 241, 0.16) 0%, transparent 60%),
+                radial-gradient(circle at 92% 15%, rgba(124, 58, 237, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 8% 25%, rgba(0, 102, 255, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 80% 65%, rgba(14, 165, 233, 0.10) 0%, transparent 50%),
+                linear-gradient(180deg, #FAFDFE 0%, #F1F6FD 40%, #EEF4FC 100%);
+            background-size: 26px 26px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+            background-attachment: fixed;
+            min-height: 100vh;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Ambient floating luminous flares */
+        .ambient-flare-1 {
+            position: fixed;
+            top: -120px;
+            right: -80px;
+            width: 650px;
+            height: 650px;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.15) 0%, rgba(0, 82, 255, 0.08) 45%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(40px);
+            pointer-events: none;
+            z-index: 0;
+            animation: pulseOrb 12s ease-in-out infinite alternate;
+        }
+
+        .ambient-flare-2 {
+            position: fixed;
+            bottom: -150px;
+            left: -100px;
+            width: 680px;
+            height: 680px;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.14) 0%, rgba(99, 102, 241, 0.06) 45%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(45px);
+            pointer-events: none;
+            z-index: 0;
+            animation: pulseOrbSlow 16s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulseOrb {
+            0% { transform: scale(1) translate(0, 0); opacity: 0.85; }
+            50% { transform: scale(1.08) translate(-20px, 25px); opacity: 1; }
+            100% { transform: scale(0.96) translate(15px, -15px); opacity: 0.85; }
+        }
+
+        @keyframes pulseOrbSlow {
+            0% { transform: scale(1) translate(0, 0); opacity: 0.8; }
+            50% { transform: scale(1.06) translate(25px, -20px); opacity: 0.95; }
+            100% { transform: scale(0.94) translate(-15px, 15px); opacity: 0.8; }
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 30px 20px 80px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header & Hero */
+        .hero {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-wrapper {
+            margin-bottom: 12px;
+        }
+
+        .logo-img {
+            max-width: 200px;
+            height: auto;
+            filter: drop-shadow(0 8px 20px rgba(0, 102, 255, 0.16));
+            transition: transform 0.25s ease;
+        }
+
+        .logo-img:hover {
+            transform: scale(1.03);
+        }
+
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(238, 242, 255, 0.90) 100%);
+            border: 1.5px solid rgba(0, 82, 255, 0.28);
+            color: #1D4ED8;
+            padding: 6px 18px;
+            border-radius: 9999px;
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 16px -2px rgba(0, 82, 255, 0.16);
+            backdrop-filter: blur(12px);
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .hero-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.35rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #0A192F 0%, #1E3A8A 50%, #0F172A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+            margin-bottom: 10px;
+            letter-spacing: -0.03em;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #0052FF 0%, #6366F1 50%, #7C3AED 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 0.98rem;
+            color: #475569;
+            max-width: 740px;
+            margin: 0 auto 18px auto;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        .hero-feature-pills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .feature-pill {
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(207, 226, 254, 0.95);
+            color: #1E3A8A;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 9999px;
+            box-shadow: 0 2px 8px rgba(29, 78, 216, 0.05);
+        }
+
+        /* Input Grid */
+        .input-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 860px) {
+            .input-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-title {
+                font-size: 1.85rem;
+            }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: var(--card-shadow);
+            backdrop-filter: blur(14px);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(0, 82, 255, 0.35);
+            box-shadow: 0 12px 28px -5px rgba(0, 82, 255, 0.08);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+
+        .step-badge {
+            background: linear-gradient(135deg, #0052FF 0%, #3B82F6 100%);
+            color: #FFFFFF;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 6px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .step-badge.step-2 {
+            background: linear-gradient(135deg, #7C3AED 0%, #9333EA 100%);
+        }
+
+        .card-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #0F172A;
+        }
+
+        .card-caption {
+            font-size: 0.82rem;
+            color: #64748B;
+            margin-bottom: 14px;
+        }
+
+        /* File Upload Dropzone */
+        .dropzone {
+            border: 2px dashed rgba(0, 82, 255, 0.35);
+            border-radius: 12px;
+            padding: 24px 16px;
+            text-align: center;
+            background: rgba(240, 246, 254, 0.6);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            margin-bottom: 12px;
+        }
+
+        .dropzone:hover, .dropzone.dragover {
+            border-color: var(--primary);
+            background: rgba(238, 244, 255, 0.95);
+            transform: translateY(-1px);
+        }
+
+        .dropzone-icon {
+            font-size: 2rem;
+            margin-bottom: 6px;
+        }
+
+        .dropzone-text {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #1E3A8A;
+        }
+
+        .dropzone-sub {
+            font-size: 0.76rem;
+            color: #64748B;
+            margin-top: 4px;
+        }
+
+        .file-preview {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            background: #EFF6FF;
+            border: 1px solid #BFDBFE;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            font-size: 0.84rem;
+        }
+
+        .file-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #1E40AF;
+            font-weight: 700;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .btn-clear-file {
+            background: none;
+            border: none;
+            color: #EF4444;
+            cursor: pointer;
+            font-weight: 800;
+            font-size: 0.85rem;
+            padding: 2px 6px;
+        }
+
+        .btn-clear-file:hover {
+            text-decoration: underline;
+        }
+
+        /* Textarea inputs */
+        textarea {
+            width: 100%;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.88rem;
+            color: #0F172A;
+            background: #FFFFFF;
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 82, 255, 0.12);
+        }
+
+        .toggle-text-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 4px 0;
+            display: inline-block;
+        }
+
+        .toggle-text-btn:hover {
+            text-decoration: underline;
+        }
+
+        /* Action Button */
+        .action-area {
+            text-align: center;
+            margin: 10px 0 36px 0;
+        }
+
+        .btn-analyze {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #0052FF 0%, #1D4ED8 100%);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 12px;
+            padding: 14px 38px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(0, 82, 255, 0.35);
+            transition: all 0.25s ease;
+            letter-spacing: -0.01em;
+        }
+
+        .btn-analyze:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(0, 82, 255, 0.45);
+            background: linear-gradient(135deg, #105DFB 0%, #1E40AF 100%);
+        }
+
+        .btn-analyze:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid #FFFFFF;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .status-message {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary);
+            min-height: 20px;
+        }
+
+        /* ── Results Container ── */
+        #results-section {
+            display: none;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Score Banner */
+        .score-banner {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 24px;
+            background: #FFFFFF;
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            border-radius: 18px;
+            padding: 26px;
+            box-shadow: 0 12px 32px -4px rgba(0, 82, 255, 0.08);
+            margin-bottom: 24px;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .score-banner {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        .score-dial {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background: linear-gradient(135deg, #F0F6FE 0%, #EEF2FF 100%);
+            border-radius: 16px;
+            border: 1.5px solid rgba(0, 82, 255, 0.2);
+        }
+
+        .score-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1;
+            background: linear-gradient(135deg, #0052FF 0%, #7C3AED 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .score-sub {
+            font-size: 0.74rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #64748B;
+            margin-top: 4px;
+        }
+
+        .verdict-badge {
+            display: inline-block;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            margin-bottom: 8px;
+        }
+
+        .verdict-winner {
+            background: #ECFDF5;
+            color: #065F46;
+            border: 1px solid #A7F3D0;
+        }
+
+        .verdict-strong {
+            background: #EFF6FF;
+            color: #1E40AF;
+            border: 1px solid #BFDBFE;
+        }
+
+        .verdict-competitive {
+            background: #FFFBEB;
+            color: #92400E;
+            border: 1px solid #FDE68A;
+        }
+
+        .verdict-growth {
+            background: #FEF2F2;
+            color: #991B1B;
+            border: 1px solid #FECACA;
+        }
+
+        .role-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: #0F172A;
+            margin-bottom: 8px;
+        }
+
+        .summary-text {
+            font-size: 0.92rem;
+            color: #475569;
+            line-height: 1.6;
+        }
+
+        /* 4 Metrics Grid */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 900px) {
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .metric-card {
+            background: #FFFFFF;
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 16px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .metric-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #64748B;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .metric-val {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #0F172A;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #E2E8F0;
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #0052FF, #6366F1);
+            border-radius: 9999px;
+            transition: width 0.6s ease;
+        }
+
+        /* Tabs Navigation */
+        .tabs-header {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            border-bottom: 1.5px solid #E2E8F0;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.90rem;
+            font-weight: 700;
+            color: #64748B;
+            padding: 10px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .tab-btn:hover {
+            color: var(--primary);
+            background: rgba(240, 246, 254, 0.8);
+        }
+
+        .tab-btn.active {
+            color: #FFFFFF;
+            background: linear-gradient(135deg, #0052FF 0%, #1D4ED8 100%);
+            box-shadow: 0 4px 12px rgba(0, 82, 255, 0.25);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Job Portals Cards Grid */
+        .portals-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 14px;
+        }
+
+        @media (max-width: 900px) {
+            .portals-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 580px) {
+            .portals-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .portal-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 14px;
+            padding: 18px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.25s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .portal-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(0, 82, 255, 0.12);
+            border-color: rgba(0, 82, 255, 0.4);
+        }
+
+        .portal-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .portal-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .portal-badge {
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: #F1F5F9;
+            color: #475569;
+        }
+
+        .portal-tagline {
+            font-size: 0.82rem;
+            color: #64748B;
+            margin-bottom: 14px;
+            line-height: 1.45;
+        }
+
+        .portal-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            background: #EFF6FF;
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 0.82rem;
+            font-family: 'Outfit', sans-serif;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .portal-card:hover .portal-btn {
+            background: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .pulse-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #10B981;
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            animation: pulseGreen 1.6s infinite;
+        }
+
+        @keyframes pulseGreen {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        /* Roadmaps Grid */
+        .roadmap-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .roadmap-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .roadmap-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 14px;
+            padding: 18px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.25s ease;
+        }
+
+        .roadmap-card:hover {
+            transform: translateY(-2px);
+            border-color: #7C3AED;
+            box-shadow: 0 10px 24px rgba(124, 58, 237, 0.12);
+        }
+
+        /* Skill Pills */
+        .pill {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 9999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin: 4px;
+        }
+
+        .pill-present {
+            background: #ECFDF5;
+            color: #065F46;
+            border: 1px solid #A7F3D0;
+        }
+
+        .pill-missing {
+            background: #FEF2F2;
+            color: #991B1B;
+            border: 1px solid #FECACA;
+        }
+
+        /* Rewrite cards & Gap cards */
+        .item-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+        }
+
+        .gap-high {
+            border-left: 4px solid #EF4444;
+        }
+        .gap-medium {
+            border-left: 4px solid #F59E0B;
+        }
+        .gap-low {
+            border-left: 4px solid #10B981;
+        }
+
+        .btn-download {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 22px;
+            border-radius: 10px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 0.90rem;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .btn-download-primary {
+            background: var(--primary);
+            color: #FFFFFF;
+            box-shadow: 0 4px 14px rgba(0, 82, 255, 0.28);
+        }
+
+        .btn-download-primary:hover {
+            background: #1D4ED8;
+            transform: translateY(-1px);
+        }
+
+        .btn-download-secondary {
+            background: #F1F5F9;
+            color: #1E293B;
+            border: 1px solid #CBD5E1;
+        }
+
+        .btn-download-secondary:hover {
+            background: #E2E8F0;
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient-flare-1"></div>
+    <div class="ambient-flare-2"></div>
+
+    <div class="container">
+        <!-- Hero Header -->
+        <header class="hero">
+            <div class="logo-wrapper">
+                <img src="/assets/logo.png" alt="Next Move AI Logo" class="logo-img" onerror="this.style.display='none'">
+            </div>
+            <div class="badge-pill">
+                <span>⚡ NEXT MOVE AI • CAREER ACCELERATOR</span>
+            </div>
+            <h1 class="hero-title">
+                Land Your Next Interview with <span class="gradient-text">Precision Match AI</span>
+            </h1>
+            <p class="hero-subtitle">
+                Align your career DNA with high-value requisitions. Get real-time ATS match scoring, tailored resume bullet upgrades, executive interview answers, and direct 1-click job portal links.
+            </p>
+            <div class="hero-feature-pills">
+                <span class="feature-pill">🎯 1-Click ATS Scanner</span>
+                <span class="feature-pill">🧠 Gemini 3.1 Intelligence</span>
+                <span class="feature-pill">💼 6 Live Job Portals</span>
+                <span class="feature-pill">🗺️ roadmap.sh Guides</span>
+                <span class="feature-pill">⚡ Vercel Cloud Speed</span>
+            </div>
+        </header>
+
+        <!-- Main Input Grid -->
+        <main class="input-grid">
+            <!-- Left Card: Resume DNA -->
+            <section class="card">
+                <div class="card-header">
+                    <span class="step-badge">STEP 1</span>
+                    <h2 class="card-title">📄 Your Work Profile (Career DNA)</h2>
+                </div>
+                <p class="card-caption">
+                    Upload your resume or paste plain text. We support PDF, Word DOCX, and TXT files.
+                </p>
+
+                <!-- Dropzone -->
+                <div class="dropzone" id="dropzone">
+                    <div class="dropzone-icon">📁</div>
+                    <div class="dropzone-text">Drop your resume here, or <span style="color: var(--primary); text-decoration: underline;">browse files</span></div>
+                    <div class="dropzone-sub">Supports PDF, DOCX, TXT (up to 10 MB)</div>
+                    <input type="file" id="file-input" accept=".pdf,.docx,.txt" style="display: none;">
+                </div>
+
+                <!-- File Preview Tag -->
+                <div class="file-preview" id="file-preview">
+                    <div class="file-info">
+                        <span>📎</span>
+                        <span id="file-name">filename.pdf</span>
+                    </div>
+                    <button class="btn-clear-file" id="btn-clear-file" title="Remove file">✕ Remove</button>
+                </div>
+
+                <!-- Text Area Fallback -->
+                <div style="margin-top: 6px;">
+                    <button type="button" class="toggle-text-btn" id="toggle-resume-text">+ Or paste raw resume text</button>
+                    <div id="resume-text-wrapper" style="display: none; margin-top: 8px;">
+                        <textarea id="resume-text" rows="8" placeholder="Paste your resume content here if you don't have a file ready..."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Card: Job Requisition -->
+            <section class="card">
+                <div class="card-header">
+                    <span class="step-badge step-2">STEP 2</span>
+                    <h2 class="card-title">🎯 The Golden Ticket (The Dream Requisition)</h2>
+                </div>
+                <p class="card-caption">
+                    Paste the complete job post or requisition description you want to match against.
+                </p>
+
+                <textarea id="jd-text" rows="11" placeholder="Paste the complete job description here (Responsibilities, Requirements, Tech Stack, Qualifications)..."></textarea>
+            </section>
+        </main>
+
+        <!-- Action Button -->
+        <div class="action-area">
+            <button class="btn-analyze" id="btn-analyze">
+                <div class="spinner" id="spinner"></div>
+                <span id="btn-text">⚡ Run Match Analysis</span>
+            </button>
+            <div class="status-message" id="status-message"></div>
+        </div>
+
+        <!-- Results Section -->
+        <section id="results-section">
+            <!-- Score & Verdict Banner -->
+            <div class="score-banner">
+                <div class="score-dial">
+                    <div class="score-number" id="match-score">0%</div>
+                    <div class="score-sub">Interview Fit Score</div>
+                </div>
+                <div>
+                    <div class="verdict-badge" id="verdict-badge">STRONG MATCH</div>
+                    <h3 class="role-title" id="detected-role">Target Role: Software Engineer</h3>
+                    <p class="summary-text" id="report-summary">
+                        Summary analysis will appear here.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 4 Metrics Breakdown -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-label">Tech Skills Alignment</div>
+                    <div class="metric-val" id="metric-tech">0%</div>
+                    <div class="progress-bar"><div class="progress-fill" id="fill-tech" style="width: 0%;"></div></div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Experience Relevance</div>
+                    <div class="metric-val" id="metric-exp">0%</div>
+                    <div class="progress-bar"><div class="progress-fill" id="fill-exp" style="width: 0%;"></div></div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Education & Certs</div>
+                    <div class="metric-val" id="metric-edu">0%</div>
+                    <div class="progress-bar"><div class="progress-fill" id="fill-edu" style="width: 0%;"></div></div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Impact & Culture Fit</div>
+                    <div class="metric-val" id="metric-soft">0%</div>
+                    <div class="progress-bar"><div class="progress-fill" id="fill-soft" style="width: 0%;"></div></div>
+                </div>
+            </div>
+
+            <!-- Tabs Navigation -->
+            <nav class="tabs-header">
+                <button class="tab-btn active" data-tab="tab-jobs">💼 Live Job Openings</button>
+                <button class="tab-btn" data-tab="tab-gaps">🎯 Missing Skills Gaps</button>
+                <button class="tab-btn" data-tab="tab-superpowers">⭐ Your Superpowers</button>
+                <button class="tab-btn" data-tab="tab-keywords">🏷️ ATS Keywords</button>
+                <button class="tab-btn" data-tab="tab-rewrites">✍️ Resume Line Upgrades</button>
+                <button class="tab-btn" data-tab="tab-interview">🎙️ Interview Answers</button>
+                <button class="tab-btn" data-tab="tab-roadmaps">🗺️ roadmap.sh Guides</button>
+                <button class="tab-btn" data-tab="tab-download">📥 Download Plan</button>
+            </nav>
+
+            <!-- Tab 1: Live Job Openings -->
+            <div class="tab-content active" id="tab-jobs">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+                    <div>
+                        <h3 style="font-family: Outfit, sans-serif; font-size: 1.15rem; font-weight: 800;">
+                            💼 Live Openings Matching Your Exact Stack
+                        </h3>
+                        <p style="font-size: 0.84rem; color: #64748B;">
+                            1-click precision search across the world's premier hiring engines with pre-filtered role keywords.
+                        </p>
+                    </div>
+                    <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.76rem; font-weight: 800; color: #059669; background: #ECFDF5; padding: 4px 10px; border-radius: 9999px;">
+                        <span class="pulse-dot"></span> Live Listings Ready
+                    </span>
+                </div>
+                <div class="portals-grid" id="portals-container">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+
+            <!-- Tab 2: Missing Skills Gaps -->
+            <div class="tab-content" id="tab-gaps">
+                <h3 style="font-family: Outfit, sans-serif; font-size: 1.15rem; font-weight: 800; margin-bottom: 4px;">
+                    🎯 Missing Skills to Add to Your Resume
+                </h3>
+                <p style="font-size: 0.84rem; color: #64748B; margin-bottom: 16px;">
+                    Here are the top things the employer is asking for that are absent or under-emphasized in your profile.
+                </p>
+                <div id="gaps-container"></div>
+            </div>
+
+            <!-- Tab 3: Superpowers -->
+            <div class="tab-content" id="tab-superpowers">
+                <h3 style="font-family: Outfit, sans-serif; font-size: 1.15rem; font-weight: 800; margin-bottom: 4px;">
+                    ⭐ Where Your Resume Shines Bright
+                </h3>
+                <p style="font-size: 0.84rem; color: #64748B; margin-bottom: 16px;">
+                    These are your core competitive advantages that match what the company is searching for.
+                </p>
+                <div id="superpowers-container"></div>
+            </div>
+
+            <!-- Tab 4: ATS Keywords -->
+            <div class="tab-content" id="tab-keywords">
+                <h3 style="font-family: Outfit, sans-serif; font-size: 1.15rem; font-weight: 800; margin-bottom: 4px;">
+                    🏷️ ATS Magic Words Scanner
+                </h3>
+                <p style="font-size: 0.84rem; color: #64748B; margin-bottom: 16px;">
+                    Companies use applicant tracking filters. Adding missing keywords ensures your resume passes automated screenings.
+                </p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="card">
+                        <h4 style="font-family: Outfit, sans-serif; font-weight: 800; color: #DC2626; margin-bottom: 8px;">
+                            ❌ Missing Keywords (Add These)
+                        </h4>
+                        <div id="missing-keywords-container"></div>
+                    </div>
+                    <div class="card">
+                        <h4 style="font-family: Outfit, sans-serif; font-weight: 800; color: #059669; margin-bottom: 8px;">
+                            ✅ Present Keywords (Already in Resume)
+                        </h4>
+                        <div id="present-keywords-container"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 5: Resume Line Upgrades -->
+            <div class="tab-content" id="tab-rewrites">
+                <h3 style="font-family: Outfit, sans-serif; font-size: 1.15rem; font-weight: 800; margin-bottom: 4px;">
+                    ✍️ High-Power Resume Line Upgrades
+                </h3>
+                <p style="font-size: 0.84rem; color: #64748B; margin-bottom: 16px;">
+                    Transform passive duty descriptions into high-impact achievement bullets packed with metrics and outcomes.
+                </p>
+                <div id="rewrites-container"></div>
+            </div>
+
+            <!-- Tab 6: Smart Interview Answers -->
+            <div class="tab-content" id="tab-interview">
+                <h3 style="font-family: Outfit, sans-serif; font-size: 1.15rem; font-weight: 800; margin-bottom: 4px;">
+                    🎙️ Ready-Made Answers for Tough Interview Questions
+                </h3>
+                <p style="font-size: 0.84rem; color: #64748B; margin-bottom: 16px;">
+                    Strategic talking points designed to help you flip skill gaps into stories of rapid learning and high adaptability.
+                </p>
+                <div id="interview-container"></div>
+            </div>
+
+            <!-- Tab 7: roadmap.sh Guides -->
+            <div class="tab-content" id="tab-roadmaps">
+                <h3 style="font-family: Outfit, sans-serif; font-size: 1.15rem; font-weight: 800; margin-bottom: 4px;">
+                    🗺️ roadmap.sh Skills Boost
+                </h3>
+                <p style="font-size: 0.84rem; color: #64748B; margin-bottom: 16px;">
+                    Curated engineering learning paths to level up your competencies directly from roadmap.sh.
+                </p>
+                <div class="roadmap-grid" id="roadmaps-container"></div>
+            </div>
+
+            <!-- Tab 8: Download Plan -->
+            <div class="tab-content" id="tab-download">
+                <h3 style="font-family: Outfit, sans-serif; font-size: 1.15rem; font-weight: 800; margin-bottom: 4px;">
+                    📥 Export Your Career Game Plan
+                </h3>
+                <p style="font-size: 0.84rem; color: #64748B; margin-bottom: 16px;">
+                    Download your full analysis report to keep as an offline guide while revising your resume.
+                </p>
+                <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+                    <button class="btn-download btn-download-primary" id="btn-download-md">
+                        📄 Download Markdown (.md)
+                    </button>
+                    <button class="btn-download btn-download-secondary" id="btn-download-json">
+                        📊 Download JSON (.json)
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Client-side Orchestration Script -->
+    <script>
+        let selectedFile = null;
+        let lastReportData = null;
+
+        // Elements
+        const dropzone = document.getElementById('dropzone');
+        const fileInput = document.getElementById('file-input');
+        const filePreview = document.getElementById('file-preview');
+        const fileNameEl = document.getElementById('file-name');
+        const btnClearFile = document.getElementById('btn-clear-file');
+        const toggleResumeText = document.getElementById('toggle-resume-text');
+        const resumeTextWrapper = document.getElementById('resume-text-wrapper');
+        const resumeTextEl = document.getElementById('resume-text');
+        const jdTextEl = document.getElementById('jd-text');
+        const btnAnalyze = document.getElementById('btn-analyze');
+        const spinner = document.getElementById('spinner');
+        const btnText = document.getElementById('btn-text');
+        const statusMessage = document.getElementById('status-message');
+        const resultsSection = document.getElementById('results-section');
+
+        // File Drag & Drop Handlers
+        dropzone.addEventListener('click', () => fileInput.click());
+        dropzone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropzone.classList.add('dragover');
+        });
+        dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+        dropzone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropzone.classList.remove('dragover');
+            if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                handleFileSelect(e.dataTransfer.files[0]);
+            }
+        });
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files && fileInput.files[0]) {
+                handleFileSelect(fileInput.files[0]);
+            }
+        });
+
+        function handleFileSelect(file) {
+            selectedFile = file;
+            fileNameEl.textContent = `${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+            filePreview.style.display = 'flex';
+            dropzone.style.display = 'none';
+        }
+
+        btnClearFile.addEventListener('click', () => {
+            selectedFile = null;
+            fileInput.value = '';
+            filePreview.style.display = 'none';
+            dropzone.style.display = 'block';
+        });
+
+        // Toggle resume text fallback
+        toggleResumeText.addEventListener('click', () => {
+            const isHidden = resumeTextWrapper.style.display === 'none';
+            resumeTextWrapper.style.display = isHidden ? 'block' : 'none';
+            toggleResumeText.textContent = isHidden ? '- Hide resume text area' : '+ Or paste raw resume text';
+        });
+
+        // Tab Switching Logic
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabButtons.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                btn.classList.add('active');
+                const targetId = btn.getAttribute('data-tab');
+                const targetContent = document.getElementById(targetId);
+                if (targetContent) targetContent.classList.add('active');
+            });
+        });
+
+        // Analyze Match Click Handler
+        btnAnalyze.addEventListener('click', async () => {
+            const resumeRaw = resumeTextEl.value.trim();
+            const jd = jdTextEl.value.trim();
+
+            if (!selectedFile && !resumeRaw) {
+                alert('Please upload your resume file (PDF/DOCX/TXT) or paste your resume text in Step 1.');
+                return;
+            }
+
+            if (!jd) {
+                alert('Please provide the Job Description in Step 2.');
+                return;
+            }
+
+            // Set loading state
+            btnAnalyze.disabled = true;
+            spinner.style.display = 'inline-block';
+            btnText.textContent = 'Analyzing Match...';
+            statusMessage.textContent = 'Extracting resume DNA & analyzing fit with Gemini AI...';
+
+            const formData = new FormData();
+            if (selectedFile) {
+                formData.append('resume_file', selectedFile);
+            }
+            if (resumeRaw) {
+                formData.append('resume_text', resumeRaw);
+            }
+            formData.append('jd_text', jd);
+
+            try {
+                const response = await fetch('/api/analyze', {
+                    method: 'POST',
+                    body: formData,
+                });
+
+                const data = await response.json();
+
+                if (!response.ok || data.status !== 'success') {
+                    throw new Error(data.message || data.detail || 'Analysis failed. Please check inputs.');
+                }
+
+                lastReportData = data;
+                renderReport(data);
+                statusMessage.textContent = '✨ Match analysis complete!';
+                resultsSection.style.display = 'block';
+                resultsSection.scrollIntoView({ behavior: 'smooth' });
+
+            } catch (err) {
+                alert(`Error: ${err.message}`);
+                statusMessage.textContent = 'Failed to complete analysis.';
+            } finally {
+                btnAnalyze.disabled = false;
+                spinner.style.display = 'none';
+                btnText.textContent = '⚡ Run Match Analysis';
+            }
+        });
+
+        // Render Report Data
+        function renderReport(data) {
+            const report = data.report;
+            const score = report.match_score || 0;
+
+            // Score & Dial
+            document.getElementById('match-score').textContent = `${score}%`;
+            document.getElementById('detected-role').textContent = `Target Role: ${data.target_role || 'Software Engineer'}`;
+            document.getElementById('report-summary').textContent = report.summary || 'Summary unavailable.';
+
+            // Verdict badge
+            const badge = document.getElementById('verdict-badge');
+            if (score >= 85) {
+                badge.className = 'verdict-badge verdict-winner';
+                badge.textContent = 'INTERVIEW WINNER';
+            } else if (score >= 70) {
+                badge.className = 'verdict-badge verdict-strong';
+                badge.textContent = 'STRONG MATCH';
+            } else if (score >= 50) {
+                badge.className = 'verdict-badge verdict-competitive';
+                badge.textContent = 'COMPETITIVE CANDIDATE';
+            } else {
+                badge.className = 'verdict-badge verdict-growth';
+                badge.textContent = 'TARGETED GROWTH NEEDED';
+            }
+
+            // 4 Metrics
+            const b = report.score_breakdown || {};
+            setMetric('tech', b.technical_skills || 0);
+            setMetric('exp', b.experience_alignment || 0);
+            setMetric('edu', b.education_and_certifications || 0);
+            setMetric('soft', b.soft_skills || 0);
+
+            // Portals
+            const portalsContainer = document.getElementById('portals-container');
+            portalsContainer.innerHTML = '';
+            (data.job_portals || []).forEach(p => {
+                const card = document.createElement('a');
+                card.className = 'portal-card';
+                card.href = p.url;
+                card.target = '_blank';
+                card.rel = 'noopener noreferrer';
+                card.innerHTML = `
+                    <div>
+                        <div class="portal-top">
+                            <div class="portal-title"><span>${p.icon || '💼'}</span> <span>${p.name}</span></div>
+                            <span class="portal-badge">${p.badge || 'Live'}</span>
+                        </div>
+                        <div class="portal-tagline">${p.tagline || 'Search openings'}</div>
+                    </div>
+                    <div class="portal-btn">
+                        <span>Launch Portal</span> <span>↗</span>
+                    </div>
+                `;
+                portalsContainer.appendChild(card);
+            });
+
+            // Gaps
+            const gapsContainer = document.getElementById('gaps-container');
+            gapsContainer.innerHTML = '';
+            (report.target_areas || []).forEach(gap => {
+                const card = document.createElement('div');
+                const sev = (gap.severity || 'medium').toLowerCase();
+                card.className = `item-card gap-${sev}`;
+                card.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                        <h4 style="font-family: Outfit, sans-serif; font-size: 1rem; font-weight: 800; color: #0F172A;">${gap.area}</h4>
+                        <span style="font-size: 0.68rem; font-weight: 800; padding: 3px 8px; border-radius: 4px; background: #EFF6FF; color: #1D4ED8;">${gap.severity.toUpperCase()}</span>
+                    </div>
+                    <p style="font-size: 0.86rem; color: #475569; margin-bottom: 8px;"><strong>Why The Employer Cares:</strong> ${gap.reason}</p>
+                    <div style="background: #F0F6FE; border: 1px solid #BFDBFE; border-radius: 8px; padding: 10px 12px; font-size: 0.86rem;">
+                        <span style="color: #1D4ED8; font-weight: 800;">💡 How You Can Add This:</span>
+                        <span style="color: #0F172A; font-weight: 600;"> ${gap.recommendation}</span>
+                    </div>
+                `;
+                gapsContainer.appendChild(card);
+            });
+
+            // Superpowers
+            const superContainer = document.getElementById('superpowers-container');
+            superContainer.innerHTML = '';
+            (report.positives || []).forEach(pos => {
+                const card = document.createElement('div');
+                card.className = 'item-card';
+                card.style.borderLeft = '4px solid #10B981';
+                card.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span style="color: #059669; font-size: 1.2rem; font-weight: 900;">★</span>
+                        <span style="color: #0F172A; font-weight: 700; font-size: 0.92rem;">${pos}</span>
+                    </div>
+                `;
+                superContainer.appendChild(card);
+            });
+
+            // Keywords
+            const missingKw = document.getElementById('missing-keywords-container');
+            const presentKw = document.getElementById('present-keywords-container');
+            missingKw.innerHTML = (report.missing_keywords && report.missing_keywords.length)
+                ? report.missing_keywords.map(k => `<span class="pill pill-missing">${k}</span>`).join('')
+                : '<p style="color: #059669; font-size: 0.85rem; font-weight: 700;">🎉 No critical missing keywords!</p>';
+
+            presentKw.innerHTML = (report.present_keywords && report.present_keywords.length)
+                ? report.present_keywords.map(k => `<span class="pill pill-present">${k}</span>`).join('')
+                : '<p style="color: #64748B; font-size: 0.85rem;">No matching keywords detected.</p>';
+
+            // Bullet rewrites
+            const rewritesContainer = document.getElementById('rewrites-container');
+            rewritesContainer.innerHTML = '';
+            (report.bullet_suggestions || []).forEach((b, idx) => {
+                const card = document.createElement('div');
+                card.className = 'item-card';
+                card.innerHTML = `
+                    <div style="font-size: 0.74rem; font-weight: 800; color: #7C3AED; margin-bottom: 6px; letter-spacing: 0.06em;">UPGRADE #${idx + 1}</div>
+                    <div style="margin-bottom: 8px; font-size: 0.86rem;">
+                        <span style="color: #DC2626; font-weight: 800;">❌ Plain Line:</span>
+                        <span style="color: #64748B; text-decoration: line-through;"> ${b.original}</span>
+                    </div>
+                    <div style="background: #F0FDF4; border-left: 3.5px solid #16A34A; border-radius: 6px; padding: 10px 12px; margin-bottom: 8px; font-size: 0.88rem;">
+                        <span style="color: #15803D; font-weight: 800;">⚡ Upgraded Line:</span>
+                        <span style="color: #0F172A; font-weight: 700;"> ${b.suggested}</span>
+                    </div>
+                    <div style="font-size: 0.82rem; color: #475569;">
+                        <strong style="color: #1E40AF;">Why This Wins:</strong> ${b.reason}
+                    </div>
+                `;
+                rewritesContainer.appendChild(card);
+            });
+
+            // Interview Talking Points
+            const interviewContainer = document.getElementById('interview-container');
+            interviewContainer.innerHTML = '';
+            (report.interview_talking_points || []).forEach((point, idx) => {
+                const card = document.createElement('div');
+                card.className = 'item-card';
+                card.style.borderLeft = '4px solid #7C3AED';
+                card.innerHTML = `
+                    <div style="font-size: 0.74rem; font-weight: 800; color: #7C3AED; margin-bottom: 4px;">WINNING TALKING POINT #${idx + 1}</div>
+                    <p style="font-size: 0.94rem; color: #0F172A; font-weight: 600; line-height: 1.5;">"${point}"</p>
+                `;
+                interviewContainer.appendChild(card);
+            });
+
+            // Roadmaps
+            const roadmapsContainer = document.getElementById('roadmaps-container');
+            roadmapsContainer.innerHTML = '';
+            (data.roadmap_recommendations || []).forEach(r => {
+                const card = document.createElement('a');
+                card.className = 'roadmap-card';
+                card.href = r.url;
+                card.target = '_blank';
+                card.rel = 'noopener noreferrer';
+                card.innerHTML = `
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                            <span style="font-size: 1.4rem;">${r.icon || '🗺️'}</span>
+                            <span style="font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 4px; background: #EDE9FE; color: #6D28D9;">${r.tag || 'Guide'}</span>
+                        </div>
+                        <h4 style="font-family: Outfit, sans-serif; font-size: 1rem; font-weight: 800; color: #0F172A; margin-bottom: 4px;">${r.title}</h4>
+                        <p style="font-size: 0.82rem; color: #475569; margin-bottom: 10px;">${r.reason}</p>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; font-weight: 700; color: #7C3AED;">
+                        <span>⏱️ ${r.time_estimate || '2-4 Weeks'}</span>
+                        <span>Open on roadmap.sh ↗</span>
+                    </div>
+                `;
+                roadmapsContainer.appendChild(card);
+            });
+        }
+
+        function setMetric(id, val) {
+            document.getElementById(`metric-${id}`).textContent = `${val}%`;
+            document.getElementById(`fill-${id}`).style.width = `${val}%`;
+        }
+
+        // Export Handlers
+        document.getElementById('btn-download-json').addEventListener('click', () => {
+            if (!lastReportData) return;
+            const blob = new Blob([JSON.stringify(lastReportData, null, 2)], { type: 'application/json' });
+            downloadBlob(blob, 'nextmove_analysis.json');
+        });
+
+        document.getElementById('btn-download-md').addEventListener('click', () => {
+            if (!lastReportData) return;
+            const r = lastReportData.report;
+            const md = `# Next Move AI • Match Report
+Target Role: ${lastReportData.target_role}
+Fit Score: ${r.match_score}%
+
+## Summary
+${r.summary}
+
+## Score Breakdown
+- Tech Skills: ${r.score_breakdown.technical_skills}%
+- Experience: ${r.score_breakdown.experience_alignment}%
+- Education & Certs: ${r.score_breakdown.education_and_certifications}%
+- Soft Skills: ${r.score_breakdown.soft_skills}%
+
+## Top Strengths
+${(r.positives || []).map(p => `- ${p}`).join('\n')}
+
+## Missing Areas
+${(r.target_areas || []).map(g => `- [${g.severity}] ${g.area}: ${g.recommendation}`).join('\n')}
+`;
+            const blob = new Blob([md], { type: 'text/markdown' });
+            downloadBlob(blob, 'nextmove_gameplan.md');
+        });
+
+        function downloadBlob(blob, filename) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
