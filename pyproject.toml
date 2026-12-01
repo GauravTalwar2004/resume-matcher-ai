@@ -1,0 +1,17 @@
+[project]
+name = "next-move-ai"
+version = "2.0.0"
+description = "Next Move AI - Smart Resume Matcher & Career Launcher"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.110.0",
+    "python-multipart>=0.0.9",
+    "pydantic>=2.7.0",
+    "pypdf>=4.2.0",
+    "python-docx>=1.1.0",
+    "google-genai>=0.1.1",
+    "python-dotenv>=1.0.1",
+]
+
+[tool.vercel]
+entrypoint = "api.index:app"
