@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Next Move AI • Smart Resume Matcher & Career Launcher</title>
+    <meta name="description" content="Align your career DNA with top job requisitions. Instant ATS scoring, resume bullet upgrades, interview talking points, live job portals, and roadmap.sh guides.">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
-    
+
     <!-- Google Fonts: Outfit + Plus Jakarta Sans + Space Grotesk -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,18 +15,30 @@
     <style>
         :root {
             --primary: #0052FF;
-            --primary-dark: #1E3A8A;
-            --primary-light: #EEF4FC;
-            --accent-purple: #7C3AED;
-            --accent-emerald: #10B981;
-            --accent-amber: #F59E0B;
-            --accent-rose: #EF4444;
-            --text-main: #0F172A;
-            --text-muted: #64748B;
-            --card-bg: rgba(255, 255, 255, 0.94);
-            --card-border: rgba(226, 232, 240, 0.9);
-            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
-            --glow-primary: rgba(0, 82, 255, 0.18);
+            --primary-deep: #1D4ED8;
+            --primary-soft: #EFF6FF;
+            --violet: #7C3AED;
+            --violet-soft: #F5F3FF;
+            --emerald: #059669;
+            --emerald-bright: #10B981;
+            --emerald-soft: #ECFDF5;
+            --amber: #D97706;
+            --amber-soft: #FFFBEB;
+            --rose: #DC2626;
+            --rose-soft: #FEF2F2;
+            --ink: #0F172A;
+            --ink-secondary: #334155;
+            --muted: #64748B;
+            --border: rgba(203, 213, 225, 0.72);
+            --border-strong: rgba(148, 163, 184, 0.45);
+            --glass: rgba(255, 255, 255, 0.88);
+            --glass-strong: rgba(255, 255, 255, 0.96);
+            --shadow-sm: 0 4px 14px -2px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 12px 32px -6px rgba(15, 23, 42, 0.08), 0 4px 12px -4px rgba(0, 82, 255, 0.04);
+            --shadow-lg: 0 22px 48px -12px rgba(0, 82, 255, 0.14), 0 8px 20px -6px rgba(15, 23, 42, 0.06);
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-sm: 10px;
         }
 
         * {
@@ -34,279 +47,535 @@
             padding: 0;
         }
 
-        body {
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            color: var(--text-main);
-            background-color: #F8FAFD;
-            background-image:
-                radial-gradient(rgba(0, 82, 255, 0.08) 1.2px, transparent 1.2px),
-                radial-gradient(circle at 50% -10%, rgba(99, 102, 241, 0.16) 0%, transparent 60%),
-                radial-gradient(circle at 92% 15%, rgba(124, 58, 237, 0.14) 0%, transparent 45%),
-                radial-gradient(circle at 8% 25%, rgba(0, 102, 255, 0.12) 0%, transparent 45%),
-                radial-gradient(circle at 80% 65%, rgba(14, 165, 233, 0.10) 0%, transparent 50%),
-                linear-gradient(180deg, #FAFDFE 0%, #F1F6FD 40%, #EEF4FC 100%);
-            background-size: 26px 26px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
-            background-attachment: fixed;
-            min-height: 100vh;
-            line-height: 1.5;
-            -webkit-font-smoothing: antialiased;
+        html {
+            scroll-behavior: smooth;
         }
 
-        /* Ambient floating luminous flares */
-        .ambient-flare-1 {
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--ink);
+            background-color: #F6F9FE;
+            background-image:
+                radial-gradient(rgba(0, 82, 255, 0.075) 1.25px, transparent 1.25px),
+                radial-gradient(circle at 50% -12%, rgba(99, 102, 241, 0.18) 0%, transparent 58%),
+                radial-gradient(circle at 92% 14%, rgba(124, 58, 237, 0.15) 0%, transparent 44%),
+                radial-gradient(circle at 8% 24%, rgba(0, 102, 255, 0.14) 0%, transparent 46%),
+                radial-gradient(circle at 82% 70%, rgba(14, 165, 233, 0.11) 0%, transparent 50%),
+                linear-gradient(180deg, #FAFDFE 0%, #F1F6FD 48%, #EAF2FC 100%);
+            background-size: 28px 28px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+            background-attachment: fixed;
+            min-height: 100vh;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* ── Ambient Floating Aurora Orbs ── */
+        .ambient-flare-1,
+        .ambient-flare-2,
+        .ambient-flare-3 {
             position: fixed;
-            top: -120px;
-            right: -80px;
-            width: 650px;
-            height: 650px;
-            background: radial-gradient(circle, rgba(124, 58, 237, 0.15) 0%, rgba(0, 82, 255, 0.08) 45%, transparent 70%);
             border-radius: 50%;
-            filter: blur(40px);
             pointer-events: none;
             z-index: 0;
-            animation: pulseOrb 12s ease-in-out infinite alternate;
+        }
+
+        .ambient-flare-1 {
+            top: -140px;
+            right: -90px;
+            width: 680px;
+            height: 680px;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.16) 0%, rgba(0, 82, 255, 0.08) 45%, transparent 72%);
+            filter: blur(48px);
+            animation: pulseOrb 13s ease-in-out infinite alternate;
         }
 
         .ambient-flare-2 {
-            position: fixed;
-            bottom: -150px;
-            left: -100px;
-            width: 680px;
-            height: 680px;
-            background: radial-gradient(circle, rgba(14, 165, 233, 0.14) 0%, rgba(99, 102, 241, 0.06) 45%, transparent 70%);
-            border-radius: 50%;
-            filter: blur(45px);
-            pointer-events: none;
-            z-index: 0;
-            animation: pulseOrbSlow 16s ease-in-out infinite alternate;
+            bottom: -160px;
+            left: -110px;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.15) 0%, rgba(99, 102, 241, 0.07) 45%, transparent 72%);
+            filter: blur(50px);
+            animation: pulseOrbSlow 17s ease-in-out infinite alternate;
+        }
+
+        .ambient-flare-3 {
+            top: 38%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 520px;
+            height: 320px;
+            background: radial-gradient(ellipse, rgba(0, 82, 255, 0.07) 0%, transparent 70%);
+            filter: blur(60px);
         }
 
         @keyframes pulseOrb {
             0% { transform: scale(1) translate(0, 0); opacity: 0.85; }
-            50% { transform: scale(1.08) translate(-20px, 25px); opacity: 1; }
-            100% { transform: scale(0.96) translate(15px, -15px); opacity: 0.85; }
+            50% { transform: scale(1.09) translate(-24px, 28px); opacity: 1; }
+            100% { transform: scale(0.95) translate(16px, -16px); opacity: 0.85; }
         }
 
         @keyframes pulseOrbSlow {
             0% { transform: scale(1) translate(0, 0); opacity: 0.8; }
-            50% { transform: scale(1.06) translate(25px, -20px); opacity: 0.95; }
-            100% { transform: scale(0.94) translate(-15px, 15px); opacity: 0.8; }
+            50% { transform: scale(1.07) translate(28px, -22px); opacity: 0.96; }
+            100% { transform: scale(0.94) translate(-16px, 16px); opacity: 0.8; }
         }
 
-        .container {
-            max-width: 1140px;
+        /* ── Top Floating Glass Navbar ── */
+        .top-nav-wrap {
+            position: sticky;
+            top: 14px;
+            z-index: 40;
+            max-width: 1160px;
             margin: 0 auto;
-            padding: 30px 20px 80px 20px;
+            padding: 0 20px;
+        }
+
+        .top-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.82);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 8px 30px -6px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 9999px;
+            padding: 8px 14px 8px 18px;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--ink);
+        }
+
+        .nav-brand-dot {
+            width: 30px;
+            height: 30px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #0052FF 0%, #7C3AED 100%);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFFFFF;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 12px rgba(0, 82, 255, 0.28);
+        }
+
+        .nav-brand-name {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 900;
+            font-size: 1rem;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+        }
+
+        .nav-brand-tag {
+            font-size: 0.68rem;
+            font-weight: 800;
+            color: var(--primary);
+            background: var(--primary-soft);
+            padding: 2px 8px;
+            border-radius: 9999px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: #065F46;
+            background: rgba(236, 253, 245, 0.92);
+            border: 1px solid rgba(167, 243, 208, 0.9);
+            padding: 5px 12px;
+            border-radius: 9999px;
+        }
+
+        .nav-reset-btn {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--ink-secondary);
+            background: #F1F5F9;
+            border: 1px solid #E2E8F0;
+            padding: 6px 13px;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nav-reset-btn:hover {
+            background: #FFFFFF;
+            color: var(--primary);
+            border-color: rgba(0, 82, 255, 0.35);
+            box-shadow: 0 4px 12px rgba(0, 82, 255, 0.1);
+        }
+
+        @media (max-width: 640px) {
+            .nav-brand-tag { display: none; }
+            .nav-status span:last-child { display: none; }
+        }
+
+        /* ── Main Container ── */
+        .container {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 24px 20px 84px 20px;
             position: relative;
             z-index: 1;
         }
 
-        /* Header & Hero */
+        /* ── Hero Section ── */
         .hero {
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 34px;
+            padding-top: 6px;
         }
 
         .logo-wrapper {
-            margin-bottom: 12px;
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+
+        .logo-wrapper::before {
+            content: '';
+            position: absolute;
+            width: 260px;
+            height: 115px;
+            background: radial-gradient(ellipse at center, rgba(0, 82, 255, 0.20) 0%, rgba(124, 58, 237, 0.12) 52%, transparent 76%);
+            filter: blur(26px);
+            z-index: 0;
+            pointer-events: none;
         }
 
         .logo-img {
-            max-width: 200px;
+            max-width: 196px;
             height: auto;
-            filter: drop-shadow(0 8px 20px rgba(0, 102, 255, 0.16));
-            transition: transform 0.25s ease;
+            position: relative;
+            z-index: 1;
+            filter: drop-shadow(0 10px 24px rgba(0, 82, 255, 0.18));
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .logo-img:hover {
-            transform: scale(1.03);
+            transform: scale(1.04) translateY(-2px);
         }
 
         .badge-pill {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(238, 242, 255, 0.90) 100%);
-            border: 1.5px solid rgba(0, 82, 255, 0.28);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(238, 242, 255, 0.92) 100%);
+            border: 1.5px solid rgba(0, 82, 255, 0.24);
             color: #1D4ED8;
             padding: 6px 18px;
             border-radius: 9999px;
-            font-size: 0.76rem;
+            font-size: 0.74rem;
             font-weight: 800;
-            letter-spacing: 0.08em;
+            letter-spacing: 0.09em;
             text-transform: uppercase;
-            margin-bottom: 14px;
-            box-shadow: 0 4px 16px -2px rgba(0, 82, 255, 0.16);
+            margin-bottom: 16px;
+            box-shadow: 0 6px 20px -4px rgba(0, 82, 255, 0.18), inset 0 1px 0 #FFFFFF;
             backdrop-filter: blur(12px);
             font-family: 'Outfit', sans-serif;
         }
 
         .hero-title {
             font-family: 'Outfit', sans-serif;
-            font-size: 2.35rem;
+            font-size: clamp(2rem, 4.2vw, 3rem);
             font-weight: 900;
-            background: linear-gradient(135deg, #0A192F 0%, #1E3A8A 50%, #0F172A 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            line-height: 1.2;
-            margin-bottom: 10px;
-            letter-spacing: -0.03em;
+            color: #0B1730;
+            line-height: 1.12;
+            margin-bottom: 14px;
+            letter-spacing: -0.035em;
         }
 
         .gradient-text {
-            background: linear-gradient(135deg, #0052FF 0%, #6366F1 50%, #7C3AED 100%);
+            background: linear-gradient(110deg, #0052FF 0%, #4F46E5 42%, #7C3AED 78%, #0EA5E9 100%);
+            background-size: 200% auto;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            animation: gradientFlow 7s ease infinite;
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
 
         .hero-subtitle {
-            font-size: 0.98rem;
+            font-size: 1.02rem;
             color: #475569;
-            max-width: 740px;
-            margin: 0 auto 18px auto;
+            max-width: 720px;
+            margin: 0 auto 22px auto;
             font-weight: 500;
-            line-height: 1.6;
+            line-height: 1.65;
         }
 
         .hero-feature-pills {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 8px;
-            margin-bottom: 24px;
+            gap: 10px;
         }
 
         .feature-pill {
-            background: rgba(255, 255, 255, 0.88);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.9);
             border: 1px solid rgba(207, 226, 254, 0.95);
             color: #1E3A8A;
             font-size: 0.78rem;
             font-weight: 700;
-            padding: 5px 14px;
+            padding: 6px 15px;
             border-radius: 9999px;
-            box-shadow: 0 2px 8px rgba(29, 78, 216, 0.05);
+            box-shadow: 0 3px 10px rgba(29, 78, 216, 0.06);
+            backdrop-filter: blur(10px);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
         }
 
-        /* Input Grid */
+        .feature-pill:hover {
+            transform: translateY(-2px);
+            border-color: rgba(0, 82, 255, 0.4);
+            box-shadow: 0 8px 18px rgba(0, 82, 255, 0.12);
+        }
+
+        /* ── Input Workspace Grid ── */
         .input-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 24px;
-            margin-bottom: 24px;
+            margin-bottom: 26px;
         }
 
-        @media (max-width: 860px) {
+        @media (max-width: 880px) {
             .input-grid {
                 grid-template-columns: 1fr;
-            }
-            .hero-title {
-                font-size: 1.85rem;
             }
         }
 
         .card {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 16px;
-            padding: 22px;
-            box-shadow: var(--card-shadow);
-            backdrop-filter: blur(14px);
-            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            background: var(--glass);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            outline: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-md);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, outline-color 0.25s ease;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #0052FF 0%, #3B82F6 100%);
+            opacity: 0.9;
+        }
+
+        .card.card-jd::before {
+            background: linear-gradient(90deg, #7C3AED 0%, #A855F7 100%);
         }
 
         .card:hover {
-            border-color: rgba(0, 82, 255, 0.35);
-            box-shadow: 0 12px 28px -5px rgba(0, 82, 255, 0.08);
+            outline-color: rgba(0, 82, 255, 0.38);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card.card-jd:hover {
+            outline-color: rgba(124, 58, 237, 0.38);
+            box-shadow: 0 22px 48px -12px rgba(124, 58, 237, 0.15), 0 8px 20px -6px rgba(15, 23, 42, 0.06);
         }
 
         .card-header {
             display: flex;
             align-items: center;
+            justify-content: space-between;
             gap: 10px;
             margin-bottom: 6px;
         }
 
+        .card-header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
         .step-badge {
-            background: linear-gradient(135deg, #0052FF 0%, #3B82F6 100%);
+            background: linear-gradient(135deg, #0052FF 0%, #2563EB 100%);
             color: #FFFFFF;
             font-family: 'Space Grotesk', sans-serif;
             font-size: 0.68rem;
             font-weight: 800;
-            padding: 3px 8px;
-            border-radius: 6px;
-            letter-spacing: 0.06em;
+            padding: 4px 9px;
+            border-radius: 7px;
+            letter-spacing: 0.07em;
             text-transform: uppercase;
+            box-shadow: 0 3px 10px rgba(0, 82, 255, 0.28);
         }
 
         .step-badge.step-2 {
             background: linear-gradient(135deg, #7C3AED 0%, #9333EA 100%);
+            box-shadow: 0 3px 10px rgba(124, 58, 237, 0.28);
         }
 
         .card-title {
             font-family: 'Outfit', sans-serif;
-            font-size: 1.05rem;
+            font-size: 1.08rem;
             font-weight: 800;
-            color: #0F172A;
+            color: var(--ink);
+            letter-spacing: -0.02em;
+        }
+
+        .word-counter {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--muted);
+            background: #F1F5F9;
+            padding: 3px 9px;
+            border-radius: 9999px;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+
+        .word-counter.has-content {
+            background: var(--emerald-soft);
+            color: var(--emerald);
         }
 
         .card-caption {
-            font-size: 0.82rem;
-            color: #64748B;
-            margin-bottom: 14px;
+            font-size: 0.83rem;
+            color: var(--muted);
+            margin-bottom: 16px;
         }
 
-        /* File Upload Dropzone */
+        /* ── Dropzones ── */
         .dropzone {
-            border: 2px dashed rgba(0, 82, 255, 0.35);
-            border-radius: 12px;
-            padding: 24px 16px;
+            border: 2px dashed rgba(0, 82, 255, 0.3);
+            border-radius: var(--radius-md);
+            padding: 18px 16px;
             text-align: center;
-            background: rgba(240, 246, 254, 0.6);
+            background: linear-gradient(180deg, rgba(240, 246, 255, 0.75) 0%, rgba(238, 244, 255, 0.45) 100%);
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.22s ease;
             position: relative;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            text-align: left;
         }
 
-        .dropzone:hover, .dropzone.dragover {
+        .dropzone:hover,
+        .dropzone.dragover {
             border-color: var(--primary);
-            background: rgba(238, 244, 255, 0.95);
-            transform: translateY(-1px);
+            background: rgba(235, 243, 255, 0.96);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px -8px rgba(0, 82, 255, 0.22);
         }
 
-        .dropzone-icon {
-            font-size: 2rem;
-            margin-bottom: 6px;
+        .dropzone-icon-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: #FFFFFF;
+            border: 1px solid rgba(0, 82, 255, 0.16);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(0, 82, 255, 0.08);
+        }
+
+        .dropzone-purple {
+            border-color: rgba(124, 58, 237, 0.3);
+            background: linear-gradient(180deg, rgba(245, 243, 255, 0.8) 0%, rgba(237, 233, 254, 0.45) 100%);
+        }
+
+        .dropzone-purple .dropzone-icon-box {
+            border-color: rgba(124, 58, 237, 0.18);
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.08);
+        }
+
+        .dropzone-purple:hover,
+        .dropzone-purple.dragover {
+            border-color: var(--violet);
+            background: rgba(243, 238, 255, 0.98);
+            box-shadow: 0 10px 22px -8px rgba(124, 58, 237, 0.22);
         }
 
         .dropzone-text {
-            font-size: 0.88rem;
+            font-size: 0.87rem;
             font-weight: 700;
             color: #1E3A8A;
         }
 
-        .dropzone-sub {
-            font-size: 0.76rem;
-            color: #64748B;
-            margin-top: 4px;
+        .dropzone-purple .dropzone-text {
+            color: #5B21B6;
         }
 
+        .dropzone-sub {
+            font-size: 0.75rem;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        /* File Preview Pill */
         .file-preview {
             display: none;
             align-items: center;
             justify-content: space-between;
-            background: #EFF6FF;
-            border: 1px solid #BFDBFE;
-            padding: 10px 14px;
-            border-radius: 8px;
-            margin-bottom: 12px;
+            gap: 10px;
+            background: linear-gradient(135deg, #EFF6FF 0%, #E0E7FF 100%);
+            border: 1.5px solid #93C5FD;
+            padding: 11px 14px;
+            border-radius: 12px;
+            margin-bottom: 14px;
             font-size: 0.84rem;
+            animation: slideIn 0.25s ease;
+        }
+
+        .file-preview.jd-preview {
+            background: linear-gradient(135deg, #F5F3FF 0%, #EDE9FE 100%);
+            border-color: #C4B5FD;
         }
 
         .file-info {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 9px;
             color: #1E40AF;
             font-weight: 700;
             overflow: hidden;
@@ -314,88 +583,170 @@
             white-space: nowrap;
         }
 
+        .jd-preview .file-info {
+            color: #5B21B6;
+        }
+
         .btn-clear-file {
-            background: none;
-            border: none;
-            color: #EF4444;
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(239, 68, 68, 0.25);
+            color: var(--rose);
             cursor: pointer;
             font-weight: 800;
-            font-size: 0.85rem;
-            padding: 2px 6px;
+            font-size: 0.76rem;
+            padding: 4px 10px;
+            border-radius: 8px;
+            flex-shrink: 0;
+            transition: all 0.15s ease;
         }
 
         .btn-clear-file:hover {
-            text-decoration: underline;
+            background: var(--rose);
+            color: #FFFFFF;
         }
 
-        /* Textarea inputs */
+        /* Textarea & Action Bar */
+        .textarea-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 7px;
+            margin-top: 2px;
+        }
+
+        .textarea-label {
+            font-size: 0.74rem;
+            font-weight: 800;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .textarea-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .mini-action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #F8FAFC;
+            border: 1px solid #CBD5E1;
+            color: #1E3A8A;
+            font-size: 0.73rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .mini-action-btn:hover {
+            background: #EFF6FF;
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        .mini-action-btn.clear-btn {
+            color: var(--muted);
+        }
+
+        .mini-action-btn.clear-btn:hover {
+            color: var(--rose);
+            border-color: #FCA5A5;
+            background: var(--rose-soft);
+        }
+
         textarea {
             width: 100%;
             border: 1.5px solid #CBD5E1;
-            border-radius: 10px;
-            padding: 12px 14px;
+            border-radius: 12px;
+            padding: 13px 15px;
             font-family: 'Plus Jakarta Sans', sans-serif;
             font-size: 0.88rem;
-            color: #0F172A;
-            background: #FFFFFF;
+            line-height: 1.6;
+            color: var(--ink);
+            background: rgba(255, 255, 255, 0.96);
             resize: vertical;
             outline: none;
-            transition: border-color 0.2s, box-shadow 0.2s;
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+        }
+
+        textarea::placeholder {
+            color: #94A3B8;
         }
 
         textarea:focus {
             border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(0, 82, 255, 0.12);
+            background: #FFFFFF;
+            box-shadow: 0 0 0 4px rgba(0, 82, 255, 0.12);
         }
 
-        .toggle-text-btn {
-            background: none;
-            border: none;
-            color: var(--primary);
-            font-size: 0.8rem;
-            font-weight: 700;
-            cursor: pointer;
-            padding: 4px 0;
-            display: inline-block;
+        .card-jd textarea:focus {
+            border-color: var(--violet);
+            box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.12);
         }
 
-        .toggle-text-btn:hover {
-            text-decoration: underline;
-        }
-
-        /* Action Button */
+        /* ── Primary Shimmer Action Button & Live Progress Stepper ── */
         .action-area {
             text-align: center;
-            margin: 10px 0 36px 0;
+            margin: 8px 0 40px 0;
         }
 
         .btn-analyze {
+            position: relative;
+            overflow: hidden;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            background: linear-gradient(135deg, #0052FF 0%, #1D4ED8 100%);
+            gap: 11px;
+            background: linear-gradient(135deg, #0052FF 0%, #4F46E5 52%, #7C3AED 100%);
+            background-size: 180% auto;
             color: #FFFFFF;
             border: none;
-            border-radius: 12px;
-            padding: 14px 38px;
+            border-radius: 14px;
+            padding: 16px 44px;
             font-family: 'Outfit', sans-serif;
-            font-size: 1.05rem;
+            font-size: 1.08rem;
             font-weight: 800;
             cursor: pointer;
-            box-shadow: 0 8px 24px rgba(0, 82, 255, 0.35);
-            transition: all 0.25s ease;
+            box-shadow: 0 12px 30px -4px rgba(0, 82, 255, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
             letter-spacing: -0.01em;
         }
 
-        .btn-analyze:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 30px rgba(0, 82, 255, 0.45);
-            background: linear-gradient(135deg, #105DFB 0%, #1E40AF 100%);
+        .btn-analyze::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 80%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.26), transparent);
+            transform: skewX(-22deg);
+            transition: left 0.65s ease;
+        }
+
+        .btn-analyze:hover:not(:disabled) {
+            background-position: right center;
+            transform: translateY(-2.5px) scale(1.01);
+            box-shadow: 0 18px 38px -6px rgba(79, 70, 229, 0.5);
+        }
+
+        .btn-analyze:hover:not(:disabled)::after {
+            left: 140%;
+        }
+
+        .btn-analyze:active:not(:disabled) {
+            transform: translateY(0) scale(0.99);
         }
 
         .btn-analyze:disabled {
-            opacity: 0.65;
+            opacity: 0.78;
             cursor: not-allowed;
             transform: none;
         }
@@ -404,184 +755,371 @@
             display: none;
             width: 20px;
             height: 20px;
-            border: 3px solid rgba(255, 255, 255, 0.3);
+            border: 3px solid rgba(255, 255, 255, 0.32);
             border-top: 3px solid #FFFFFF;
             border-radius: 50%;
-            animation: spin 0.8s linear infinite;
+            animation: spin 0.75s linear infinite;
         }
 
         @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+            to { transform: rotate(360deg); }
         }
 
-        .status-message {
-            margin-top: 10px;
-            font-size: 0.85rem;
+        /* Multi-step Progress Pill Bar during Analysis */
+        .analysis-progress {
+            display: none;
+            max-width: 660px;
+            margin: 18px auto 0 auto;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(203, 213, 225, 0.8);
+            border-radius: 16px;
+            padding: 16px 20px;
+            box-shadow: var(--shadow-md);
+            backdrop-filter: blur(14px);
+        }
+
+        .progress-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        @media (max-width: 600px) {
+            .progress-steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .p-step {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.76rem;
             font-weight: 700;
-            color: var(--primary);
-            min-height: 20px;
+            color: #94A3B8;
+            padding: 6px 10px;
+            border-radius: 9px;
+            background: #F8FAFC;
+            transition: all 0.3s ease;
         }
 
-        /* ── Results Container ── */
+        .p-step.active {
+            color: var(--primary);
+            background: var(--primary-soft);
+            box-shadow: inset 0 0 0 1px rgba(0, 82, 255, 0.25);
+        }
+
+        .p-step.done {
+            color: var(--emerald);
+            background: var(--emerald-soft);
+        }
+
+        /* ── Results Dashboard Section ── */
         #results-section {
             display: none;
-            animation: fadeIn 0.4s ease forwards;
+            animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(12px); }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(18px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Score Banner */
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Dynamic Spotlight Banner */
+        .spotlight-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 18px 24px;
+            border-radius: 18px;
+            margin-bottom: 22px;
+            box-shadow: var(--shadow-md);
+            flex-wrap: wrap;
+        }
+
+        .spotlight-jobs {
+            background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 55%, #EFF6FF 100%);
+            border: 1.5px solid #6EE7B7;
+        }
+
+        .spotlight-roadmap {
+            background: linear-gradient(135deg, #EEF2FF 0%, #F5F3FF 60%, #E0E7FF 100%);
+            border: 1.5px solid #A5B4FC;
+        }
+
+        .spotlight-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .spotlight-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.88);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+            flex-shrink: 0;
+        }
+
+        .spotlight-cta {
+            border: none;
+            color: #FFFFFF;
+            padding: 11px 20px;
+            border-radius: 11px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 0.86rem;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .spotlight-cta:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Executive Score Hero Card with SVG Ring Gauge */
         .score-banner {
             display: grid;
-            grid-template-columns: 240px 1fr;
-            gap: 24px;
-            background: #FFFFFF;
-            border: 1px solid rgba(226, 232, 240, 0.9);
-            border-radius: 18px;
-            padding: 26px;
-            box-shadow: 0 12px 32px -4px rgba(0, 82, 255, 0.08);
-            margin-bottom: 24px;
+            grid-template-columns: 230px 1fr;
+            gap: 28px;
+            background: var(--glass-strong);
+            border: 1px solid rgba(255, 255, 255, 0.98);
+            outline: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 28px 30px;
+            box-shadow: var(--shadow-lg);
+            backdrop-filter: blur(20px);
+            margin-bottom: 22px;
             align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .score-banner::after {
+            content: '';
+            position: absolute;
+            top: -80px;
+            right: -60px;
+            width: 260px;
+            height: 260px;
+            background: radial-gradient(circle, rgba(0, 82, 255, 0.08) 0%, transparent 70%);
+            pointer-events: none;
         }
 
         @media (max-width: 768px) {
             .score-banner {
                 grid-template-columns: 1fr;
                 text-align: center;
+                padding: 24px 20px;
             }
         }
 
-        .score-dial {
+        .gauge-wrap {
+            position: relative;
+            width: 186px;
+            height: 186px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gauge-svg {
+            width: 186px;
+            height: 186px;
+            transform: rotate(-90deg);
+            filter: drop-shadow(0 8px 18px rgba(0, 82, 255, 0.18));
+        }
+
+        .gauge-track {
+            fill: none;
+            stroke: #E2E8F0;
+            stroke-width: 13;
+        }
+
+        .gauge-fill {
+            fill: none;
+            stroke-width: 13;
+            stroke-linecap: round;
+            stroke-dasharray: 490;
+            stroke-dashoffset: 490;
+            transition: stroke-dashoffset 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .gauge-center {
+            position: absolute;
+            inset: 0;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 16px;
-            background: linear-gradient(135deg, #F0F6FE 0%, #EEF2FF 100%);
-            border-radius: 16px;
-            border: 1.5px solid rgba(0, 82, 255, 0.2);
         }
 
         .score-number {
             font-family: 'Space Grotesk', sans-serif;
-            font-size: 3.5rem;
-            font-weight: 900;
+            font-size: 3.1rem;
+            font-weight: 800;
             line-height: 1;
-            background: linear-gradient(135deg, #0052FF 0%, #7C3AED 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: var(--ink);
+            letter-spacing: -0.04em;
         }
 
         .score-sub {
-            font-size: 0.74rem;
+            font-size: 0.68rem;
             font-weight: 800;
-            letter-spacing: 0.08em;
+            letter-spacing: 0.1em;
             text-transform: uppercase;
-            color: #64748B;
-            margin-top: 4px;
+            color: var(--muted);
+            margin-top: 6px;
+        }
+
+        .verdict-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .verdict-row {
+                justify-content: center;
+            }
         }
 
         .verdict-badge {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             font-family: 'Outfit', sans-serif;
-            font-size: 0.78rem;
+            font-size: 0.75rem;
             font-weight: 800;
-            letter-spacing: 0.06em;
+            letter-spacing: 0.07em;
             text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 9999px;
+        }
+
+        .verdict-winner { background: #ECFDF5; color: #065F46; border: 1.5px solid #6EE7B7; }
+        .verdict-strong { background: #EFF6FF; color: #1E40AF; border: 1.5px solid #93C5FD; }
+        .verdict-competitive { background: #FFFBEB; color: #92400E; border: 1.5px solid #FCD34D; }
+        .verdict-growth { background: #FEF2F2; color: #991B1B; border: 1.5px solid #FCA5A5; }
+
+        .role-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: #4338CA;
+            background: #EEF2FF;
+            border: 1px solid #C7D2FE;
             padding: 4px 12px;
             border-radius: 9999px;
-            margin-bottom: 8px;
-        }
-
-        .verdict-winner {
-            background: #ECFDF5;
-            color: #065F46;
-            border: 1px solid #A7F3D0;
-        }
-
-        .verdict-strong {
-            background: #EFF6FF;
-            color: #1E40AF;
-            border: 1px solid #BFDBFE;
-        }
-
-        .verdict-competitive {
-            background: #FFFBEB;
-            color: #92400E;
-            border: 1px solid #FDE68A;
-        }
-
-        .verdict-growth {
-            background: #FEF2F2;
-            color: #991B1B;
-            border: 1px solid #FECACA;
         }
 
         .role-title {
             font-family: 'Outfit', sans-serif;
-            font-size: 1.45rem;
-            font-weight: 800;
-            color: #0F172A;
-            margin-bottom: 8px;
+            font-size: 1.55rem;
+            font-weight: 900;
+            color: var(--ink);
+            margin-bottom: 10px;
+            letter-spacing: -0.025em;
         }
 
         .summary-text {
-            font-size: 0.92rem;
+            font-size: 0.94rem;
             color: #475569;
-            line-height: 1.6;
+            line-height: 1.7;
         }
 
-        /* 4 Metrics Grid */
+        /* ── 4 Metric Breakdown Cards ── */
         .metrics-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 16px;
-            margin-bottom: 24px;
+            margin-bottom: 26px;
         }
 
-        @media (max-width: 900px) {
-            .metrics-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
+        @media (max-width: 920px) {
+            .metrics-grid { grid-template-columns: repeat(2, 1fr); }
         }
 
         @media (max-width: 480px) {
-            .metrics-grid {
-                grid-template-columns: 1fr;
-            }
+            .metrics-grid { grid-template-columns: 1fr; }
         }
 
         .metric-card {
-            background: #FFFFFF;
-            border: 1px solid var(--card-border);
-            border-radius: 14px;
-            padding: 16px;
-            box-shadow: var(--card-shadow);
+            background: var(--glass-strong);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            outline: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px 20px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .metric-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .metric-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+        }
+
+        .metric-tier {
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 9999px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
         }
 
         .metric-label {
             font-size: 0.78rem;
             font-weight: 700;
-            color: #64748B;
-            margin-bottom: 6px;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
+            color: var(--muted);
+            margin-bottom: 2px;
         }
 
         .metric-val {
             font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.6rem;
+            font-size: 1.75rem;
             font-weight: 800;
-            color: #0F172A;
-            margin-bottom: 8px;
+            color: var(--ink);
+            margin-bottom: 10px;
+            line-height: 1.15;
         }
 
         .progress-bar {
-            height: 6px;
+            height: 7px;
             background: #E2E8F0;
             border-radius: 9999px;
             overflow: hidden;
@@ -589,143 +1127,266 @@
 
         .progress-fill {
             height: 100%;
-            background: linear-gradient(90deg, #0052FF, #6366F1);
             border-radius: 9999px;
-            transition: width 0.6s ease;
+            transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        /* Tabs Navigation */
+        /* ── Frosted Pill Tabs Navigation ── */
+        .tabs-shell {
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            outline: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 8px;
+            margin-bottom: 22px;
+            box-shadow: var(--shadow-sm);
+            backdrop-filter: blur(14px);
+        }
+
         .tabs-header {
             display: flex;
-            gap: 8px;
+            gap: 6px;
             overflow-x: auto;
-            padding-bottom: 10px;
-            margin-bottom: 20px;
-            border-bottom: 1.5px solid #E2E8F0;
+            scrollbar-width: none;
+        }
+
+        .tabs-header::-webkit-scrollbar {
+            display: none;
         }
 
         .tab-btn {
-            background: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: transparent;
             border: none;
             font-family: 'Outfit', sans-serif;
-            font-size: 0.90rem;
+            font-size: 0.86rem;
             font-weight: 700;
-            color: #64748B;
-            padding: 10px 16px;
-            border-radius: 10px;
+            color: #475569;
+            padding: 10px 15px;
+            border-radius: 12px;
             cursor: pointer;
             white-space: nowrap;
-            transition: all 0.2s;
+            transition: all 0.2s ease;
         }
 
         .tab-btn:hover {
             color: var(--primary);
-            background: rgba(240, 246, 254, 0.8);
+            background: rgba(239, 246, 255, 0.85);
         }
 
         .tab-btn.active {
             color: #FFFFFF;
-            background: linear-gradient(135deg, #0052FF 0%, #1D4ED8 100%);
-            box-shadow: 0 4px 12px rgba(0, 82, 255, 0.25);
+            background: linear-gradient(135deg, #0052FF 0%, #4F46E5 100%);
+            box-shadow: 0 6px 16px -3px rgba(0, 82, 255, 0.38);
         }
 
+        .tab-count {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 1px 7px;
+            border-radius: 9999px;
+            background: rgba(15, 23, 42, 0.08);
+            color: inherit;
+        }
+
+        .tab-btn.active .tab-count {
+            background: rgba(255, 255, 255, 0.22);
+            color: #FFFFFF;
+        }
+
+        /* ── Tab Panel Surface ── */
         .tab-content {
             display: none;
+            background: var(--glass);
+            border: 1px solid rgba(255, 255, 255, 0.96);
+            outline: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 26px;
+            box-shadow: var(--shadow-md);
+            backdrop-filter: blur(18px);
+            animation: fadeUp 0.28s ease;
         }
 
         .tab-content.active {
             display: block;
         }
 
-        /* Job Portals Cards Grid */
+        .section-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .section-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.24rem;
+            font-weight: 900;
+            color: var(--ink);
+            letter-spacing: -0.02em;
+            margin-bottom: 4px;
+        }
+
+        .section-sub {
+            font-size: 0.86rem;
+            color: var(--muted);
+        }
+
+        /* Context Strip above Job Portals */
+        .context-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 100%);
+            border: 1px solid #DBEAFE;
+            border-radius: 14px;
+            padding: 12px 18px;
+            margin-bottom: 18px;
+            font-size: 0.84rem;
+        }
+
+        .stack-chips {
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-left: 6px;
+        }
+
+        .stack-chip {
+            background: #FFFFFF;
+            border: 1px solid #BFDBFE;
+            color: #1E40AF;
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 9999px;
+        }
+
+        /* ── Job Portals Grid ── */
         .portals-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-            margin-top: 14px;
+            gap: 18px;
         }
 
-        @media (max-width: 900px) {
-            .portals-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
+        @media (max-width: 920px) {
+            .portals-grid { grid-template-columns: repeat(2, 1fr); }
         }
+
         @media (max-width: 580px) {
-            .portals-grid {
-                grid-template-columns: 1fr;
-            }
+            .portals-grid { grid-template-columns: 1fr; }
         }
 
         .portal-card {
             background: #FFFFFF;
             border: 1px solid #E2E8F0;
-            border-radius: 14px;
-            padding: 18px;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: all 0.25s ease;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
             text-decoration: none;
             color: inherit;
+            position: relative;
+            overflow: hidden;
         }
 
         .portal-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 24px rgba(0, 82, 255, 0.12);
-            border-color: rgba(0, 82, 255, 0.4);
+            transform: translateY(-4px);
+            box-shadow: 0 18px 34px -10px rgba(0, 82, 255, 0.18);
+            border-color: rgba(0, 82, 255, 0.35);
         }
 
-        .portal-top {
+        .portal-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 8px;
+            gap: 8px;
+            margin-bottom: 10px;
         }
 
         .portal-title {
             font-family: 'Outfit', sans-serif;
-            font-size: 1.05rem;
+            font-size: 1.06rem;
             font-weight: 800;
+            color: var(--ink);
             display: flex;
             align-items: center;
+            gap: 9px;
+        }
+
+        .portal-icon-chip {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .portal-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
             gap: 8px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
         }
 
         .portal-badge {
             font-size: 0.68rem;
             font-weight: 800;
-            padding: 3px 8px;
-            border-radius: 6px;
+            padding: 3px 9px;
+            border-radius: 9999px;
             background: #F1F5F9;
-            color: #475569;
+        }
+
+        .live-beacon {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: #059669;
         }
 
         .portal-tagline {
-            font-size: 0.82rem;
-            color: #64748B;
-            margin-bottom: 14px;
-            line-height: 1.45;
+            font-size: 0.83rem;
+            color: var(--muted);
+            margin-bottom: 16px;
+            line-height: 1.5;
         }
 
         .portal-btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
-            padding: 8px 14px;
-            border-radius: 8px;
-            background: #EFF6FF;
-            color: var(--primary);
+            gap: 7px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            color: #FFFFFF;
             font-weight: 800;
-            font-size: 0.82rem;
+            font-size: 0.83rem;
             font-family: 'Outfit', sans-serif;
-            transition: background 0.2s, color 0.2s;
+            transition: opacity 0.2s, transform 0.2s;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
         }
 
         .portal-card:hover .portal-btn {
-            background: var(--primary);
-            color: #FFFFFF;
+            opacity: 0.94;
+            transform: scale(1.01);
         }
 
         .pulse-dot {
@@ -740,52 +1401,144 @@
 
         @keyframes pulseGreen {
             0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            70% { transform: scale(1); box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
             100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
         }
 
-        /* Roadmaps Grid */
-        .roadmap-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
-            margin-top: 14px;
-        }
-
-        @media (max-width: 768px) {
-            .roadmap-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .roadmap-card {
+        /* ── Gap Cards, Superpowers, Rewrites & Interview Cards ── */
+        .item-card {
             background: #FFFFFF;
             border: 1px solid #E2E8F0;
-            border-radius: 14px;
-            padding: 18px;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
-            text-decoration: none;
-            color: inherit;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: all 0.25s ease;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
         }
 
-        .roadmap-card:hover {
+        .item-card:hover {
             transform: translateY(-2px);
-            border-color: #7C3AED;
-            box-shadow: 0 10px 24px rgba(124, 58, 237, 0.12);
+            box-shadow: 0 12px 26px -8px rgba(15, 23, 42, 0.08);
+            border-color: #CBD5E1;
         }
 
-        /* Skill Pills */
-        .pill {
-            display: inline-block;
-            padding: 5px 12px;
+        .gap-high { border-left: 4px solid var(--rose); }
+        .gap-medium { border-left: 4px solid var(--amber); }
+        .gap-low { border-left: 4px solid var(--emerald-bright); }
+
+        .sev-pill {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 4px 10px;
             border-radius: 9999px;
-            font-size: 0.78rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .sev-high { background: var(--rose-soft); color: #B91C1C; border: 1px solid #FECACA; }
+        .sev-medium { background: var(--amber-soft); color: #B45309; border: 1px solid #FDE68A; }
+        .sev-low { background: var(--emerald-soft); color: #047857; border: 1px solid #A7F3D0; }
+
+        .superpowers-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        @media (max-width: 720px) {
+            .superpowers-grid { grid-template-columns: 1fr; }
+        }
+
+        .superpower-card {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F0FDF4 100%);
+            border: 1px solid #BBF7D0;
+            border-radius: 15px;
+            padding: 18px;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.06);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .superpower-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -8px rgba(16, 185, 129, 0.16);
+        }
+
+        .star-medal {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #059669 0%, #10B981 100%);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        /* ── ATS Keywords Section ── */
+        .ats-meter-box {
+            background: linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 100%);
+            border: 1px solid #DBEAFE;
+            border-radius: 14px;
+            padding: 16px 20px;
+            margin-bottom: 18px;
+        }
+
+        .ats-meter-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            color: var(--ink);
+        }
+
+        .keywords-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        @media (max-width: 720px) {
+            .keywords-grid { grid-template-columns: 1fr; }
+        }
+
+        .kw-panel {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .kw-panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 13px;
+            border-radius: 9999px;
+            font-size: 0.79rem;
             font-weight: 700;
             margin: 4px;
+            transition: transform 0.15s ease;
+        }
+
+        .pill:hover {
+            transform: translateY(-1px);
         }
 
         .pill-present {
@@ -800,55 +1553,145 @@
             border: 1px solid #FECACA;
         }
 
-        /* Rewrite cards & Gap cards */
-        .item-card {
-            background: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-radius: 12px;
-            padding: 16px;
-            margin-bottom: 14px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+        /* ── Copy Button for Bullets & Talking Points ── */
+        .copy-chip-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #F8FAFC;
+            border: 1px solid #CBD5E1;
+            color: #334155;
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 4px 11px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.15s ease;
         }
 
-        .gap-high {
-            border-left: 4px solid #EF4444;
+        .copy-chip-btn:hover {
+            background: var(--primary-soft);
+            border-color: var(--primary);
+            color: var(--primary);
         }
-        .gap-medium {
-            border-left: 4px solid #F59E0B;
+
+        /* ── Roadmaps Grid ── */
+        .roadmap-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
         }
-        .gap-low {
-            border-left: 4px solid #10B981;
+
+        @media (max-width: 768px) {
+            .roadmap-grid { grid-template-columns: 1fr; }
+        }
+
+        .roadmap-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-top: 4px solid var(--violet);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.25s ease;
+        }
+
+        .roadmap-card:hover {
+            transform: translateY(-4px);
+            border-color: #7C3AED;
+            box-shadow: 0 16px 32px -10px rgba(124, 58, 237, 0.22);
+        }
+
+        .roadmap-action-box {
+            background: #F8FAFC;
+            border-left: 3px solid #6366F1;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 0.82rem;
+            color: #334155;
+            margin: 10px 0 14px 0;
+        }
+
+        .roadmap-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+            color: #FFFFFF;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.84rem;
+            font-weight: 800;
+            box-shadow: 0 4px 14px rgba(124, 58, 237, 0.28);
+        }
+
+        /* ── Export Cards Grid ── */
+        .export-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        @media (max-width: 760px) {
+            .export-grid { grid-template-columns: 1fr; }
+        }
+
+        .export-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .export-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(0, 82, 255, 0.35);
+            box-shadow: var(--shadow-md);
         }
 
         .btn-download {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
-            padding: 12px 22px;
+            width: 100%;
+            padding: 12px 18px;
             border-radius: 10px;
             font-family: 'Outfit', sans-serif;
             font-weight: 800;
-            font-size: 0.90rem;
-            text-decoration: none;
+            font-size: 0.88rem;
             cursor: pointer;
             border: none;
-            transition: all 0.2s;
+            transition: all 0.2s ease;
         }
 
         .btn-download-primary {
-            background: var(--primary);
+            background: linear-gradient(135deg, #0052FF 0%, #1D4ED8 100%);
             color: #FFFFFF;
-            box-shadow: 0 4px 14px rgba(0, 82, 255, 0.28);
+            box-shadow: 0 6px 16px rgba(0, 82, 255, 0.28);
         }
 
         .btn-download-primary:hover {
-            background: #1D4ED8;
             transform: translateY(-1px);
+            box-shadow: 0 10px 22px rgba(0, 82, 255, 0.36);
         }
 
         .btn-download-secondary {
             background: #F1F5F9;
-            color: #1E293B;
+            color: #0F172A;
             border: 1px solid #CBD5E1;
         }
 
@@ -856,71 +1699,75 @@
             background: #E2E8F0;
         }
 
-        /* Symmetrical Upload + Paste Input Styles */
-        .dropzone-compact {
-            padding: 16px 14px;
-            margin-bottom: 12px;
+        /* ── Footer ── */
+        .site-footer {
+            text-align: center;
+            padding: 28px 20px 10px 20px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(203, 213, 225, 0.55);
+            color: var(--muted);
+            font-size: 0.8rem;
         }
-        .dropzone-compact .dropzone-icon {
-            font-size: 1.55rem;
-            margin-bottom: 4px;
+
+        .site-footer strong {
+            color: var(--ink-secondary);
+            font-family: 'Outfit', sans-serif;
         }
-        .dropzone-purple {
-            border-color: rgba(124, 58, 237, 0.35);
-            background: rgba(245, 243, 255, 0.65);
-        }
-        .dropzone-purple:hover, .dropzone-purple.dragover {
-            border-color: var(--accent-purple);
-            background: rgba(237, 233, 254, 0.9);
-        }
-        .textarea-header {
+
+        /* ── Toast Notification ── */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 100;
+            background: #0F172A;
+            color: #FFFFFF;
+            font-size: 0.84rem;
+            font-weight: 700;
+            padding: 12px 18px;
+            border-radius: 12px;
+            box-shadow: 0 16px 36px rgba(15, 23, 42, 0.28);
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            margin-bottom: 6px;
-            margin-top: 4px;
+            gap: 9px;
+            opacity: 0;
+            transform: translateY(16px);
+            pointer-events: none;
+            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .textarea-label {
-            font-size: 0.78rem;
-            font-weight: 800;
-            color: #475569;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
         }
-        .textarea-actions {
-            display: flex;
-            gap: 6px;
-        }
-        .mini-action-btn {
-            background: #F1F5F9;
-            border: 1px solid #CBD5E1;
-            color: #1E3A8A;
-            font-size: 0.74rem;
-            font-weight: 700;
-            padding: 3px 9px;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: all 0.15s ease;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
-        .mini-action-btn:hover {
-            background: #EFF6FF;
-            border-color: var(--primary);
-            color: var(--primary);
-        }
-        .mini-action-btn.clear-btn {
-            color: #64748B;
-        }
-        .mini-action-btn.clear-btn:hover {
-            color: #DC2626;
-            border-color: #FCA5A5;
-            background: #FEF2F2;
+
+        .toast.toast-error {
+            background: #991B1B;
         }
     </style>
 </head>
 <body>
     <div class="ambient-flare-1"></div>
     <div class="ambient-flare-2"></div>
+    <div class="ambient-flare-3"></div>
+
+    <!-- Floating Glass Navbar -->
+    <div class="top-nav-wrap">
+        <nav class="top-nav">
+            <a href="#" class="nav-brand">
+                <span class="nav-brand-dot">🎓</span>
+                <span class="nav-brand-name">Next Move AI</span>
+                <span class="nav-brand-tag">Career OS</span>
+            </a>
+            <div class="nav-right">
+                <button type="button" class="nav-reset-btn" id="btn-new-scan">↺ New Scan</button>
+                <span class="nav-status">
+                    <span class="pulse-dot"></span>
+                    <span>AI Engine Ready</span>
+                </span>
+            </div>
+        </nav>
+    </div>
 
     <div class="container">
         <!-- Hero Header -->
@@ -928,41 +1775,48 @@
             <div class="logo-wrapper">
                 <img src="/assets/logo.png" alt="Next Move AI Logo" class="logo-img" onerror="this.style.display='none'">
             </div>
-            <div class="badge-pill">
-                <span>⚡ NEXT MOVE AI • CAREER ACCELERATOR</span>
+            <div>
+                <div class="badge-pill">
+                    <span>⚡ NEXT MOVE AI • PRECISION CAREER ACCELERATOR</span>
+                </div>
             </div>
             <h1 class="hero-title">
-                Land Your Next Interview with <span class="gradient-text">Precision Match AI</span>
+                Turn Your Resume Into An <span class="gradient-text">Interview Winner</span>
             </h1>
             <p class="hero-subtitle">
-                Align your career DNA with high-value requisitions. Get real-time ATS match scoring, tailored resume bullet upgrades, executive interview answers, and direct 1-click job portal links.
+                Align <strong>Your Work Profile</strong> with <strong>The Golden Ticket</strong>. In seconds, get your 4-layer ATS fit score, tailored resume bullet upgrades, smart interview talking points, and 1-click live job portals.
             </p>
             <div class="hero-feature-pills">
-                <span class="feature-pill">🎯 1-Click ATS Scanner</span>
-                <span class="feature-pill">🧠 Gemini 3.1 Intelligence</span>
+                <span class="feature-pill">🎯 4-Layer ATS Scanner</span>
+                <span class="feature-pill">✍️ Before & After Line Upgrades</span>
                 <span class="feature-pill">💼 6 Live Job Portals</span>
-                <span class="feature-pill">🗺️ roadmap.sh Guides</span>
-                <span class="feature-pill">⚡ Vercel Cloud Speed</span>
+                <span class="feature-pill">🗺️ roadmap.sh Level-Up</span>
+                <span class="feature-pill">🎙️ Winning Interview Answers</span>
             </div>
         </header>
 
-        <!-- Main Input Grid -->
-        <main class="input-grid">
+        <!-- Main Input Workspace -->
+        <main class="input-grid" id="input-workspace">
             <!-- Left Card: Resume DNA -->
             <section class="card">
                 <div class="card-header">
-                    <span class="step-badge">STEP 1</span>
-                    <h2 class="card-title">📄 1. Your Work Profile (Career DNA)</h2>
+                    <div class="card-header-left">
+                        <span class="step-badge">STEP 1</span>
+                        <h2 class="card-title">📄 1. Your Work Profile (Career DNA)</h2>
+                    </div>
+                    <span class="word-counter" id="resume-word-count">0 words</span>
                 </div>
                 <p class="card-caption">
-                    Upload your resume file or paste your resume text below (PDF, DOCX, TXT).
+                    Upload your resume file or paste your work profile directly below.
                 </p>
 
                 <!-- Resume Dropzone -->
-                <div class="dropzone dropzone-compact" id="dropzone">
-                    <div class="dropzone-icon">📁</div>
-                    <div class="dropzone-text">Drop resume here, or <span style="color: var(--primary); text-decoration: underline;">browse files</span></div>
-                    <div class="dropzone-sub">PDF, DOCX, TXT (optional if pasting below)</div>
+                <div class="dropzone" id="dropzone">
+                    <div class="dropzone-icon-box">📁</div>
+                    <div>
+                        <div class="dropzone-text">Drop resume here, or <span style="color: var(--primary); text-decoration: underline;">browse files</span></div>
+                        <div class="dropzone-sub">Supports PDF, DOCX, TXT • Optional if pasting below</div>
+                    </div>
                     <input type="file" id="file-input" accept=".pdf,.docx,.txt" style="display: none;">
                 </div>
 
@@ -983,30 +1837,35 @@
                         <button type="button" class="mini-action-btn clear-btn" id="btn-clear-resume">Clear</button>
                     </div>
                 </div>
-                <textarea id="resume-text" rows="8" placeholder="Paste your resume here — your past work, skills, projects, and achievements..."></textarea>
+                <textarea id="resume-text" rows="8" placeholder="Paste your resume here — your experience, technical skills, shipped projects, and quantified achievements..."></textarea>
             </section>
 
             <!-- Right Card: Job Requisition -->
-            <section class="card">
+            <section class="card card-jd">
                 <div class="card-header">
-                    <span class="step-badge step-2">STEP 2</span>
-                    <h2 class="card-title">🎯 2. The Golden Ticket (The Dream Requisition)</h2>
+                    <div class="card-header-left">
+                        <span class="step-badge step-2">STEP 2</span>
+                        <h2 class="card-title">🎯 2. The Golden Ticket (The Dream Requisition)</h2>
+                    </div>
+                    <span class="word-counter" id="jd-word-count">0 words</span>
                 </div>
                 <p class="card-caption">
-                    Upload a job description file or paste the complete job requisition text below.
+                    Upload a job description file or paste the complete job requisition below.
                 </p>
 
                 <!-- JD Dropzone -->
-                <div class="dropzone dropzone-compact dropzone-purple" id="jd-dropzone">
-                    <div class="dropzone-icon">📋</div>
-                    <div class="dropzone-text" style="color: #5B21B6;">Drop job description here, or <span style="color: var(--accent-purple); text-decoration: underline;">browse files</span></div>
-                    <div class="dropzone-sub">PDF, DOCX, TXT (optional if pasting below)</div>
+                <div class="dropzone dropzone-purple" id="jd-dropzone">
+                    <div class="dropzone-icon-box">📋</div>
+                    <div>
+                        <div class="dropzone-text">Drop job description here, or <span style="color: var(--violet); text-decoration: underline;">browse files</span></div>
+                        <div class="dropzone-sub">Supports PDF, DOCX, TXT • Optional if pasting below</div>
+                    </div>
                     <input type="file" id="jd-file-input" accept=".pdf,.docx,.txt" style="display: none;">
                 </div>
 
                 <!-- JD File Preview Tag -->
-                <div class="file-preview" id="jd-file-preview" style="background: #F5F3FF; border-color: #DDD6FE;">
-                    <div class="file-info" style="color: #5B21B6;">
+                <div class="file-preview jd-preview" id="jd-file-preview">
+                    <div class="file-info">
                         <span>📎</span>
                         <span id="jd-file-name">job_description.pdf</span>
                     </div>
@@ -1021,189 +1880,292 @@
                         <button type="button" class="mini-action-btn clear-btn" id="btn-clear-jd">Clear</button>
                     </div>
                 </div>
-                <textarea id="jd-text" rows="8" placeholder="Paste the complete job description here (Responsibilities, Requirements, Tech Stack, Qualifications)..."></textarea>
+                <textarea id="jd-text" rows="8" placeholder="Paste the full job description here — role title, responsibilities, required tech stack, and qualifications..."></textarea>
             </section>
         </main>
 
-        <!-- Action Button -->
+        <!-- Primary Action Button & Live Progress Stepper -->
         <div class="action-area">
             <button class="btn-analyze" id="btn-analyze">
                 <div class="spinner" id="spinner"></div>
-                <span id="btn-text">⚡ Run Match Analysis</span>
+                <span id="btn-text">🔥 Scan Match &amp; Level Up My Resume</span>
             </button>
-            <div class="status-message" id="status-message"></div>
+
+            <div class="analysis-progress" id="analysis-progress">
+                <div class="progress-steps">
+                    <div class="p-step" id="pstep-1">📄 Parsing DNA</div>
+                    <div class="p-step" id="pstep-2">🏷️ ATS Scan</div>
+                    <div class="p-step" id="pstep-3">🧠 AI Scoring</div>
+                    <div class="p-step" id="pstep-4">💼 Live Portals</div>
+                </div>
+            </div>
         </div>
 
-        <!-- Results Section -->
+        <!-- Results Dashboard -->
         <section id="results-section">
-            <!-- Score & Verdict Banner -->
+            <!-- Dynamic Spotlight Banner (Jobs vs Roadmap) -->
+            <div id="spotlight-banner-wrap"></div>
+
+            <!-- Score Gauge & Executive Summary Banner -->
             <div class="score-banner">
-                <div class="score-dial">
-                    <div class="score-number" id="match-score">0%</div>
-                    <div class="score-sub">Interview Fit Score</div>
+                <div class="gauge-wrap">
+                    <svg class="gauge-svg" viewBox="0 0 180 180">
+                        <defs>
+                            <linearGradient id="gaugeGradWinner" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#059669" />
+                                <stop offset="100%" stop-color="#10B981" />
+                            </linearGradient>
+                            <linearGradient id="gaugeGradStrong" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#0052FF" />
+                                <stop offset="100%" stop-color="#7C3AED" />
+                            </linearGradient>
+                            <linearGradient id="gaugeGradMid" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#D97706" />
+                                <stop offset="100%" stop-color="#F59E0B" />
+                            </linearGradient>
+                            <linearGradient id="gaugeGradLow" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#DC2626" />
+                                <stop offset="100%" stop-color="#F43F5E" />
+                            </linearGradient>
+                        </defs>
+                        <circle class="gauge-track" cx="90" cy="90" r="78"></circle>
+                        <circle class="gauge-fill" id="gauge-fill" cx="90" cy="90" r="78" stroke="url(#gaugeGradStrong)"></circle>
+                    </svg>
+                    <div class="gauge-center">
+                        <div class="score-number" id="match-score">0%</div>
+                        <div class="score-sub">Interview Fit</div>
+                    </div>
                 </div>
                 <div>
-                    <div class="verdict-badge" id="verdict-badge">STRONG MATCH</div>
-                    <h3 class="role-title" id="detected-role">Target Role: Software Engineer</h3>
+                    <div class="verdict-row">
+                        <span class="verdict-badge verdict-strong" id="verdict-badge">STRONG MATCH</span>
+                        <span class="role-pill" id="detected-role-pill">🎯 Software Engineer</span>
+                    </div>
+                    <h3 class="role-title" id="detected-role">Executive Match Overview</h3>
                     <p class="summary-text" id="report-summary">
                         Summary analysis will appear here.
                     </p>
                 </div>
             </div>
 
-            <!-- 4 Metrics Breakdown -->
+            <!-- 4 Metrics Breakdown Cards -->
             <div class="metrics-grid">
                 <div class="metric-card">
-                    <div class="metric-label">Tech Skills Alignment</div>
+                    <div class="metric-top">
+                        <span class="metric-icon" style="background: #EFF6FF; color: #0052FF;">⚙️</span>
+                        <span class="metric-tier" id="tier-tech">—</span>
+                    </div>
+                    <div class="metric-label">Tech Skills &amp; Tools</div>
                     <div class="metric-val" id="metric-tech">0%</div>
-                    <div class="progress-bar"><div class="progress-fill" id="fill-tech" style="width: 0%;"></div></div>
+                    <div class="progress-bar"><div class="progress-fill" id="fill-tech" style="width: 0%; background: linear-gradient(90deg, #0052FF, #3B82F6);"></div></div>
                 </div>
                 <div class="metric-card">
-                    <div class="metric-label">Experience Relevance</div>
+                    <div class="metric-top">
+                        <span class="metric-icon" style="background: #F5F3FF; color: #7C3AED;">📈</span>
+                        <span class="metric-tier" id="tier-exp">—</span>
+                    </div>
+                    <div class="metric-label">Experience Alignment</div>
                     <div class="metric-val" id="metric-exp">0%</div>
-                    <div class="progress-bar"><div class="progress-fill" id="fill-exp" style="width: 0%;"></div></div>
+                    <div class="progress-bar"><div class="progress-fill" id="fill-exp" style="width: 0%; background: linear-gradient(90deg, #6366F1, #8B5CF6);"></div></div>
                 </div>
                 <div class="metric-card">
-                    <div class="metric-label">Education & Certs</div>
+                    <div class="metric-top">
+                        <span class="metric-icon" style="background: #ECFDF5; color: #059669;">🎓</span>
+                        <span class="metric-tier" id="tier-edu">—</span>
+                    </div>
+                    <div class="metric-label">Education &amp; Certs</div>
                     <div class="metric-val" id="metric-edu">0%</div>
-                    <div class="progress-bar"><div class="progress-fill" id="fill-edu" style="width: 0%;"></div></div>
+                    <div class="progress-bar"><div class="progress-fill" id="fill-edu" style="width: 0%; background: linear-gradient(90deg, #059669, #10B981);"></div></div>
                 </div>
                 <div class="metric-card">
-                    <div class="metric-label">Impact & Culture Fit</div>
+                    <div class="metric-top">
+                        <span class="metric-icon" style="background: #FFFBEB; color: #D97706;">🤝</span>
+                        <span class="metric-tier" id="tier-soft">—</span>
+                    </div>
+                    <div class="metric-label">Impact &amp; Soft Skills</div>
                     <div class="metric-val" id="metric-soft">0%</div>
-                    <div class="progress-bar"><div class="progress-fill" id="fill-soft" style="width: 0%;"></div></div>
+                    <div class="progress-bar"><div class="progress-fill" id="fill-soft" style="width: 0%; background: linear-gradient(90deg, #D97706, #F59E0B);"></div></div>
                 </div>
             </div>
 
-            <!-- Tabs Navigation -->
-            <nav class="tabs-header">
-                <button class="tab-btn active" data-tab="tab-jobs">💼 Live Job Openings</button>
-                <button class="tab-btn" data-tab="tab-gaps">🎯 Missing Skills Gaps</button>
-                <button class="tab-btn" data-tab="tab-superpowers">⭐ Your Superpowers</button>
-                <button class="tab-btn" data-tab="tab-keywords">🏷️ ATS Keywords</button>
-                <button class="tab-btn" data-tab="tab-rewrites">✍️ Resume Line Upgrades</button>
-                <button class="tab-btn" data-tab="tab-interview">🎙️ Interview Answers</button>
-                <button class="tab-btn" data-tab="tab-roadmaps">🗺️ roadmap.sh Guides</button>
-                <button class="tab-btn" data-tab="tab-download">📥 Download Plan</button>
-            </nav>
+            <!-- Frosted Pill Tabs Navigation -->
+            <div class="tabs-shell">
+                <nav class="tabs-header" id="tabs-header">
+                    <button class="tab-btn active" data-tab="tab-jobs">💼 Live Job Openings <span class="tab-count" id="count-jobs">6</span></button>
+                    <button class="tab-btn" data-tab="tab-gaps">🎯 Skill Gaps <span class="tab-count" id="count-gaps">0</span></button>
+                    <button class="tab-btn" data-tab="tab-superpowers">⭐ Superpowers <span class="tab-count" id="count-superpowers">0</span></button>
+                    <button class="tab-btn" data-tab="tab-keywords">🏷️ ATS Keywords <span class="tab-count" id="count-keywords">0</span></button>
+                    <button class="tab-btn" data-tab="tab-rewrites">✍️ Line Upgrades <span class="tab-count" id="count-rewrites">0</span></button>
+                    <button class="tab-btn" data-tab="tab-interview">🎙️ Interview Answers <span class="tab-count" id="count-interview">0</span></button>
+                    <button class="tab-btn" data-tab="tab-roadmaps">🗺️ roadmap.sh <span class="tab-count" id="count-roadmaps">0</span></button>
+                    <button class="tab-btn" data-tab="tab-download">📥 Export Plan</button>
+                </nav>
+            </div>
 
             <!-- Tab 1: Live Job Openings -->
             <div class="tab-content active" id="tab-jobs">
-                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+                <div class="section-head">
                     <div>
-                        <h3 style="font-family: Outfit, sans-serif; font-size: 1.15rem; font-weight: 800;">
-                            💼 Live Openings Matching Your Exact Stack
-                        </h3>
-                        <p style="font-size: 0.84rem; color: #64748B;">
-                            1-click precision search across the world's premier hiring engines with pre-filtered role keywords.
-                        </p>
+                        <h3 class="section-title">💼 Live Job Openings Matched to Your Profile</h3>
+                        <p class="section-sub">Zero-friction 1-click search links across top hiring platforms, pre-tuned to your target role and matched core stack.</p>
                     </div>
-                    <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.76rem; font-weight: 800; color: #059669; background: #ECFDF5; padding: 4px 10px; border-radius: 9999px;">
-                        <span class="pulse-dot"></span> Live Listings Ready
+                    <span class="nav-status" style="padding: 6px 13px;">
+                        <span class="pulse-dot"></span>
+                        <span>Live Openings Ready</span>
                     </span>
                 </div>
-                <div class="portals-grid" id="portals-container">
-                    <!-- Populated dynamically via JS -->
+                <div class="context-strip" id="portal-context-strip">
+                    <div>
+                        <span style="color: #64748B; font-weight: 700;">Target Role:</span>
+                        <strong style="color: #1D4ED8; font-family: Outfit, sans-serif; margin-left: 4px;" id="portal-role-label">Software Engineer</strong>
+                    </div>
+                    <div style="display: flex; align-items: center; flex-wrap: wrap;">
+                        <span style="color: #64748B; font-weight: 700;">Matched Stack:</span>
+                        <span class="stack-chips" id="portal-stack-chips"></span>
+                    </div>
                 </div>
+                <div class="portals-grid" id="portals-container"></div>
             </div>
 
-            <!-- Tab 2: Missing Skills Gaps -->
+            <!-- Tab 2: Skill Gaps -->
             <div class="tab-content" id="tab-gaps">
-                <h3 style="font-family: Outfit, sans-serif; font-size: 1.15rem; font-weight: 800; margin-bottom: 4px;">
-                    🎯 Missing Skills to Add to Your Resume
-                </h3>
-                <p style="font-size: 0.84rem; color: #64748B; margin-bottom: 16px;">
-                    Here are the top things the employer is asking for that are absent or under-emphasized in your profile.
-                </p>
+                <div class="section-head">
+                    <div>
+                        <h3 class="section-title">🎯 Priority Skill Gaps (Fix These First)</h3>
+                        <p class="section-sub">High-leverage requirements requested by the hiring team that are missing or under-emphasized on your resume.</p>
+                    </div>
+                </div>
                 <div id="gaps-container"></div>
             </div>
 
             <!-- Tab 3: Superpowers -->
             <div class="tab-content" id="tab-superpowers">
-                <h3 style="font-family: Outfit, sans-serif; font-size: 1.15rem; font-weight: 800; margin-bottom: 4px;">
-                    ⭐ Where Your Resume Shines Bright
-                </h3>
-                <p style="font-size: 0.84rem; color: #64748B; margin-bottom: 16px;">
-                    These are your core competitive advantages that match what the company is searching for.
-                </p>
-                <div id="superpowers-container"></div>
+                <div class="section-head">
+                    <div>
+                        <h3 class="section-title">⭐ Your Superpowers (Where You Shine)</h3>
+                        <p class="section-sub">Your strongest competitive advantages that directly match what this employer is actively searching for.</p>
+                    </div>
+                </div>
+                <div class="superpowers-grid" id="superpowers-container"></div>
             </div>
 
             <!-- Tab 4: ATS Keywords -->
             <div class="tab-content" id="tab-keywords">
-                <h3 style="font-family: Outfit, sans-serif; font-size: 1.15rem; font-weight: 800; margin-bottom: 4px;">
-                    🏷️ ATS Magic Words Scanner
-                </h3>
-                <p style="font-size: 0.84rem; color: #64748B; margin-bottom: 16px;">
-                    Companies use applicant tracking filters. Adding missing keywords ensures your resume passes automated screenings.
-                </p>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-                    <div class="card">
-                        <h4 style="font-family: Outfit, sans-serif; font-weight: 800; color: #DC2626; margin-bottom: 8px;">
-                            ❌ Missing Keywords (Add These)
-                        </h4>
+                <div class="section-head">
+                    <div>
+                        <h3 class="section-title">🏷️ ATS Magic Words Scanner</h3>
+                        <p class="section-sub">Applicant Tracking Systems score resumes on exact terminology. Weave missing terms naturally into your bullets.</p>
+                    </div>
+                </div>
+                <div class="ats-meter-box">
+                    <div class="ats-meter-top">
+                        <span>ATS Keyword Coverage</span>
+                        <span id="ats-ratio-label" style="color: var(--primary); font-family: 'Space Grotesk', sans-serif;">0%</span>
+                    </div>
+                    <div class="progress-bar" style="height: 9px;">
+                        <div class="progress-fill" id="ats-ratio-fill" style="width: 0%; background: linear-gradient(90deg, #0052FF, #10B981);"></div>
+                    </div>
+                </div>
+                <div class="keywords-grid">
+                    <div class="kw-panel">
+                        <div class="kw-panel-head">
+                            <h4 style="font-family: Outfit, sans-serif; font-weight: 800; color: #DC2626; font-size: 0.98rem;">
+                                ❌ Missing Magic Words
+                            </h4>
+                            <button type="button" class="copy-chip-btn" id="btn-copy-missing-kw">📋 Copy All</button>
+                        </div>
                         <div id="missing-keywords-container"></div>
                     </div>
-                    <div class="card">
-                        <h4 style="font-family: Outfit, sans-serif; font-weight: 800; color: #059669; margin-bottom: 8px;">
-                            ✅ Present Keywords (Already in Resume)
-                        </h4>
+                    <div class="kw-panel">
+                        <div class="kw-panel-head">
+                            <h4 style="font-family: Outfit, sans-serif; font-weight: 800; color: #059669; font-size: 0.98rem;">
+                                ✅ Unlocked Magic Words
+                            </h4>
+                        </div>
                         <div id="present-keywords-container"></div>
                     </div>
                 </div>
             </div>
 
-            <!-- Tab 5: Resume Line Upgrades -->
+            <!-- Tab 5: Upgraded Resume Lines -->
             <div class="tab-content" id="tab-rewrites">
-                <h3 style="font-family: Outfit, sans-serif; font-size: 1.15rem; font-weight: 800; margin-bottom: 4px;">
-                    ✍️ High-Power Resume Line Upgrades
-                </h3>
-                <p style="font-size: 0.84rem; color: #64748B; margin-bottom: 16px;">
-                    Transform passive duty descriptions into high-impact achievement bullets packed with metrics and outcomes.
-                </p>
+                <div class="section-head">
+                    <div>
+                        <h3 class="section-title">✍️ High-Power Resume Line Upgrades (Before &amp; After)</h3>
+                        <p class="section-sub">Action + Context + Quantified Result rewrites ready to paste straight into your resume.</p>
+                    </div>
+                </div>
                 <div id="rewrites-container"></div>
             </div>
 
             <!-- Tab 6: Smart Interview Answers -->
             <div class="tab-content" id="tab-interview">
-                <h3 style="font-family: Outfit, sans-serif; font-size: 1.15rem; font-weight: 800; margin-bottom: 4px;">
-                    🎙️ Ready-Made Answers for Tough Interview Questions
-                </h3>
-                <p style="font-size: 0.84rem; color: #64748B; margin-bottom: 16px;">
-                    Strategic talking points designed to help you flip skill gaps into stories of rapid learning and high adaptability.
-                </p>
+                <div class="section-head">
+                    <div>
+                        <h3 class="section-title">🎙️ Smart Interview Answers (Win The Room)</h3>
+                        <p class="section-sub">Confident, structured talking points to turn tough questions about missing tools into stories of rapid execution.</p>
+                    </div>
+                </div>
                 <div id="interview-container"></div>
             </div>
 
             <!-- Tab 7: roadmap.sh Guides -->
             <div class="tab-content" id="tab-roadmaps">
-                <h3 style="font-family: Outfit, sans-serif; font-size: 1.15rem; font-weight: 800; margin-bottom: 4px;">
-                    🗺️ roadmap.sh Skills Boost
-                </h3>
-                <p style="font-size: 0.84rem; color: #64748B; margin-bottom: 16px;">
-                    Curated engineering learning paths to level up your competencies directly from roadmap.sh.
-                </p>
+                <div class="section-head">
+                    <div>
+                        <h3 class="section-title">🗺️ Personalized roadmap.sh Career Guides</h3>
+                        <p class="section-sub">Official interactive engineering trees mapped directly to your target role and skill gaps.</p>
+                    </div>
+                </div>
                 <div class="roadmap-grid" id="roadmaps-container"></div>
             </div>
 
-            <!-- Tab 8: Download Plan -->
+            <!-- Tab 8: Export Plan -->
             <div class="tab-content" id="tab-download">
-                <h3 style="font-family: Outfit, sans-serif; font-size: 1.15rem; font-weight: 800; margin-bottom: 4px;">
-                    📥 Export Your Career Game Plan
-                </h3>
-                <p style="font-size: 0.84rem; color: #64748B; margin-bottom: 16px;">
-                    Download your full analysis report to keep as an offline guide while revising your resume.
-                </p>
-                <div style="display: flex; gap: 14px; flex-wrap: wrap;">
-                    <button class="btn-download btn-download-primary" id="btn-download-md">
-                        📄 Download Markdown (.md)
-                    </button>
-                    <button class="btn-download btn-download-secondary" id="btn-download-json">
-                        📊 Download JSON (.json)
-                    </button>
+                <div class="section-head">
+                    <div>
+                        <h3 class="section-title">📥 Save Your Complete Career Game Plan</h3>
+                        <p class="section-sub">Take your full ATS breakdown, upgraded lines, interview scripts, and roadmap links anywhere.</p>
+                    </div>
+                </div>
+                <div class="export-grid">
+                    <div class="export-card">
+                        <div>
+                            <div style="font-size: 1.65rem; margin-bottom: 8px;">📄</div>
+                            <h4 style="font-family: Outfit, sans-serif; font-weight: 800; margin-bottom: 4px;">Markdown Game Plan</h4>
+                            <p style="font-size: 0.82rem; color: var(--muted);">Clean, formatted `.md` report with your score breakdown, bullet rewrites, and roadmap links.</p>
+                        </div>
+                        <button class="btn-download btn-download-primary" id="btn-download-md">Download .md Report</button>
+                    </div>
+                    <div class="export-card">
+                        <div>
+                            <div style="font-size: 1.65rem; margin-bottom: 8px;">📊</div>
+                            <h4 style="font-family: Outfit, sans-serif; font-weight: 800; margin-bottom: 4px;">Structured JSON Data</h4>
+                            <p style="font-size: 0.82rem; color: var(--muted);">Full machine-readable `.json` payload for career trackers, Notion imports, or portfolio tools.</p>
+                        </div>
+                        <button class="btn-download btn-download-secondary" id="btn-download-json">Download .json Data</button>
+                    </div>
+                    <div class="export-card">
+                        <div>
+                            <div style="font-size: 1.65rem; margin-bottom: 8px;">📋</div>
+                            <h4 style="font-family: Outfit, sans-serif; font-weight: 800; margin-bottom: 4px;">Copy Full Summary</h4>
+                            <p style="font-size: 0.82rem; color: var(--muted);">Instantly copy the complete report to your clipboard to paste into Google Docs or Notion.</p>
+                        </div>
+                        <button class="btn-download btn-download-secondary" id="btn-copy-summary">📋 Copy to Clipboard</button>
+                    </div>
                 </div>
             </div>
         </section>
+
+        <footer class="site-footer">
+            <strong>Next Move AI</strong> • Precision Resume Intelligence &amp; Career Launcher
+        </footer>
+    </div>
+
+    <!-- Non-intrusive Toast -->
+    <div class="toast" id="toast">
+        <span id="toast-icon">✓</span>
+        <span id="toast-text">Done!</span>
     </div>
 
     <!-- Client-side Orchestration Script -->
@@ -1211,6 +2173,7 @@
         let selectedFile = null;
         let selectedJdFile = null;
         let lastReportData = null;
+        let progressTimers = [];
 
         // Elements
         const dropzone = document.getElementById('dropzone');
@@ -1219,6 +2182,7 @@
         const fileNameEl = document.getElementById('file-name');
         const btnClearFile = document.getElementById('btn-clear-file');
         const resumeTextEl = document.getElementById('resume-text');
+        const resumeWordCount = document.getElementById('resume-word-count');
         const btnPasteResume = document.getElementById('btn-paste-resume');
         const btnClearResume = document.getElementById('btn-clear-resume');
 
@@ -1228,33 +2192,77 @@
         const jdFileNameEl = document.getElementById('jd-file-name');
         const btnClearJdFile = document.getElementById('btn-clear-jd-file');
         const jdTextEl = document.getElementById('jd-text');
+        const jdWordCount = document.getElementById('jd-word-count');
         const btnPasteJd = document.getElementById('btn-paste-jd');
         const btnClearJd = document.getElementById('btn-clear-jd');
 
         const btnAnalyze = document.getElementById('btn-analyze');
+        const btnNewScan = document.getElementById('btn-new-scan');
         const spinner = document.getElementById('spinner');
         const btnText = document.getElementById('btn-text');
-        const statusMessage = document.getElementById('status-message');
+        const analysisProgress = document.getElementById('analysis-progress');
         const resultsSection = document.getElementById('results-section');
+        const toastEl = document.getElementById('toast');
+        const toastIcon = document.getElementById('toast-icon');
+        const toastText = document.getElementById('toast-text');
+        let toastTimeout = null;
 
-        // Resume File Drag & Drop Handlers
+        // Safe HTML Escape
+        function esc(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        // Toast Helper
+        function showToast(msg, isError = false) {
+            toastText.textContent = msg;
+            toastIcon.textContent = isError ? '⚠️' : '✓';
+            toastEl.classList.toggle('toast-error', isError);
+            toastEl.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => toastEl.classList.remove('show'), 2600);
+        }
+
+        // Copy Helper
+        async function copyText(text, successMsg = 'Copied to clipboard!') {
+            try {
+                await navigator.clipboard.writeText(text);
+                showToast(successMsg);
+            } catch {
+                showToast('Unable to access clipboard automatically.', true);
+            }
+        }
+
+        // Live Word Counter
+        function updateWordCount(textarea, badgeEl, fileSelected) {
+            const words = textarea.value.trim() ? textarea.value.trim().split(/\s+/).length : 0;
+            if (fileSelected && words === 0) {
+                badgeEl.textContent = 'File attached';
+                badgeEl.classList.add('has-content');
+            } else {
+                badgeEl.textContent = `${words} ${words === 1 ? 'word' : 'words'}`;
+                badgeEl.classList.toggle('has-content', words > 0);
+            }
+        }
+
+        resumeTextEl.addEventListener('input', () => updateWordCount(resumeTextEl, resumeWordCount, Boolean(selectedFile)));
+        jdTextEl.addEventListener('input', () => updateWordCount(jdTextEl, jdWordCount, Boolean(selectedJdFile)));
+
+        // Resume File Drag & Drop
         dropzone.addEventListener('click', () => fileInput.click());
-        dropzone.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            dropzone.classList.add('dragover');
-        });
+        dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
         dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
         dropzone.addEventListener('drop', (e) => {
             e.preventDefault();
             dropzone.classList.remove('dragover');
-            if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-                handleFileSelect(e.dataTransfer.files[0]);
-            }
+            if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFileSelect(e.dataTransfer.files[0]);
         });
         fileInput.addEventListener('change', () => {
-            if (fileInput.files && fileInput.files[0]) {
-                handleFileSelect(fileInput.files[0]);
-            }
+            if (fileInput.files && fileInput.files[0]) handleFileSelect(fileInput.files[0]);
         });
 
         function handleFileSelect(file) {
@@ -1262,33 +2270,29 @@
             fileNameEl.textContent = `${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
             filePreview.style.display = 'flex';
             dropzone.style.display = 'none';
+            updateWordCount(resumeTextEl, resumeWordCount, true);
+            showToast(`Attached resume: ${file.name}`);
         }
 
         btnClearFile.addEventListener('click', () => {
             selectedFile = null;
             fileInput.value = '';
             filePreview.style.display = 'none';
-            dropzone.style.display = 'block';
+            dropzone.style.display = 'flex';
+            updateWordCount(resumeTextEl, resumeWordCount, false);
         });
 
-        // JD File Drag & Drop Handlers
+        // JD File Drag & Drop
         jdDropzone.addEventListener('click', () => jdFileInput.click());
-        jdDropzone.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            jdDropzone.classList.add('dragover');
-        });
+        jdDropzone.addEventListener('dragover', (e) => { e.preventDefault(); jdDropzone.classList.add('dragover'); });
         jdDropzone.addEventListener('dragleave', () => jdDropzone.classList.remove('dragover'));
         jdDropzone.addEventListener('drop', (e) => {
             e.preventDefault();
             jdDropzone.classList.remove('dragover');
-            if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-                handleJdFileSelect(e.dataTransfer.files[0]);
-            }
+            if (e.dataTransfer.files && e.dataTransfer.files[0]) handleJdFileSelect(e.dataTransfer.files[0]);
         });
         jdFileInput.addEventListener('change', () => {
-            if (jdFileInput.files && jdFileInput.files[0]) {
-                handleJdFileSelect(jdFileInput.files[0]);
-            }
+            if (jdFileInput.files && jdFileInput.files[0]) handleJdFileSelect(jdFileInput.files[0]);
         });
 
         function handleJdFileSelect(file) {
@@ -1296,54 +2300,104 @@
             jdFileNameEl.textContent = `${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
             jdFilePreview.style.display = 'flex';
             jdDropzone.style.display = 'none';
+            updateWordCount(jdTextEl, jdWordCount, true);
+            showToast(`Attached job description: ${file.name}`);
         }
 
         btnClearJdFile.addEventListener('click', () => {
             selectedJdFile = null;
             jdFileInput.value = '';
             jdFilePreview.style.display = 'none';
-            jdDropzone.style.display = 'block';
+            jdDropzone.style.display = 'flex';
+            updateWordCount(jdTextEl, jdWordCount, false);
         });
 
         // Clipboard Paste & Clear Helpers
-        async function pasteInto(textareaEl, btnEl) {
+        async function pasteInto(textareaEl, btnEl, counterEl, hasFile) {
             try {
                 const text = await navigator.clipboard.readText();
                 if (text) {
                     textareaEl.value = text;
                     textareaEl.focus();
+                    updateWordCount(textareaEl, counterEl, hasFile);
                     const orig = btnEl.textContent;
-                    btnEl.textContent = '✓ Pasted!';
+                    btnEl.textContent = '✓ Pasted';
+                    showToast('Pasted from clipboard!');
                     setTimeout(() => { btnEl.textContent = orig; }, 1400);
                 } else {
                     textareaEl.focus();
-                    alert('Your clipboard is empty. Copy text first, or click inside the box and press Ctrl+V.');
+                    showToast('Clipboard is empty — copy text first or press Ctrl+V.', true);
                 }
-            } catch (err) {
+            } catch {
                 textareaEl.focus();
-                alert('Click inside the text box and press Ctrl+V (or Cmd+V) to paste.');
+                showToast('Click in the box and press Ctrl+V (Cmd+V) to paste.', true);
             }
         }
 
-        btnPasteResume.addEventListener('click', () => pasteInto(resumeTextEl, btnPasteResume));
-        btnClearResume.addEventListener('click', () => { resumeTextEl.value = ''; resumeTextEl.focus(); });
-        btnPasteJd.addEventListener('click', () => pasteInto(jdTextEl, btnPasteJd));
-        btnClearJd.addEventListener('click', () => { jdTextEl.value = ''; jdTextEl.focus(); });
+        btnPasteResume.addEventListener('click', () => pasteInto(resumeTextEl, btnPasteResume, resumeWordCount, Boolean(selectedFile)));
+        btnClearResume.addEventListener('click', () => { resumeTextEl.value = ''; updateWordCount(resumeTextEl, resumeWordCount, Boolean(selectedFile)); resumeTextEl.focus(); });
+        btnPasteJd.addEventListener('click', () => pasteInto(jdTextEl, btnPasteJd, jdWordCount, Boolean(selectedJdFile)));
+        btnClearJd.addEventListener('click', () => { jdTextEl.value = ''; updateWordCount(jdTextEl, jdWordCount, Boolean(selectedJdFile)); jdTextEl.focus(); });
 
-        // Tab Switching Logic
+        btnNewScan.addEventListener('click', () => {
+            document.getElementById('input-workspace').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Tab Switching Helper
         const tabButtons = document.querySelectorAll('.tab-btn');
         const tabContents = document.querySelectorAll('.tab-content');
 
+        function activateTab(tabId) {
+            tabButtons.forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === tabId));
+            tabContents.forEach(c => c.classList.toggle('active', c.id === tabId));
+        }
+
         tabButtons.forEach(btn => {
-            btn.addEventListener('click', () => {
-                tabButtons.forEach(b => b.classList.remove('active'));
-                tabContents.forEach(c => c.classList.remove('active'));
-                btn.classList.add('active');
-                const targetId = btn.getAttribute('data-tab');
-                const targetContent = document.getElementById(targetId);
-                if (targetContent) targetContent.classList.add('active');
-            });
+            btn.addEventListener('click', () => activateTab(btn.getAttribute('data-tab')));
         });
+
+        // Animated Analysis Progress Stepper
+        function startProgressAnimation() {
+            progressTimers.forEach(clearTimeout);
+            progressTimers = [];
+            analysisProgress.style.display = 'block';
+            const ids = ['pstep-1', 'pstep-2', 'pstep-3', 'pstep-4'];
+            ids.forEach(id => {
+                const el = document.getElementById(id);
+                el.classList.remove('active', 'done');
+            });
+            document.getElementById('pstep-1').classList.add('active');
+
+            progressTimers.push(setTimeout(() => {
+                document.getElementById('pstep-1').classList.replace('active', 'done');
+                document.getElementById('pstep-2').classList.add('active');
+            }, 650));
+
+            progressTimers.push(setTimeout(() => {
+                document.getElementById('pstep-2').classList.replace('active', 'done');
+                document.getElementById('pstep-3').classList.add('active');
+            }, 1500));
+
+            progressTimers.push(setTimeout(() => {
+                document.getElementById('pstep-3').classList.replace('active', 'done');
+                document.getElementById('pstep-4').classList.add('active');
+            }, 2800));
+        }
+
+        function finishProgressAnimation(success) {
+            progressTimers.forEach(clearTimeout);
+            progressTimers = [];
+            if (success) {
+                ['pstep-1', 'pstep-2', 'pstep-3', 'pstep-4'].forEach(id => {
+                    const el = document.getElementById(id);
+                    el.classList.remove('active');
+                    el.classList.add('done');
+                });
+                setTimeout(() => { analysisProgress.style.display = 'none'; }, 700);
+            } else {
+                analysisProgress.style.display = 'none';
+            }
+        }
 
         // Analyze Match Click Handler
         btnAnalyze.addEventListener('click', async () => {
@@ -1351,209 +2405,353 @@
             const jd = jdTextEl.value.trim();
 
             if (!selectedFile && !resumeRaw) {
-                alert('Please upload your resume file (PDF/DOCX/TXT) or paste your resume text in Step 1.');
+                showToast('Please upload your resume or paste your resume text in Step 1.', true);
+                resumeTextEl.focus();
                 return;
             }
 
             if (!selectedJdFile && !jd) {
-                alert('Please upload a job description file (PDF/DOCX/TXT) or paste the job description in Step 2.');
+                showToast('Please upload a JD file or paste the job description in Step 2.', true);
+                jdTextEl.focus();
                 return;
             }
 
-            // Set loading state
             btnAnalyze.disabled = true;
             spinner.style.display = 'inline-block';
-            btnText.textContent = 'Analyzing Match...';
-            statusMessage.textContent = 'Extracting resume DNA & analyzing fit with Gemini AI...';
+            btnText.textContent = 'Analyzing Career DNA...';
+            startProgressAnimation();
 
             const formData = new FormData();
-            if (selectedFile) {
-                formData.append('resume_file', selectedFile);
-            }
-            if (resumeRaw) {
-                formData.append('resume_text', resumeRaw);
-            }
-            if (selectedJdFile) {
-                formData.append('jd_file', selectedJdFile);
-            }
-            if (jd) {
-                formData.append('jd_text', jd);
-            }
+            if (selectedFile) formData.append('resume_file', selectedFile);
+            if (resumeRaw) formData.append('resume_text', resumeRaw);
+            if (selectedJdFile) formData.append('jd_file', selectedJdFile);
+            if (jd) formData.append('jd_text', jd);
 
             try {
-                const response = await fetch('/api/analyze', {
-                    method: 'POST',
-                    body: formData,
-                });
-
+                const response = await fetch('/api/analyze', { method: 'POST', body: formData });
                 const data = await response.json();
 
                 if (!response.ok || data.status !== 'success') {
-                    throw new Error(data.message || data.detail || 'Analysis failed. Please check inputs.');
+                    throw new Error(data.message || data.detail || 'Analysis failed. Please verify your inputs.');
                 }
 
                 lastReportData = data;
+                finishProgressAnimation(true);
                 renderReport(data);
-                statusMessage.textContent = '✨ Match analysis complete!';
+                btnNewScan.style.display = 'inline-flex';
                 resultsSection.style.display = 'block';
-                resultsSection.scrollIntoView({ behavior: 'smooth' });
-
+                showToast('✨ Match analysis complete!');
+                setTimeout(() => resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
             } catch (err) {
-                alert(`Error: ${err.message}`);
-                statusMessage.textContent = 'Failed to complete analysis.';
+                finishProgressAnimation(false);
+                showToast(err.message || 'Analysis failed.', true);
             } finally {
                 btnAnalyze.disabled = false;
                 spinner.style.display = 'none';
-                btnText.textContent = '⚡ Run Match Analysis';
+                btnText.textContent = '🔥 Scan Match & Level Up My Resume';
             }
         });
 
-        // Render Report Data
-        function renderReport(data) {
-            const report = data.report;
-            const score = report.match_score || 0;
+        // Animate Numeric Counter
+        function animateScore(targetVal) {
+            const scoreEl = document.getElementById('match-score');
+            const gaugeEl = document.getElementById('gauge-fill');
+            const circumference = 2 * Math.PI * 78; // ~490
+            gaugeEl.style.strokeDasharray = circumference;
 
-            // Score & Dial
-            document.getElementById('match-score').textContent = `${score}%`;
-            document.getElementById('detected-role').textContent = `Target Role: ${data.target_role || 'Software Engineer'}`;
+            if (targetVal >= 85) gaugeEl.setAttribute('stroke', 'url(#gaugeGradWinner)');
+            else if (targetVal >= 70) gaugeEl.setAttribute('stroke', 'url(#gaugeGradStrong)');
+            else if (targetVal >= 50) gaugeEl.setAttribute('stroke', 'url(#gaugeGradMid)');
+            else gaugeEl.setAttribute('stroke', 'url(#gaugeGradLow)');
+
+            gaugeEl.style.strokeDashoffset = circumference;
+            requestAnimationFrame(() => {
+                gaugeEl.style.strokeDashoffset = circumference * (1 - Math.max(0, Math.min(100, targetVal)) / 100);
+            });
+
+            const duration = 900;
+            const start = performance.now();
+            function tick(now) {
+                const p = Math.min(1, (now - start) / duration);
+                const eased = 1 - Math.pow(1 - p, 3);
+                scoreEl.textContent = `${Math.round(targetVal * eased)}%`;
+                if (p < 1) requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+        }
+
+        function setMetric(id, val) {
+            const safeVal = Math.max(0, Math.min(100, Number(val) || 0));
+            document.getElementById(`metric-${id}`).textContent = `${safeVal}%`;
+            const fill = document.getElementById(`fill-${id}`);
+            fill.style.width = '0%';
+            requestAnimationFrame(() => { fill.style.width = `${safeVal}%`; });
+
+            const tierEl = document.getElementById(`tier-${id}`);
+            if (safeVal >= 85) {
+                tierEl.textContent = 'Elite';
+                tierEl.style.background = '#ECFDF5';
+                tierEl.style.color = '#065F46';
+            } else if (safeVal >= 70) {
+                tierEl.textContent = 'Strong';
+                tierEl.style.background = '#EFF6FF';
+                tierEl.style.color = '#1E40AF';
+            } else if (safeVal >= 50) {
+                tierEl.textContent = 'Growing';
+                tierEl.style.background = '#FFFBEB';
+                tierEl.style.color = '#92400E';
+            } else {
+                tierEl.textContent = 'Focus';
+                tierEl.style.background = '#FEF2F2';
+                tierEl.style.color = '#991B1B';
+            }
+        }
+
+        // Render Complete Dashboard
+        function renderReport(data) {
+            const report = data.report || {};
+            const score = Number(report.match_score) || 0;
+            const targetRole = data.target_role || report.target_role || 'Software Engineer';
+            const portals = data.job_portals || [];
+            const roadmaps = data.roadmap_recommendations || [];
+            const gaps = report.target_areas || [];
+            const positives = report.positives || [];
+            const missingKwList = report.missing_keywords || [];
+            const presentKwList = report.present_keywords || [];
+            const bullets = report.bullet_suggestions || [];
+            const talkingPoints = report.interview_talking_points || [];
+
+            // Dynamic Spotlight Banner
+            const spotlightWrap = document.getElementById('spotlight-banner-wrap');
+            if (score >= 70) {
+                spotlightWrap.innerHTML = `
+                    <div class="spotlight-banner spotlight-jobs">
+                        <div class="spotlight-left">
+                            <div class="spotlight-icon">🎉</div>
+                            <div>
+                                <div style="color: #065F46; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; font-family: Outfit, sans-serif;">
+                                    STRONG MATCH QUALIFIED (${score}%)
+                                </div>
+                                <div style="color: #064E3B; font-size: 1.06rem; font-weight: 900; font-family: Outfit, sans-serif;">
+                                    Live Job Openings Tailored to Your Profile Are Ready!
+                                </div>
+                                <div style="color: #047857; font-size: 0.84rem; margin-top: 2px;">
+                                    Pre-filtered <strong>${esc(targetRole)}</strong> openings across LinkedIn, Google Jobs, Indeed, Wellfound, Glassdoor &amp; RemoteOK.
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="spotlight-cta" style="background: linear-gradient(135deg, #059669 0%, #10B981 100%); box-shadow: 0 6px 18px rgba(16, 185, 129, 0.34);" onclick="activateTab('tab-jobs'); document.getElementById('tabs-header').scrollIntoView({behavior:'smooth'});">
+                            💼 View Matching Jobs
+                        </button>
+                    </div>
+                `;
+                activateTab('tab-jobs');
+            } else {
+                spotlightWrap.innerHTML = `
+                    <div class="spotlight-banner spotlight-roadmap">
+                        <div class="spotlight-left">
+                            <div class="spotlight-icon">🗺️</div>
+                            <div>
+                                <div style="color: #4338CA; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; font-family: Outfit, sans-serif;">
+                                    TARGETED LEVEL-UP PLAN (${score}%)
+                                </div>
+                                <div style="color: #1E1B4B; font-size: 1.06rem; font-weight: 900; font-family: Outfit, sans-serif;">
+                                    Personalized roadmap.sh Guides To Bridge Your Skill Gaps
+                                </div>
+                                <div style="color: #4F46E5; font-size: 0.84rem; margin-top: 2px;">
+                                    Close the ${gaps.length} identified gaps to boost your interview readiness from ${score}% toward 90%+.
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="spotlight-cta" style="background: linear-gradient(135deg, #0052FF 0%, #7C3AED 100%); box-shadow: 0 6px 18px rgba(124, 58, 237, 0.34);" onclick="activateTab('tab-roadmaps'); document.getElementById('tabs-header').scrollIntoView({behavior:'smooth'});">
+                            🗺️ Open Learning Roadmap
+                        </button>
+                    </div>
+                `;
+                activateTab('tab-roadmaps');
+            }
+
+            // Score Gauge & Summary
+            animateScore(score);
+            document.getElementById('detected-role-pill').textContent = `🎯 ${targetRole}`;
+            document.getElementById('detected-role').textContent = `${targetRole} — Match Intelligence`;
             document.getElementById('report-summary').textContent = report.summary || 'Summary unavailable.';
 
-            // Verdict badge
             const badge = document.getElementById('verdict-badge');
             if (score >= 85) {
                 badge.className = 'verdict-badge verdict-winner';
-                badge.textContent = 'INTERVIEW WINNER';
+                badge.textContent = '🏆 INTERVIEW WINNER';
             } else if (score >= 70) {
                 badge.className = 'verdict-badge verdict-strong';
-                badge.textContent = 'STRONG MATCH';
+                badge.textContent = '🚀 STRONG MATCH';
             } else if (score >= 50) {
                 badge.className = 'verdict-badge verdict-competitive';
-                badge.textContent = 'COMPETITIVE CANDIDATE';
+                badge.textContent = '⚡ COMPETITIVE CANDIDATE';
             } else {
                 badge.className = 'verdict-badge verdict-growth';
-                badge.textContent = 'TARGETED GROWTH NEEDED';
+                badge.textContent = '🧭 LEVEL-UP OPPORTUNITY';
             }
 
             // 4 Metrics
             const b = report.score_breakdown || {};
-            setMetric('tech', b.technical_skills || 0);
-            setMetric('exp', b.experience_alignment || 0);
-            setMetric('edu', b.education_and_certifications || 0);
-            setMetric('soft', b.soft_skills || 0);
+            setMetric('tech', b.technical_skills);
+            setMetric('exp', b.experience_alignment);
+            setMetric('edu', b.education_and_certifications);
+            setMetric('soft', b.soft_skills);
 
-            // Portals
+            // Tab Count Badges
+            document.getElementById('count-jobs').textContent = portals.length;
+            document.getElementById('count-gaps').textContent = gaps.length;
+            document.getElementById('count-superpowers').textContent = positives.length;
+            document.getElementById('count-keywords').textContent = missingKwList.length + presentKwList.length;
+            document.getElementById('count-rewrites').textContent = bullets.length;
+            document.getElementById('count-interview').textContent = talkingPoints.length;
+            document.getElementById('count-roadmaps').textContent = roadmaps.length;
+
+            // Context Strip above Portals
+            document.getElementById('portal-role-label').textContent = targetRole;
+            const stackChips = document.getElementById('portal-stack-chips');
+            const coreStack = presentKwList.length ? presentKwList.slice(0, 4) : ['Core Engineering'];
+            stackChips.innerHTML = coreStack.map(s => `<span class="stack-chip">${esc(s)}</span>`).join('');
+
+            // Tab 1: Portals
             const portalsContainer = document.getElementById('portals-container');
             portalsContainer.innerHTML = '';
-            (data.job_portals || []).forEach(p => {
+            portals.forEach(p => {
+                const accent = p.accent_color || '#0052FF';
                 const card = document.createElement('a');
                 card.className = 'portal-card';
+                card.style.borderTop = `4px solid ${accent}`;
                 card.href = p.url;
                 card.target = '_blank';
                 card.rel = 'noopener noreferrer';
+                const shortName = (p.name || 'Portal').split(' ')[0];
                 card.innerHTML = `
                     <div>
-                        <div class="portal-top">
-                            <div class="portal-title"><span>${p.icon || '💼'}</span> <span>${p.name}</span></div>
-                            <span class="portal-badge">${p.badge || 'Live'}</span>
+                        <div class="portal-header">
+                            <div class="portal-title">
+                                <span class="portal-icon-chip">${p.icon || '💼'}</span>
+                                <span>${esc(p.name)}</span>
+                            </div>
                         </div>
-                        <div class="portal-tagline">${p.tagline || 'Search openings'}</div>
+                        <div class="portal-meta">
+                            <span class="portal-badge" style="color: ${accent};">${esc(p.badge || 'Live')}</span>
+                            <span class="live-beacon"><span class="pulse-dot"></span>Live Openings</span>
+                        </div>
+                        <div class="portal-tagline">${esc(p.tagline || 'Search matching openings')}</div>
                     </div>
-                    <div class="portal-btn">
-                        <span>Launch Portal</span> <span>↗</span>
+                    <div class="portal-btn" style="background: ${accent};">
+                        <span>Apply on ${esc(shortName)}</span> <span>↗</span>
                     </div>
                 `;
                 portalsContainer.appendChild(card);
             });
 
-            // Gaps
+            // Tab 2: Skill Gaps
             const gapsContainer = document.getElementById('gaps-container');
             gapsContainer.innerHTML = '';
-            (report.target_areas || []).forEach(gap => {
-                const card = document.createElement('div');
+            gaps.forEach(gap => {
                 const sev = (gap.severity || 'medium').toLowerCase();
+                const sevLabel = sev === 'high' ? 'MUST-HAVE' : (sev === 'medium' ? 'GOOD TO HAVE' : 'BONUS');
+                const card = document.createElement('div');
                 card.className = `item-card gap-${sev}`;
                 card.innerHTML = `
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                        <h4 style="font-family: Outfit, sans-serif; font-size: 1rem; font-weight: 800; color: #0F172A;">${gap.area}</h4>
-                        <span style="font-size: 0.68rem; font-weight: 800; padding: 3px 8px; border-radius: 4px; background: #EFF6FF; color: #1D4ED8;">${gap.severity.toUpperCase()}</span>
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;">
+                        <h4 style="font-family: Outfit, sans-serif; font-size: 1.04rem; font-weight: 800; color: #0F172A;">${esc(gap.area)}</h4>
+                        <span class="sev-pill sev-${sev}">${sevLabel}</span>
                     </div>
-                    <p style="font-size: 0.86rem; color: #475569; margin-bottom: 8px;"><strong>Why The Employer Cares:</strong> ${gap.reason}</p>
-                    <div style="background: #F0F6FE; border: 1px solid #BFDBFE; border-radius: 8px; padding: 10px 12px; font-size: 0.86rem;">
-                        <span style="color: #1D4ED8; font-weight: 800;">💡 How You Can Add This:</span>
-                        <span style="color: #0F172A; font-weight: 600;"> ${gap.recommendation}</span>
+                    <p style="font-size: 0.88rem; color: #475569; margin-bottom: 12px; line-height: 1.6;">
+                        <strong style="color: #1E40AF;">Why The Hiring Team Cares:</strong> ${esc(gap.reason)}
+                    </p>
+                    <div style="background: linear-gradient(135deg, #F0F6FE 0%, #EEF2FF 100%); border: 1px solid #BFDBFE; border-radius: 10px; padding: 12px 14px; font-size: 0.87rem;">
+                        <span style="color: #1D4ED8; font-weight: 800;">💡 Actionable Fix:</span>
+                        <span style="color: #0F172A; font-weight: 600;"> ${esc(gap.recommendation)}</span>
                     </div>
                 `;
                 gapsContainer.appendChild(card);
             });
 
-            // Superpowers
+            // Tab 3: Superpowers
             const superContainer = document.getElementById('superpowers-container');
             superContainer.innerHTML = '';
-            (report.positives || []).forEach(pos => {
+            positives.forEach(pos => {
                 const card = document.createElement('div');
-                card.className = 'item-card';
-                card.style.borderLeft = '4px solid #10B981';
+                card.className = 'superpower-card';
                 card.innerHTML = `
-                    <div style="display: flex; align-items: center; gap: 10px;">
-                        <span style="color: #059669; font-size: 1.2rem; font-weight: 900;">★</span>
-                        <span style="color: #0F172A; font-weight: 700; font-size: 0.92rem;">${pos}</span>
-                    </div>
+                    <div class="star-medal">★</div>
+                    <div style="color: #0F172A; font-weight: 700; font-size: 0.92rem; line-height: 1.55;">${esc(pos)}</div>
                 `;
                 superContainer.appendChild(card);
             });
 
-            // Keywords
+            // Tab 4: ATS Keywords + Coverage Meter
+            const totalKw = missingKwList.length + presentKwList.length;
+            const kwRatio = totalKw > 0 ? Math.round((presentKwList.length / totalKw) * 100) : 100;
+            document.getElementById('ats-ratio-label').textContent = `${presentKwList.length} / ${totalKw} Matched (${kwRatio}%)`;
+            const ratioFill = document.getElementById('ats-ratio-fill');
+            ratioFill.style.width = '0%';
+            requestAnimationFrame(() => { ratioFill.style.width = `${kwRatio}%`; });
+
             const missingKw = document.getElementById('missing-keywords-container');
             const presentKw = document.getElementById('present-keywords-container');
-            missingKw.innerHTML = (report.missing_keywords && report.missing_keywords.length)
-                ? report.missing_keywords.map(k => `<span class="pill pill-missing">${k}</span>`).join('')
-                : '<p style="color: #059669; font-size: 0.85rem; font-weight: 700;">🎉 No critical missing keywords!</p>';
+            missingKw.innerHTML = missingKwList.length
+                ? missingKwList.map(k => `<span class="pill pill-missing">+ ${esc(k)}</span>`).join('')
+                : '<p style="color: #059669; font-size: 0.88rem; font-weight: 700;">🎉 Amazing! You already cover all key ATS terms.</p>';
 
-            presentKw.innerHTML = (report.present_keywords && report.present_keywords.length)
-                ? report.present_keywords.map(k => `<span class="pill pill-present">${k}</span>`).join('')
-                : '<p style="color: #64748B; font-size: 0.85rem;">No matching keywords detected.</p>';
+            presentKw.innerHTML = presentKwList.length
+                ? presentKwList.map(k => `<span class="pill pill-present">✓ ${esc(k)}</span>`).join('')
+                : '<p style="color: #64748B; font-size: 0.86rem;">No matching keywords detected yet.</p>';
 
-            // Bullet rewrites
+            // Tab 5: Upgraded Resume Lines with 1-click Copy
             const rewritesContainer = document.getElementById('rewrites-container');
             rewritesContainer.innerHTML = '';
-            (report.bullet_suggestions || []).forEach((b, idx) => {
-                const card = document.createElement('div');
-                card.className = 'item-card';
-                card.innerHTML = `
-                    <div style="font-size: 0.74rem; font-weight: 800; color: #7C3AED; margin-bottom: 6px; letter-spacing: 0.06em;">UPGRADE #${idx + 1}</div>
-                    <div style="margin-bottom: 8px; font-size: 0.86rem;">
-                        <span style="color: #DC2626; font-weight: 800;">❌ Plain Line:</span>
-                        <span style="color: #64748B; text-decoration: line-through;"> ${b.original}</span>
-                    </div>
-                    <div style="background: #F0FDF4; border-left: 3.5px solid #16A34A; border-radius: 6px; padding: 10px 12px; margin-bottom: 8px; font-size: 0.88rem;">
-                        <span style="color: #15803D; font-weight: 800;">⚡ Upgraded Line:</span>
-                        <span style="color: #0F172A; font-weight: 700;"> ${b.suggested}</span>
-                    </div>
-                    <div style="font-size: 0.82rem; color: #475569;">
-                        <strong style="color: #1E40AF;">Why This Wins:</strong> ${b.reason}
-                    </div>
-                `;
-                rewritesContainer.appendChild(card);
-            });
-
-            // Interview Talking Points
-            const interviewContainer = document.getElementById('interview-container');
-            interviewContainer.innerHTML = '';
-            (report.interview_talking_points || []).forEach((point, idx) => {
+            bullets.forEach((bItem, idx) => {
                 const card = document.createElement('div');
                 card.className = 'item-card';
                 card.style.borderLeft = '4px solid #7C3AED';
                 card.innerHTML = `
-                    <div style="font-size: 0.74rem; font-weight: 800; color: #7C3AED; margin-bottom: 4px;">WINNING TALKING POINT #${idx + 1}</div>
-                    <p style="font-size: 0.94rem; color: #0F172A; font-weight: 600; line-height: 1.5;">"${point}"</p>
+                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+                        <span style="font-size: 0.74rem; font-weight: 800; color: #7C3AED; letter-spacing: 0.08em; font-family: Outfit, sans-serif;">UPGRADE #${idx + 1}</span>
+                        <button type="button" class="copy-chip-btn copy-bullet-btn">📋 Copy Upgraded Line</button>
+                    </div>
+                    <div style="background: #FEF2F2; border-radius: 9px; padding: 10px 13px; margin-bottom: 10px; font-size: 0.86rem;">
+                        <span style="color: #DC2626; font-weight: 800;">❌ Before:</span>
+                        <span style="color: #64748B; text-decoration: line-through;"> ${esc(bItem.original)}</span>
+                    </div>
+                    <div style="background: linear-gradient(135deg, #F0FDF4 0%, #ECFDF5 100%); border-left: 4px solid #16A34A; border-radius: 9px; padding: 12px 14px; margin-bottom: 10px; font-size: 0.91rem;">
+                        <span style="color: #15803D; font-weight: 800;">⚡ Upgraded Power Line:</span>
+                        <span style="color: #0F172A; font-weight: 700;"> ${esc(bItem.suggested)}</span>
+                    </div>
+                    <div style="font-size: 0.83rem; color: #475569; line-height: 1.55;">
+                        <strong style="color: #1E40AF;">Why This Wins:</strong> ${esc(bItem.reason)}
+                    </div>
                 `;
+                card.querySelector('.copy-bullet-btn').addEventListener('click', () => copyText(bItem.suggested, `Copied Upgrade #${idx + 1}!`));
+                rewritesContainer.appendChild(card);
+            });
+
+            // Tab 6: Smart Interview Answers with 1-click Copy
+            const interviewContainer = document.getElementById('interview-container');
+            interviewContainer.innerHTML = '';
+            talkingPoints.forEach((point, idx) => {
+                const card = document.createElement('div');
+                card.className = 'item-card';
+                card.style.borderLeft = '4px solid #7C3AED';
+                card.innerHTML = `
+                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                        <span style="font-size: 0.74rem; font-weight: 800; color: #7C3AED; letter-spacing: 0.08em; font-family: Outfit, sans-serif;">🎙️ WINNING ANSWER #${idx + 1}</span>
+                        <button type="button" class="copy-chip-btn copy-point-btn">📋 Copy Answer</button>
+                    </div>
+                    <p style="font-size: 0.95rem; color: #0F172A; font-weight: 600; line-height: 1.65;">"${esc(point)}"</p>
+                `;
+                card.querySelector('.copy-point-btn').addEventListener('click', () => copyText(point, `Copied Answer #${idx + 1}!`));
                 interviewContainer.appendChild(card);
             });
 
-            // Roadmaps
+            // Tab 7: roadmap.sh Guides
             const roadmapsContainer = document.getElementById('roadmaps-container');
             roadmapsContainer.innerHTML = '';
-            (data.roadmap_recommendations || []).forEach(r => {
+            roadmaps.forEach(r => {
                 const card = document.createElement('a');
                 card.className = 'roadmap-card';
                 card.href = r.url;
@@ -1561,58 +2759,86 @@
                 card.rel = 'noopener noreferrer';
                 card.innerHTML = `
                     <div>
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                            <span style="font-size: 1.4rem;">${r.icon || '🗺️'}</span>
-                            <span style="font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 4px; background: #EDE9FE; color: #6D28D9;">${r.tag || 'Guide'}</span>
+                        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span style="font-size: 1.5rem;">${r.icon || '🗺️'}</span>
+                                <div>
+                                    <h4 style="font-family: Outfit, sans-serif; font-size: 1.02rem; font-weight: 800; color: #0F172A;">${esc(r.title)}</h4>
+                                    <span style="font-size: 0.72rem; color: #64748B; font-weight: 700;">${esc(r.tag || 'Guide')}</span>
+                                </div>
+                            </div>
+                            <span style="font-size: 0.7rem; font-weight: 800; padding: 3px 10px; border-radius: 9999px; background: #EDE9FE; color: #6D28D9;">⏱️ ${esc(r.time_estimate || '2-4 weeks')}</span>
                         </div>
-                        <h4 style="font-family: Outfit, sans-serif; font-size: 1rem; font-weight: 800; color: #0F172A; margin-bottom: 4px;">${r.title}</h4>
-                        <p style="font-size: 0.82rem; color: #475569; margin-bottom: 10px;">${r.reason}</p>
+                        <p style="font-size: 0.84rem; color: #475569; line-height: 1.55;">${esc(r.reason)}</p>
+                        ${r.action ? `<div class="roadmap-action-box"><strong style="color: #4338CA;">🎯 Action Item:</strong> ${esc(r.action)}</div>` : ''}
                     </div>
-                    <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; font-weight: 700; color: #7C3AED;">
-                        <span>⏱️ ${r.time_estimate || '2-4 Weeks'}</span>
-                        <span>Open on roadmap.sh ↗</span>
-                    </div>
+                    <div class="roadmap-cta">Open Interactive Roadmap on roadmap.sh ↗</div>
                 `;
                 roadmapsContainer.appendChild(card);
             });
         }
 
-        function setMetric(id, val) {
-            document.getElementById(`metric-${id}`).textContent = `${val}%`;
-            document.getElementById(`fill-${id}`).style.width = `${val}%`;
+        // Copy Missing Keywords Button
+        document.getElementById('btn-copy-missing-kw').addEventListener('click', () => {
+            if (!lastReportData || !lastReportData.report.missing_keywords?.length) {
+                showToast('No missing keywords to copy!');
+                return;
+            }
+            copyText(lastReportData.report.missing_keywords.join(', '), 'Copied missing ATS keywords!');
+        });
+
+        // Build Markdown Report String
+        function buildMarkdownReport(data) {
+            const r = data.report;
+            return `# ⚡ Next Move AI • Job Match Game Plan
+**Target Role:** ${data.target_role}
+**Interview Fit Score:** ${r.match_score}/100
+
+## 🏆 Executive Summary
+${r.summary}
+
+## 📊 Score Breakdown
+- Tech Skills & Tools: ${r.score_breakdown.technical_skills}/100
+- Experience Alignment: ${r.score_breakdown.experience_alignment}/100
+- Education & Certifications: ${r.score_breakdown.education_and_certifications}/100
+- Impact & Soft Skills: ${r.score_breakdown.soft_skills}/100
+
+## ⭐ Your Superpowers
+${(r.positives || []).map(p => `- ${p}`).join('\n')}
+
+## 🎯 Priority Skill Gaps
+${(r.target_areas || []).map(g => `- **[${g.severity}] ${g.area}**: ${g.recommendation} (*Why:* ${g.reason})`).join('\n')}
+
+## 🏷️ Missing ATS Keywords
+${(r.missing_keywords || []).join(', ') || 'None'}
+
+## ✍️ Upgraded Resume Lines
+${(r.bullet_suggestions || []).map(b => `- **Before:** ${b.original}\n  **Upgraded:** ${b.suggested}\n  **Why:** ${b.reason}`).join('\n')}
+
+## 🎙️ Smart Interview Answers
+${(r.interview_talking_points || []).map((t, i) => `${i + 1}. "${t}"`).join('\n')}
+
+## 🗺️ Recommended roadmap.sh Guides
+${(data.roadmap_recommendations || []).map(m => `- **${m.title}** (${m.url}) — ${m.time_estimate}`).join('\n')}
+`;
         }
 
         // Export Handlers
         document.getElementById('btn-download-json').addEventListener('click', () => {
             if (!lastReportData) return;
-            const blob = new Blob([JSON.stringify(lastReportData, null, 2)], { type: 'application/json' });
-            downloadBlob(blob, 'nextmove_analysis.json');
+            downloadBlob(new Blob([JSON.stringify(lastReportData, null, 2)], { type: 'application/json' }), 'nextmove_analysis.json');
+            showToast('Downloaded nextmove_analysis.json');
         });
 
         document.getElementById('btn-download-md').addEventListener('click', () => {
             if (!lastReportData) return;
-            const r = lastReportData.report;
-            const md = `# Next Move AI • Match Report
-Target Role: ${lastReportData.target_role}
-Fit Score: ${r.match_score}%
+            downloadBlob(new Blob([buildMarkdownReport(lastReportData)], { type: 'text/markdown' }), 'nextmove_gameplan.md');
+            showToast('Downloaded nextmove_gameplan.md');
+        });
 
-## Summary
-${r.summary}
-
-## Score Breakdown
-- Tech Skills: ${r.score_breakdown.technical_skills}%
-- Experience: ${r.score_breakdown.experience_alignment}%
-- Education & Certs: ${r.score_breakdown.education_and_certifications}%
-- Soft Skills: ${r.score_breakdown.soft_skills}%
-
-## Top Strengths
-${(r.positives || []).map(p => `- ${p}`).join('\n')}
-
-## Missing Areas
-${(r.target_areas || []).map(g => `- [${g.severity}] ${g.area}: ${g.recommendation}`).join('\n')}
-`;
-            const blob = new Blob([md], { type: 'text/markdown' });
-            downloadBlob(blob, 'nextmove_gameplan.md');
+        document.getElementById('btn-copy-summary').addEventListener('click', () => {
+            if (!lastReportData) return;
+            copyText(buildMarkdownReport(lastReportData), 'Copied full Career Game Plan!');
         });
 
         function downloadBlob(blob, filename) {
