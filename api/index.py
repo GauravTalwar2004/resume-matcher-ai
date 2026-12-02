@@ -69,20 +69,32 @@ def health_check():
 async def analyze_match(
     resume_file: Optional[UploadFile] = File(None),
     resume_text: Optional[str] = Form(None),
-    jd_text: str = Form(...),
+    jd_file: Optional[UploadFile] = File(None),
+    jd_text: Optional[str] = Form(None),
 ):
     try:
         final_resume_text = ""
+        final_jd_text = ""
 
-        # 1. Extract text from uploaded file if provided
+        # 1. Extract resume text from uploaded file if provided
         if resume_file and resume_file.filename:
             file_bytes = await resume_file.read()
             if len(file_bytes) > 0:
                 final_resume_text = extract_text(io.BytesIO(file_bytes), resume_file.filename)
 
-        # 2. Fall back to direct text input
+        # 2. Fall back to direct resume text input
         if not final_resume_text.strip() and resume_text:
             final_resume_text = resume_text.strip()
+
+        # 3. Extract JD text from uploaded file if provided
+        if jd_file and jd_file.filename:
+            jd_bytes = await jd_file.read()
+            if len(jd_bytes) > 0:
+                final_jd_text = extract_text(io.BytesIO(jd_bytes), jd_file.filename)
+
+        # 4. Fall back to direct JD text input
+        if not final_jd_text.strip() and jd_text:
+            final_jd_text = jd_text.strip()
 
         if not final_resume_text.strip():
             raise HTTPException(
@@ -90,18 +102,18 @@ async def analyze_match(
                 detail="Please upload a resume (PDF/DOCX/TXT) or paste your resume text.",
             )
 
-        if not jd_text.strip():
+        if not final_jd_text.strip():
             raise HTTPException(
                 status_code=400,
-                detail="Please provide a target job description.",
+                detail="Please upload a job description file (PDF/DOCX/TXT) or paste the job description text.",
             )
 
-        # 3. Detect target role from job description
-        target_role = detect_role_from_text(jd_text)
+        # 5. Detect target role from job description
+        target_role = detect_role_from_text(final_jd_text)
 
-        # 4. Run AI Resume Matcher Agent
+        # 6. Run AI Resume Matcher Agent
         agent = ResumeMatcherAgent()
-        report = agent.analyze(final_resume_text, jd_text)
+        report = agent.analyze(final_resume_text, final_jd_text)
 
         # 5. Extract top matched skills and missing skills
         top_skills = report.present_keywords[:4] if report.present_keywords else ["Engineering", "Development"]

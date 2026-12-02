@@ -855,6 +855,67 @@
         .btn-download-secondary:hover {
             background: #E2E8F0;
         }
+
+        /* Symmetrical Upload + Paste Input Styles */
+        .dropzone-compact {
+            padding: 16px 14px;
+            margin-bottom: 12px;
+        }
+        .dropzone-compact .dropzone-icon {
+            font-size: 1.55rem;
+            margin-bottom: 4px;
+        }
+        .dropzone-purple {
+            border-color: rgba(124, 58, 237, 0.35);
+            background: rgba(245, 243, 255, 0.65);
+        }
+        .dropzone-purple:hover, .dropzone-purple.dragover {
+            border-color: var(--accent-purple);
+            background: rgba(237, 233, 254, 0.9);
+        }
+        .textarea-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            margin-top: 4px;
+        }
+        .textarea-label {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .textarea-actions {
+            display: flex;
+            gap: 6px;
+        }
+        .mini-action-btn {
+            background: #F1F5F9;
+            border: 1px solid #CBD5E1;
+            color: #1E3A8A;
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .mini-action-btn:hover {
+            background: #EFF6FF;
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        .mini-action-btn.clear-btn {
+            color: #64748B;
+        }
+        .mini-action-btn.clear-btn:hover {
+            color: #DC2626;
+            border-color: #FCA5A5;
+            background: #FEF2F2;
+        }
     </style>
 </head>
 <body>
@@ -891,21 +952,21 @@
             <section class="card">
                 <div class="card-header">
                     <span class="step-badge">STEP 1</span>
-                    <h2 class="card-title">📄 Your Work Profile (Career DNA)</h2>
+                    <h2 class="card-title">📄 1. Your Work Profile (Career DNA)</h2>
                 </div>
                 <p class="card-caption">
-                    Upload your resume or paste plain text. We support PDF, Word DOCX, and TXT files.
+                    Upload your resume file or paste your resume text below (PDF, DOCX, TXT).
                 </p>
 
-                <!-- Dropzone -->
-                <div class="dropzone" id="dropzone">
+                <!-- Resume Dropzone -->
+                <div class="dropzone dropzone-compact" id="dropzone">
                     <div class="dropzone-icon">📁</div>
-                    <div class="dropzone-text">Drop your resume here, or <span style="color: var(--primary); text-decoration: underline;">browse files</span></div>
-                    <div class="dropzone-sub">Supports PDF, DOCX, TXT (up to 10 MB)</div>
+                    <div class="dropzone-text">Drop resume here, or <span style="color: var(--primary); text-decoration: underline;">browse files</span></div>
+                    <div class="dropzone-sub">PDF, DOCX, TXT (optional if pasting below)</div>
                     <input type="file" id="file-input" accept=".pdf,.docx,.txt" style="display: none;">
                 </div>
 
-                <!-- File Preview Tag -->
+                <!-- Resume File Preview Tag -->
                 <div class="file-preview" id="file-preview">
                     <div class="file-info">
                         <span>📎</span>
@@ -914,26 +975,53 @@
                     <button class="btn-clear-file" id="btn-clear-file" title="Remove file">✕ Remove</button>
                 </div>
 
-                <!-- Text Area Fallback -->
-                <div style="margin-top: 6px;">
-                    <button type="button" class="toggle-text-btn" id="toggle-resume-text">+ Or paste raw resume text</button>
-                    <div id="resume-text-wrapper" style="display: none; margin-top: 8px;">
-                        <textarea id="resume-text" rows="8" placeholder="Paste your resume content here if you don't have a file ready..."></textarea>
+                <!-- Always-Visible Resume Paste Box -->
+                <div class="textarea-header">
+                    <span class="textarea-label">Or Paste Resume Text</span>
+                    <div class="textarea-actions">
+                        <button type="button" class="mini-action-btn" id="btn-paste-resume">📋 Paste</button>
+                        <button type="button" class="mini-action-btn clear-btn" id="btn-clear-resume">Clear</button>
                     </div>
                 </div>
+                <textarea id="resume-text" rows="8" placeholder="Paste your resume here — your past work, skills, projects, and achievements..."></textarea>
             </section>
 
             <!-- Right Card: Job Requisition -->
             <section class="card">
                 <div class="card-header">
                     <span class="step-badge step-2">STEP 2</span>
-                    <h2 class="card-title">🎯 The Golden Ticket (The Dream Requisition)</h2>
+                    <h2 class="card-title">🎯 2. The Golden Ticket (The Dream Requisition)</h2>
                 </div>
                 <p class="card-caption">
-                    Paste the complete job post or requisition description you want to match against.
+                    Upload a job description file or paste the complete job requisition text below.
                 </p>
 
-                <textarea id="jd-text" rows="11" placeholder="Paste the complete job description here (Responsibilities, Requirements, Tech Stack, Qualifications)..."></textarea>
+                <!-- JD Dropzone -->
+                <div class="dropzone dropzone-compact dropzone-purple" id="jd-dropzone">
+                    <div class="dropzone-icon">📋</div>
+                    <div class="dropzone-text" style="color: #5B21B6;">Drop job description here, or <span style="color: var(--accent-purple); text-decoration: underline;">browse files</span></div>
+                    <div class="dropzone-sub">PDF, DOCX, TXT (optional if pasting below)</div>
+                    <input type="file" id="jd-file-input" accept=".pdf,.docx,.txt" style="display: none;">
+                </div>
+
+                <!-- JD File Preview Tag -->
+                <div class="file-preview" id="jd-file-preview" style="background: #F5F3FF; border-color: #DDD6FE;">
+                    <div class="file-info" style="color: #5B21B6;">
+                        <span>📎</span>
+                        <span id="jd-file-name">job_description.pdf</span>
+                    </div>
+                    <button class="btn-clear-file" id="btn-clear-jd-file" title="Remove file">✕ Remove</button>
+                </div>
+
+                <!-- Always-Visible JD Paste Box -->
+                <div class="textarea-header">
+                    <span class="textarea-label">Or Paste Job Description</span>
+                    <div class="textarea-actions">
+                        <button type="button" class="mini-action-btn" id="btn-paste-jd">📋 Paste</button>
+                        <button type="button" class="mini-action-btn clear-btn" id="btn-clear-jd">Clear</button>
+                    </div>
+                </div>
+                <textarea id="jd-text" rows="8" placeholder="Paste the complete job description here (Responsibilities, Requirements, Tech Stack, Qualifications)..."></textarea>
             </section>
         </main>
 
@@ -1121,6 +1209,7 @@
     <!-- Client-side Orchestration Script -->
     <script>
         let selectedFile = null;
+        let selectedJdFile = null;
         let lastReportData = null;
 
         // Elements
@@ -1129,17 +1218,26 @@
         const filePreview = document.getElementById('file-preview');
         const fileNameEl = document.getElementById('file-name');
         const btnClearFile = document.getElementById('btn-clear-file');
-        const toggleResumeText = document.getElementById('toggle-resume-text');
-        const resumeTextWrapper = document.getElementById('resume-text-wrapper');
         const resumeTextEl = document.getElementById('resume-text');
+        const btnPasteResume = document.getElementById('btn-paste-resume');
+        const btnClearResume = document.getElementById('btn-clear-resume');
+
+        const jdDropzone = document.getElementById('jd-dropzone');
+        const jdFileInput = document.getElementById('jd-file-input');
+        const jdFilePreview = document.getElementById('jd-file-preview');
+        const jdFileNameEl = document.getElementById('jd-file-name');
+        const btnClearJdFile = document.getElementById('btn-clear-jd-file');
         const jdTextEl = document.getElementById('jd-text');
+        const btnPasteJd = document.getElementById('btn-paste-jd');
+        const btnClearJd = document.getElementById('btn-clear-jd');
+
         const btnAnalyze = document.getElementById('btn-analyze');
         const spinner = document.getElementById('spinner');
         const btnText = document.getElementById('btn-text');
         const statusMessage = document.getElementById('status-message');
         const resultsSection = document.getElementById('results-section');
 
-        // File Drag & Drop Handlers
+        // Resume File Drag & Drop Handlers
         dropzone.addEventListener('click', () => fileInput.click());
         dropzone.addEventListener('dragover', (e) => {
             e.preventDefault();
@@ -1173,12 +1271,64 @@
             dropzone.style.display = 'block';
         });
 
-        // Toggle resume text fallback
-        toggleResumeText.addEventListener('click', () => {
-            const isHidden = resumeTextWrapper.style.display === 'none';
-            resumeTextWrapper.style.display = isHidden ? 'block' : 'none';
-            toggleResumeText.textContent = isHidden ? '- Hide resume text area' : '+ Or paste raw resume text';
+        // JD File Drag & Drop Handlers
+        jdDropzone.addEventListener('click', () => jdFileInput.click());
+        jdDropzone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            jdDropzone.classList.add('dragover');
         });
+        jdDropzone.addEventListener('dragleave', () => jdDropzone.classList.remove('dragover'));
+        jdDropzone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            jdDropzone.classList.remove('dragover');
+            if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                handleJdFileSelect(e.dataTransfer.files[0]);
+            }
+        });
+        jdFileInput.addEventListener('change', () => {
+            if (jdFileInput.files && jdFileInput.files[0]) {
+                handleJdFileSelect(jdFileInput.files[0]);
+            }
+        });
+
+        function handleJdFileSelect(file) {
+            selectedJdFile = file;
+            jdFileNameEl.textContent = `${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+            jdFilePreview.style.display = 'flex';
+            jdDropzone.style.display = 'none';
+        }
+
+        btnClearJdFile.addEventListener('click', () => {
+            selectedJdFile = null;
+            jdFileInput.value = '';
+            jdFilePreview.style.display = 'none';
+            jdDropzone.style.display = 'block';
+        });
+
+        // Clipboard Paste & Clear Helpers
+        async function pasteInto(textareaEl, btnEl) {
+            try {
+                const text = await navigator.clipboard.readText();
+                if (text) {
+                    textareaEl.value = text;
+                    textareaEl.focus();
+                    const orig = btnEl.textContent;
+                    btnEl.textContent = '✓ Pasted!';
+                    setTimeout(() => { btnEl.textContent = orig; }, 1400);
+                } else {
+                    textareaEl.focus();
+                    alert('Your clipboard is empty. Copy text first, or click inside the box and press Ctrl+V.');
+                }
+            } catch (err) {
+                textareaEl.focus();
+                alert('Click inside the text box and press Ctrl+V (or Cmd+V) to paste.');
+            }
+        }
+
+        btnPasteResume.addEventListener('click', () => pasteInto(resumeTextEl, btnPasteResume));
+        btnClearResume.addEventListener('click', () => { resumeTextEl.value = ''; resumeTextEl.focus(); });
+        btnPasteJd.addEventListener('click', () => pasteInto(jdTextEl, btnPasteJd));
+        btnClearJd.addEventListener('click', () => { jdTextEl.value = ''; jdTextEl.focus(); });
 
         // Tab Switching Logic
         const tabButtons = document.querySelectorAll('.tab-btn');
@@ -1205,8 +1355,8 @@
                 return;
             }
 
-            if (!jd) {
-                alert('Please provide the Job Description in Step 2.');
+            if (!selectedJdFile && !jd) {
+                alert('Please upload a job description file (PDF/DOCX/TXT) or paste the job description in Step 2.');
                 return;
             }
 
@@ -1223,7 +1373,12 @@
             if (resumeRaw) {
                 formData.append('resume_text', resumeRaw);
             }
-            formData.append('jd_text', jd);
+            if (selectedJdFile) {
+                formData.append('jd_file', selectedJdFile);
+            }
+            if (jd) {
+                formData.append('jd_text', jd);
+            }
 
             try {
                 const response = await fetch('/api/analyze', {
