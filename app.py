@@ -786,7 +786,7 @@ with st.sidebar:
 
     provider_key = "gemini" if "Gemini" in provider_choice else "offline"
     api_key = server_gemini_key
-    selected_model = os.getenv("GEMINI_MODEL") or "gemini-3.1-flash-lite"
+    selected_model = os.getenv("GEMINI_MODEL") or "gemini-3.5-flash-lite"
 
     with st.expander("🔑 Change API Key or Model", expanded=(not bool(server_gemini_key))):
         if provider_key == "gemini":
@@ -798,7 +798,7 @@ with st.sidebar:
             )
             selected_model = st.selectbox(
                 "Gemini Model",
-                ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.8-flash"],
+                ["gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.7-flash"],
                 index=0,
             )
         else:
@@ -824,18 +824,18 @@ if logo_base64:
 else:
     st.markdown('<div style="text-align: center;"><div class="brand-badge">⚡ Next Move AI • Career Intelligence</div></div>', unsafe_allow_html=True)
 
-st.markdown('<div class="hero-title">Turn Your Resume Into An <span class="gradient-text">Interview Winner</span> 🚀</div>', unsafe_allow_html=True)
+st.markdown('<div class="hero-title">Match Smarter. Apply Better. <span class="gradient-text">Get Interview-Ready.</span></div>', unsafe_allow_html=True)
 st.markdown(
-    '<div class="hero-subtitle">Match <strong>Your Work Profile</strong> against <strong>The Golden Ticket</strong>. In seconds, our AI calculates your fit score, spots missing skills, and writes upgraded bullet lines so you win the interview.</div>',
+    '<div class="hero-subtitle">Discover relevant jobs, check your ATS compatibility, optimize your resume, and prepare for interviews</div>',
     unsafe_allow_html=True,
 )
 st.markdown(
     """
     <div class="hero-feature-pills">
-        <span class="hero-pill">⚡ 4-Layer ATS Scanner</span>
-        <span class="hero-pill">🎯 Skill Gap Radar</span>
-        <span class="hero-pill">💼 Live Job Openings</span>
-        <span class="hero-pill">🗺️ roadmap.sh Level-Up</span>
+        <span class="hero-pill">🎯 1-Click ATS Scanner</span>
+        <span class="hero-pill">✍️ Resume Line Upgrades</span>
+        <span class="hero-pill">💼 Live Job Portals</span>
+        <span class="hero-pill">🎙️ Interview Prep</span>
     </div>
     """,
     unsafe_allow_html=True,

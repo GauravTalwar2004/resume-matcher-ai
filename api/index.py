@@ -108,15 +108,20 @@ async def analyze_match(
                 detail="Please upload a job description file (PDF/DOCX/TXT) or paste the job description text.",
             )
 
-        # 5. Detect target role from job description
-        target_role = detect_role_from_text(final_jd_text)
-
-        # 6. Run AI Resume Matcher Agent
+        # 5. Run AI Resume Matcher Agent
         agent = ResumeMatcherAgent()
         report = agent.analyze(final_resume_text, final_jd_text)
 
-        # 5. Extract top matched skills and missing skills
-        top_skills = report.present_keywords[:4] if report.present_keywords else ["Engineering", "Development"]
+        # 6. Prefer AI-extracted target role; fall back to heuristic detector only if empty
+        ai_role = (report.target_role or "").strip()
+        if ai_role and ai_role.lower() not in {"unknown", "n/a", "none", "target role"}:
+            target_role = ai_role
+        else:
+            target_role = detect_role_from_text(final_jd_text)
+            report.target_role = target_role
+
+        # 7. Extract top matched skills and missing skills
+        top_skills = report.present_keywords[:3] if report.present_keywords else []
         missing_skills = report.missing_keywords if report.missing_keywords else []
 
         # 6. Generate real-time job portal links and roadmap.sh guides
