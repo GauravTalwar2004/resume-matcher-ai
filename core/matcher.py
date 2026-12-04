@@ -1,3 +1,4 @@
+import concurrent.futures
 import json
 import os
 import re
@@ -173,51 +174,59 @@ Return ONLY a valid JSON object matching this exact schema:
         from google import genai
         from google.genai import types
 
-        client = genai.Client(
-            api_key=self.api_key,
-            http_options=types.HttpOptions(timeout=55000),
-        )
-
-        # Healthy, fast models ordered by reliability and speed
-        preferred = self.model_name
-        # Avoid putting overloaded 3.1-flash-lite ahead of healthy models unless explicitly tested last
-        models_to_try = [
-            "gemini-3.5-flash-lite",
-            "gemini-3.6-flash",
+        # Race the 4 fastest active Gemini models in parallel and return whichever succeeds first.
+        # This avoids 60-90s sequential waits when one model hits a temporary 503/504 demand spike.
+        base_models = [
+            "gemini-3.1-flash-lite",
             "gemini-3.5-flash",
-            "gemini-3.7-flash",
+            "gemini-3.6-flash",
+            "gemini-3.5-flash-lite",
         ]
-        if preferred and preferred not in ("gemini-3.1-flash-lite", "gemini-3.8-flash"):
-            models_to_try.insert(0, preferred)
-        elif preferred:
-            models_to_try.append(preferred)
+        race_models: List[str] = []
+        if self.model_name and self.model_name not in ("gemini-3.7-flash", "gemini-3.8-flash"):
+            race_models.append(self.model_name)
+        for m in base_models:
+            if m not in race_models:
+                race_models.append(m)
+        race_models = race_models[:4]
 
-        unique_models: List[str] = []
-        for m in models_to_try:
-            if m and m not in unique_models:
-                unique_models.append(m)
+        def call_model(model: str) -> ResumeMatchReport:
+            client = genai.Client(
+                api_key=self.api_key,
+                http_options=types.HttpOptions(timeout=24000),
+            )
+            response = client.models.generate_content(
+                model=model,
+                contents=user_prompt,
+                config=types.GenerateContentConfig(
+                    system_instruction=SYSTEM_PROMPT,
+                    response_mime_type="application/json",
+                    temperature=0.2,
+                ),
+            )
+            data = extract_json_from_response(response.text)
+            if not data.get("target_role") or str(data["target_role"]).strip().lower() in {"unknown", "n/a"}:
+                data["target_role"] = detect_role_from_text(jd_text)
+            return ResumeMatchReport(**data)
 
-        last_error = None
-        for model in unique_models:
-            try:
-                response = client.models.generate_content(
-                    model=model,
-                    contents=user_prompt,
-                    config=types.GenerateContentConfig(
-                        system_instruction=SYSTEM_PROMPT,
-                        response_mime_type="application/json",
-                        temperature=0.2,
-                    ),
-                )
-                data = extract_json_from_response(response.text)
-                if not data.get("target_role") or str(data["target_role"]).strip().lower() in {"unknown", "n/a"}:
-                    data["target_role"] = detect_role_from_text(jd_text)
-                return ResumeMatchReport(**data)
-            except Exception as e:
-                print(f"[!] Attempt with model '{model}' failed: {e}. Trying next...")
-                last_error = e
+        last_error: Optional[Exception] = None
+        executor = concurrent.futures.ThreadPoolExecutor(max_workers=len(race_models))
+        future_to_model = {executor.submit(call_model, m): m for m in race_models}
+        try:
+            for future in concurrent.futures.as_completed(future_to_model, timeout=28):
+                model = future_to_model[future]
+                try:
+                    report = future.result()
+                    return report
+                except Exception as e:
+                    print(f"[!] Parallel attempt with model '{model}' failed: {e}")
+                    last_error = e
+        except concurrent.futures.TimeoutError as e:
+            last_error = e
+        finally:
+            executor.shutdown(wait=False, cancel_futures=True)
 
-        raise last_error
+        raise last_error or RuntimeError("All Gemini models failed or timed out.")
 
     def offline_demo_analysis(self, resume_text: str, jd_text: str) -> ResumeMatchReport:
         """
