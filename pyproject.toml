@@ -4,7 +4,7 @@ version = "2.0.0"
 description = "Next Move AI - Smart Resume Matcher & Career Launcher"
 requires-python = ">=3.12"
 dependencies = [
-    "fastapi>=0.110.0",
+    "fastapi==0.115.12",
     "python-multipart>=0.0.9",
     "pydantic>=2.7.0",
     "pypdf>=4.2.0",
