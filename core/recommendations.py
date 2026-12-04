@@ -169,26 +169,26 @@ def get_job_search_portals(role: str, top_skills: List[str], location: Optional[
     loc_param_indeed = f"&l={urllib.parse.quote_plus(clean_loc)}" if clean_loc else ""
     loc_param_glassdoor = f"&locKeyword={urllib.parse.quote_plus(clean_loc)}" if clean_loc else ""
 
-    # Wellfound role path mapping across all functions
-    wf_slug = "software-engineer"
+    # Wellfound role path mapping across all functions (never default non-tech roles to software-engineer)
+    wf_slug = None
     role_lower = clean_role.lower()
     if "product manager" in role_lower or "product owner" in role_lower or "product management" in role_lower:
         wf_slug = "product-manager"
     elif "product designer" in role_lower or "ux" in role_lower or "ui" in role_lower or "designer" in role_lower:
         wf_slug = "designer"
-    elif "marketing" in role_lower or "growth" in role_lower:
+    elif "marketing" in role_lower or "growth" in role_lower or "seo" in role_lower or "brand" in role_lower:
         wf_slug = "marketing"
-    elif "sales" in role_lower or "account executive" in role_lower or "business development" in role_lower:
+    elif "sales" in role_lower or "account executive" in role_lower or "business development" in role_lower or "customer success" in role_lower:
         wf_slug = "sales"
-    elif "operations" in role_lower or "supply chain" in role_lower:
+    elif "operations" in role_lower or "supply chain" in role_lower or "logistics" in role_lower:
         wf_slug = "operations"
-    elif "finance" in role_lower or "financial" in role_lower:
+    elif "finance" in role_lower or "financial" in role_lower or "accountant" in role_lower:
         wf_slug = "finance"
-    elif "hr" in role_lower or "recruiter" in role_lower or "people" in role_lower or "talent" in role_lower:
+    elif "hr" in role_lower or "human resource" in role_lower or "recruiter" in role_lower or "people" in role_lower or "talent" in role_lower:
         wf_slug = "recruiter"
-    elif "business analyst" in role_lower or "data analyst" in role_lower:
+    elif "business analyst" in role_lower or "data analyst" in role_lower or "bi analyst" in role_lower:
         wf_slug = "data-analyst"
-    elif "project manager" in role_lower or "program manager" in role_lower:
+    elif "project manager" in role_lower or "program manager" in role_lower or "scrum master" in role_lower:
         wf_slug = "project-manager"
     elif "backend" in role_lower:
         wf_slug = "backend-developer"
@@ -198,12 +198,16 @@ def get_job_search_portals(role: str, top_skills: List[str], location: Optional[
         wf_slug = "full-stack-developer"
     elif "devops" in role_lower or "cloud" in role_lower or "sre" in role_lower:
         wf_slug = "devops-engineer"
-    elif "data" in role_lower or "machine learning" in role_lower or "ai" in role_lower:
+    elif "data scientist" in role_lower or "machine learning" in role_lower or "ai engineer" in role_lower:
         wf_slug = "data-scientist"
     elif "mobile" in role_lower or "ios" in role_lower or "android" in role_lower:
         wf_slug = "mobile-developer"
     elif "qa" in role_lower or "test" in role_lower:
         wf_slug = "qa-engineer"
+    elif "software" in role_lower or "developer" in role_lower or "engineer" in role_lower:
+        wf_slug = "software-engineer"
+
+    wf_url = f"https://wellfound.com/role/{wf_slug}" if wf_slug else "https://wellfound.com/jobs"
 
     portals = [
         {
@@ -235,7 +239,7 @@ def get_job_search_portals(role: str, top_skills: List[str], location: Optional[
             "icon": "🚀",
             "badge": "Venture-Backed Startups",
             "tagline": "Direct contact with founders and hiring leaders at startups.",
-            "url": f"https://wellfound.com/role/{wf_slug}",
+            "url": wf_url,
             "accent_color": "#7C3AED",
         },
         {
@@ -291,10 +295,18 @@ def get_roadmap_recommendations(role: str, missing_skills: List[str], target_are
         primary_slug = "system design"
     elif "qa" in role_lower or "test" in role_lower:
         primary_slug = "qa"
+    elif "writer" in role_lower or "content" in role_lower or "documentation" in role_lower:
+        primary_slug = "technical writer"
+    elif "software" in role_lower or "developer" in role_lower or "engineer" in role_lower:
+        primary_slug = "backend"
+    elif "manager" in role_lower or "product" in role_lower or "strategy" in role_lower:
+        primary_slug = "product manager"
+    elif "analyst" in role_lower or "finance" in role_lower or "operations" in role_lower or "marketing" in role_lower or "growth" in role_lower:
+        primary_slug = "data analyst"
     else:
-        primary_slug = "product manager" if "manager" in role_lower else "backend"
+        primary_slug = None
 
-    if primary_slug in ROADMAP_SH_SLUGS:
+    if primary_slug and primary_slug in ROADMAP_SH_SLUGS:
         item = ROADMAP_SH_SLUGS[primary_slug]
         recommendations.append({
             "title": item["title"],
@@ -307,6 +319,18 @@ def get_roadmap_recommendations(role: str, missing_skills: List[str], target_are
             "time_estimate": "3 - 5 weeks",
         })
         seen_urls.add(item["url"])
+    else:
+        recommendations.append({
+            "title": f"{role} Career & Skill Roadmaps",
+            "url": "https://roadmap.sh/roadmaps",
+            "icon": "🧭",
+            "badge": "Role-Agnostic Explorer",
+            "tag": "Career Tracks & Skills",
+            "reason": f"Explore interactive skill tracks and adjacent frameworks tailored to strengthen your {role} profile.",
+            "action": "Pick the highest-priority gap from your Skill Gaps tab and build 1 measurable portfolio case study.",
+            "time_estimate": "2 - 4 weeks",
+        })
+        seen_urls.add("https://roadmap.sh/roadmaps")
 
     # 2. Check missing skills and target areas against roadmap.sh slugs
     combined_missing = []
@@ -337,9 +361,14 @@ def get_roadmap_recommendations(role: str, missing_skills: List[str], target_are
 
     # 3. Role-appropriate supplementary roadmap if fewer than 2 recommendations
     if len(recommendations) < 2:
-        fallback_slug = "ux design" if primary_slug == "product manager" else (
-            "sql" if primary_slug == "data analyst" else "system design"
-        )
+        if primary_slug in ("backend", "frontend", "full stack", "devops", "qa"):
+            fallback_slug = "system design"
+        elif primary_slug == "product manager":
+            fallback_slug = "ux design"
+        elif primary_slug == "data analyst":
+            fallback_slug = "sql"
+        else:
+            fallback_slug = "product manager"
         fb = ROADMAP_SH_SLUGS[fallback_slug]
         if fb["url"] not in seen_urls:
             recommendations.append({

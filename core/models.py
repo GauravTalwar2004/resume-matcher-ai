@@ -20,7 +20,7 @@ class BulletImprovement(BaseModel):
 
 class ResumeMatchReport(BaseModel):
     match_score: int = Field(description="Overall compatibility score from 0 to 100.")
-    target_role: str = Field(default="Software Engineer", description="Inferred or extracted target job role.")
+    target_role: str = Field(default="Target Role", description="Inferred or extracted target job role.")
     summary: str = Field(description="Executive summary of the candidate's alignment with the job description (2-3 sentences).")
     score_breakdown: ScoreBreakdown = Field(description="Granular category scores.")
     positives: List[str] = Field(description="Key strengths, matching qualifications, and areas where candidate excels.")
